@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; worker-src 'self';">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author | مؤلف</title>
+<style id="dyn"></style>
+<style>
+:root{--bg:#0a0a0a;--card:#141210;--fg:#eadfc3;--line:#3b3220;--gold:#d4af37;--gold2:#f1d77a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;margin:6px 0 2px;color:var(--gold)}
+.sub{font-size:.8rem;opacity:.7;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:.8rem;margin:0 0 4px;color:var(--gold2);opacity:.9}
+input[type=text],input[type=number],select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+textarea{min-height:260px;resize:vertical;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:6px;font-size:.85rem;margin-top:8px;color:var(--fg)}
+input[type=checkbox]{accent-color:var(--gold)}
+button{padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;font:inherit;font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#status{font-size:.85rem;margin-top:8px;min-height:1.2em;color:var(--gold2)}
+.hint{font-size:.75rem;opacity:.65;margin-top:6px;line-height:1.6}
+#book{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0 30px}
+.page{position:relative;width:var(--pw,5in);height:var(--ph,8in);background:#fff;color:#111;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.6);flex:none}
+.page.dk{background:#0b0b0b;color:#e9d9a6}
+.inner{position:absolute;overflow:hidden;text-align:justify;hyphens:auto;overflow-wrap:break-word}
+.inner p{margin:0;text-indent:1.3em}
+.inner p.first{text-indent:0}
+.inner p.sp{text-indent:0;margin-bottom:.6em}
+.inner p.cut{text-align-last:justify}
+.sb{text-align:center;margin:.9em 0;letter-spacing:.4em}
+.ch{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.ch h2{margin:0;font-size:2em;line-height:1.35}
+.ch .st{font-size:1.1em;opacity:.85;margin-top:.35em}
+.orn{width:1in;height:1px;background:#8a6d1f;margin:1em auto 0}
+.dk .orn{background:var(--gold)}
+.dk .ch h2,.dk .tp .t,.dk .toc h3{color:var(--gold)}
+.pn{position:absolute;left:0;right:0;text-align:center;font-size:10pt}
+.tp{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%;padding:0 .6in}
+.tp .t{font-size:26pt;font-weight:bold;line-height:1.3;margin-bottom:.5em}
+.tp .a{font-size:14pt;opacity:.85}
+.cov{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.cov.fill{object-fit:cover}.cov.fit{object-fit:contain}
+.toc h3{text-align:center;margin:0 0 1em;font-size:1.4em}
+.te{display:flex;align-items:baseline;gap:.4em;margin:0 0 .4em}
+.te i{flex:1;border-bottom:1px dotted currentColor;opacity:.45}
+#bookwrap{padding-bottom:120px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#0a0a0a;border-top:1px solid var(--gold);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:9}
+#bar[hidden]{display:none}
+#bar span{flex:1 1 100%;font-size:.85rem;color:var(--gold2)}
+@media print{
+#bar{display:none!important}
+#bookwrap{padding:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#fff!important;margin:0;padding:0}
+#app>:not(#bookwrap){display:none!important}
+#app{padding:0;max-width:none}
+#book{display:block;padding:0;gap:0;zoom:1!important}
+.page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+.page:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>✦ Author | مؤلف</h1><button id="lang" class="alt" style="padding:4px 12px">EN</button></div>
+<div class="sub">الصق النص فيرتب نفسه مباشرة بحجم خط مناسب للصفحة تلقائياً، والعناوين والفصول بحجم وشكل مختلف. يشتغل بالكامل على جهازك بدون إنترنت، لا يرسل ولا يحفظ أي شي. الصفحة 5 × 8 بوصة (12.7 × 20.32 سم).</div>
+
+<div class="card">
+<div class="grid">
+<div><label>عنوان الرواية</label><input type="text" id="title"></div>
+<div><label>المؤلف</label><input type="text" id="author"></div>
+</div>
+<label style="margin-top:10px">صورة الغلاف (اختياري)</label>
+<input type="file" id="cover" accept="image/*">
+<div class="grid" style="margin-top:8px">
+<div><label>ملاءمة الغلاف</label><select id="cfit"><option value="fill">تعبئة كاملة (قص الزائد)</option><option value="fit">كاملة بدون قص</option></select></div>
+<div><label>لون الإطار</label><input type="color" id="cbg" value="#000000" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"></div>
+</div>
+<div class="hint" id="cinfo">أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.</div>
+<label style="margin-top:10px">النص: الصق الفصول كما نسختها من تلگرام</label>
+<textarea id="text" placeholder="الصق كل الفصول هنا، مثلاً:&#10;(الفصل1)&#10;نص الفصل...&#10;(الفصل2)&#10;نص الفصل..."></textarea>
+<div class="hint">أو افتح ملفاً نصياً: <input type="file" id="file" accept=".txt,.md,text/plain"></div>
+<div class="hint">يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.</div>
+</div>
+
+<div class="card">
+<details open><summary style="cursor:pointer;color:var(--gold2);font-size:.85rem">⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)</summary>
+<div class="grid3" style="margin-top:10px">
+<div><label>حجم الورقة</label><select id="psz"><option value="5x8">5×8 بوصة (12.7×20.32 سم)</option><option value="a5">A5</option><option value="6x9">6×9 بوصة</option><option value="a4">A4</option><option value="custom">مخصص (بالسم)</option></select></div>
+<div><label>عرض مخصص (سم)</label><input type="number" id="cmw" placeholder="12.7" step="0.1" min="5"></div>
+<div><label>طول مخصص (سم)</label><input type="number" id="cmh" placeholder="20.32" step="0.1" min="5"></div>
+<div><label>الخط</label><select id="font">
+<option value='"Amiri","Traditional Arabic","Noto Naskh Arabic","Times New Roman",serif'>نسخ / سيريف</option>
+<option value='"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif'>سان سيريف</option><option value='"Courier New",monospace'>أحادي</option></select></div>
+<div><label>حجم الخط (pt)</label><input type="number" id="fs" value="" placeholder="تلقائي" min="7" max="30" step="0.5"></div>
+<div><label>تباعد الأسطر</label><input type="number" id="lh" value="" placeholder="تلقائي" min="1" max="3" step="0.1"></div>
+<div><label>الاتجاه</label><select id="dir"><option value="">تلقائي حسب النص</option><option value="rtl">عربي (يمين ← يسار)</option><option value="ltr">إنجليزي</option><option value="auto">تلقائي لكل فقرة</option></select></div>
+<div><label>هامش علوي (in)</label><input type="number" id="mt" value="0.6" step="0.05" min="0.2"></div>
+<div><label>هامش سفلي (in)</label><input type="number" id="mb" value="0.7" step="0.05" min="0.2"></div>
+<div><label>هامش الكعب (in)</label><input type="number" id="mi" value="0.75" step="0.05" min="0.2"></div>
+<div><label>هامش خارجي (in)</label><input type="number" id="mo" value="0.5" step="0.05" min="0.2"></div>
+<div><label>ثيم الصفحات</label><select id="theme"><option value="">كلاسيك (أبيض للطباعة)</option><option value="dk">أسود وذهبي</option></select></div>
+<div><label>بين الفقرات</label><select id="para"><option value="indent">إزاحة أول سطر (روايات)</option><option value="space">سطر فاصل صغير</option></select></div>
+</div>
+</details>
+<label class="chk"><input type="checkbox" id="clean" checked> تنظيف نص تلگرام (روابط، أوقات، توجيه، رموز مخفية)</label>
+<label class="chk"><input type="checkbox" id="tp" checked> صفحة عنوان</label>
+<label class="chk"><input type="checkbox" id="toc" checked> فهرس محتويات تلقائي</label>
+<label class="chk"><input type="checkbox" id="pn" checked> ترقيم الصفحات</label>
+<label class="chk"><input type="checkbox" id="mir" checked> هوامش كتاب (الكعب بالجهة الداخلية)</label>
+<label class="chk"><input type="checkbox" id="recto"> كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)</label>
+<label class="chk"><input type="checkbox" id="blank" checked> تجاهل الأسطر الفارغة المتكررة</label>
+<div class="row">
+<button id="go">ترتيب الرواية ومعاينتها</button>
+<button id="pdf" class="alt">حفظ كـ PDF</button>
+<button id="clr" class="alt">مسح كل شي</button>
+</div>
+<div id="status"></div>
+<div class="hint" style="color:var(--gold2);opacity:1">اضغط «حفظ كـ PDF» فتظهر المعاينة تحت، راجعها، وإذا تمام اضغط «تم» وينزل الملف مباشرة بمقاس الصفحة الدقيق. زر «طباعة» احتياطي إذا منع المتصفح التنزيل.</div>
+</div>
+
+<div id="bookwrap"><div id="book"></div></div>
+</div>
+
+<div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok">تم ✓ تنزيل PDF</button><button id="edit" class="alt">تعديل</button><button id="prt" class="alt">طباعة (احتياط)</button></div>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5;
+var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={"الصق النص فيرتب نفسه مباشرة بحجم خط مناسب للصفحة تلقائياً، والعناوين والفصول بحجم وشكل مختلف. يشتغل بالكامل على جهازك بدون إنترنت، لا يرسل ولا يحفظ أي شي. الصفحة 5 × 8 بوصة (12.7 × 20.32 سم).": "Paste your text and it arranges itself with a suitable font size; titles and chapters get a distinct style. Works fully on your device, offline: nothing is sent or saved. Default page: 5 × 8 in (12.7 × 20.32 cm).", "عنوان الرواية": "Book title", "المؤلف": "Author", "صورة الغلاف (اختياري)": "Cover image (optional)", "ملاءمة الغلاف": "Cover fit", "تعبئة كاملة (قص الزائد)": "Fill page (crop excess)", "كاملة بدون قص": "Whole image, no crop", "لون الإطار": "Frame color", "أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.": "Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.", "النص: الصق الفصول كما نسختها من تلگرام": "Text: paste chapters as copied from Telegram", "الصق كل الفصول هنا، مثلاً:\n(الفصل1)\nنص الفصل...\n(الفصل2)\nنص الفصل...": "Paste all chapters here, for example:\n(Chapter 1)\nChapter text...\n(Chapter 2)\nChapter text...", "أو افتح ملفاً نصياً:": "Or open a text file:", "يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.": "Auto-detects: Chapter 1, Chapter One, (Chapter1), Prologue, Epilogue, and Arabic chapter headings. Scene breaks such as *** or ---.", "⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)": "⚙ Advanced settings (optional, everything is automatic by default)", "حجم الورقة": "Paper size", "5×8 بوصة (12.7×20.32 سم)": "5×8 in (12.7×20.32 cm)", "6×9 بوصة": "6×9 in", "مخصص (بالسم)": "Custom (cm)", "عرض مخصص (سم)": "Custom width (cm)", "طول مخصص (سم)": "Custom height (cm)", "الخط": "Font", "نسخ / سيريف": "Naskh / Serif", "سان سيريف": "Sans serif", "أحادي": "Monospace", "حجم الخط (pt)": "Font size (pt)", "تلقائي": "Auto", "تباعد الأسطر": "Line spacing", "الاتجاه": "Direction", "تلقائي حسب النص": "Auto (from text)", "عربي (يمين ← يسار)": "Arabic (right-to-left)", "إنجليزي": "English (left-to-right)", "تلقائي لكل فقرة": "Auto per paragraph", "هامش علوي (in)": "Top margin (in)", "هامش سفلي (in)": "Bottom margin (in)", "هامش الكعب (in)": "Gutter margin (in)", "هامش خارجي (in)": "Outer margin (in)", "ثيم الصفحات": "Page theme", "كلاسيك (أبيض للطباعة)": "Classic (white, print-friendly)", "أسود وذهبي": "Black & gold", "بين الفقرات": "Between paragraphs", "إزاحة أول سطر (روايات)": "First-line indent (novel style)", "سطر فاصل صغير": "Small blank line", "تنظيف نص تلگرام (روابط، أوقات، توجيه، رموز مخفية)": "Clean Telegram text (links, times, forwards, hidden marks)", "صفحة عنوان": "Title page", "فهرس محتويات تلقائي": "Automatic table of contents", "ترقيم الصفحات": "Page numbers", "هوامش كتاب (الكعب بالجهة الداخلية)": "Book margins (gutter on the inside)", "كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)": "Every chapter starts on a right-hand page (premium print standard)", "تجاهل الأسطر الفارغة المتكررة": "Ignore repeated blank lines", "ترتيب الرواية ومعاينتها": "Arrange & preview", "حفظ كـ PDF": "Save as PDF", "مسح كل شي": "Clear everything", "اضغط «حفظ كـ PDF» فتظهر المعاينة تحت، راجعها، وإذا تمام اضغط «تم» وينزل الملف مباشرة بمقاس الصفحة الدقيق. زر «طباعة» احتياطي إذا منع المتصفح التنزيل.": "Tap “Save as PDF” to show the preview below, review it, and if it looks right tap “Done” to download the file at the exact page size. “Print” is a fallback if your browser blocks the download.", "راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.": "Review the book above. If all is well, tap “Done” to download the PDF.", "تم ✓ تنزيل PDF": "Done ✓ Download PDF", "تعديل": "Edit", "طباعة (احتياط)": "Print (fallback)", "✦ Author | مؤلف": "✦ Author"};
+function TR(a,e){return LANG==='ar'?a:e}
+function applyLang(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
+ L.forEach(function(n){if(n.__o===undefined)n.__o=n.nodeValue;var k=n.__o.trim();if(D[k]!==undefined)n.nodeValue=LANG==='en'?n.__o.replace(k,function(){return D[k]}):n.__o});
+ document.querySelectorAll('[placeholder]').forEach(function(el){if(el.__p===undefined)el.__p=el.getAttribute('placeholder');el.setAttribute('placeholder',LANG==='en'&&D[el.__p]!==undefined?D[el.__p]:el.__p)});
+ $('lang').textContent=LANG==='ar'?'EN':'ع'}
+
+function size(){var v=$('psz').value,P={'5x8':[5,8],a5:[5.827,8.268],'6x9':[6,9],a4:[8.268,11.693]};if(v==='custom'){var w=parseFloat($('cmw').value),h=parseFloat($('cmh').value);if(w>=5&&h>=5)return[w/2.54,h/2.54]}return P[v]||[5,8]}
+
+$('file').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('text').value=r.result;build()};r.readAsText(f,'utf-8')});
+$('text').addEventListener('paste',function(){$('status').textContent=TR('جارٍ الترتيب...',"Arranging...");setTimeout(function(){build()},300)});
+$('cover').addEventListener('change',function(e){
+ var f=e.target.files[0];if(!f){cover=null;return}
+ var r=new FileReader();
+ r.onload=function(){cover=r.result;var im=new Image();im.onload=function(){
+  var m=TR('الصورة ',"Image ")+im.width+'×'+im.height+TR(' بكسل'," px");
+  if(Math.abs((im.width/im.height)/(size()[0]/size()[1])-1)>0.03)m+=TR('، نسبتها تختلف عن نسبة الصفحة',", ratio differs from the page");
+  if(im.width<1000)m+=TR('، الدقة واطئة',", low resolution");
+  $('cinfo').textContent=m};im.src=cover};
+ r.readAsDataURL(f)});
+
+function cfg(){var g=function(i){return $(i).value},n=function(i,d){return parseFloat($(i).value)||d},k=function(i){return $(i).checked};
+ var tx=$('text').value,isA=(tx.match(/[\u0600-\u06FF]/g)||[]).length>=(tx.match(/[A-Za-z]/g)||[]).length;
+ return{title:g('title').trim(),author:g('author').trim(),font:g('font'),fs:n('fs',isA?12.5:11),lh:n('lh',isA?1.65:1.5),dir:g('dir')||(isA?'rtl':'ltr'),
+ mt:n('mt',.6),mb:n('mb',.7),mi:n('mi',.75),mo:n('mo',.5),theme:g('theme'),cfit:g('cfit'),cbg:g('cbg'),
+ pw:size()[0],ph:size()[1],para:g('para'),blank:k('blank'),clean:k('clean'),tp:k('tp'),toc:k('toc'),pn:k('pn'),mir:k('mir'),recto:k('recto')}}
+
+/* ---------- smart parsing ---------- */
+function norm(s){return s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+var ORD='(?:ال)?(?:اول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر|حادي|عشر\\S*|عشرون|ثلاثون|اربعون|خمسون|اخير)';
+var RA=new RegExp('^[^\\p{L}\\p{N}]*(?:ال)?(?:فصل|جزء|باب)\\s*[\\(\\[:：\\-–—.]*\\s*([\\d٠-٩]+|'+ORD+')','u');
+var RE=/^[^\p{L}\p{N}]*(chapter|part|book)\s+([\d]+|[ivxlc]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?![\p{L}])/iu;
+var RS=/^[^\p{L}\p{N}]*(?:ال)?(مقدمه|خاتمه|تمهيد|اهداء|برولوج|پرولوج|ابيلوج|epilogue|prologue|preface|introduction|dedication)[^\p{L}\p{N}]*$/iu;
+var SB=/^[\s*•⁂~_=\-–—.]{3,}$/;
+
+function heading(line){
+ if(line.length>70)return null;var t;
+ if(line.charAt(0)==='#')t=line.replace(/^#+\s*/,'');
+ else{var n=norm(line);if(RA.test(n)||RE.test(n)||RS.test(n))t=line;else return null}
+ t=t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'').replace(/(\p{L})(\d)/u,'$1 $2');
+ if(!t)return null;
+ var m=t.split(/\s*[:：]\s+|\s+[-–—]\s+/),main=m.shift();
+ return{t:'h',main:main,sub:m.join(' – ')}}
+
+function cleanText(s){
+ s=s.replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'').replace(/\u00a0/g,' ').replace(/https?:\/\/\S+|\bt\.me\/\S+/gi,'');
+ return s.split('\n').map(function(l){return l.replace(/^\[\d{1,2}[.\/]\d{1,2}[.\/]\d{2,4}[^\]]*\]\s*[^:]{0,40}:\s*/,'')})
+ .filter(function(l){l=l.trim();
+  if(/^(forwarded from|تم التوجيه من|تمت إعادة التوجيه من|تم إعادة توجيه|edited|reply to)/i.test(l))return false;
+  if(/^@\w+$/.test(l))return false;
+  if(/^\d{1,2}:\d{2}(\s?[ap]m)?$/i.test(l))return false;
+  if(/^[\d.,]+\s*[kKmM]$/.test(l)||/^[\d.,]+\s*(views|مشاهدة|مشاهدات)$/i.test(l))return false;
+  return true}).join('\n').replace(/[ \t]+/g,' ').replace(/\.{3,}/g,'…')}
+
+function parse(c){
+ var s=$('text').value.replace(/\r\n?/g,'\n');if(c.clean)s=cleanText(s);
+ var L=s.split('\n').map(function(x){return x.trim()}),B=[];
+ for(var i=0;i<L.length;i++){var l=L[i];if(!l){if(!c.blank)B.push({t:'gap'});continue}
+  if(SB.test(l)){B.push({t:'sb'});continue}
+  var h=heading(l);
+  if(h){
+   if(!h.sub){var j=i+1;while(j<L.length&&!L[j])j++;
+    var nx=L[j];
+    if(nx&&nx.length<=45&&nx.split(/\s+/).length<=7&&!/[.!?؟،,…"»:؛]$/.test(nx)&&!SB.test(nx)&&!heading(nx)){h.sub=nx;i=j}}
+   B.push(h);continue}
+  B.push({t:'p',x:l})}
+ return B}
+
+/* ---------- layout ---------- */
+function build(tp){
+ var c=cfg(),B=parse(c),chs=B.filter(function(b){return b.t==='h'});
+ book.style.zoom='';book.textContent='';curW=c.pw;
+ $('dyn').textContent='@page{size:'+c.pw+'in '+c.ph+'in;margin:0}:root{--pw:'+c.pw+'in;--ph:'+c.ph+'in}';
+ var rtl=c.dir!=='ltr',idx=0,covN=cover?1:0,off=0,page,inner,tocIn=[],dA=c.dir==='auto'?'auto':c.dir;
+ function empty(){return !inner.childNodes.length}
+ function over(){return inner.scrollHeight>inner.clientHeight+1}
+ function newPage(){
+  idx++;page=document.createElement('div');page.className='page'+(c.theme?' '+c.theme:'');
+  inner=document.createElement('div');inner.className='inner';
+  var odd=(idx-covN)%2===1,gl=c.mir?(odd!==rtl):!rtl;
+  inner.style.top=c.mt+'in';inner.style.bottom=c.mb+'in';
+  inner.style.left=(gl?c.mi:c.mo)+'in';inner.style.right=(gl?c.mo:c.mi)+'in';
+  inner.style.fontFamily=c.font;inner.style.fontSize=c.fs+'pt';inner.style.lineHeight=c.lh;
+  inner.dir=c.dir==='auto'?'rtl':c.dir;
+  page.appendChild(inner);
+  if(c.pn){var n=document.createElement('div');n.className='pn';n.style.bottom=Math.max(.15,c.mb/2-.1)+'in';n.style.fontFamily=c.font;n.textContent=String(idx-covN-off);page.appendChild(n)}
+  book.appendChild(page)}
+ function rmPn(){var p=page.querySelector('.pn');if(p)page.removeChild(p)}
+ function bare(){newPage();page.removeChild(inner);rmPn()}
+
+ if(cover){bare();var im=document.createElement('img');im.className='cov '+c.cfit;im.alt='';im.src=cover;
+  if(c.cfit==='fit')page.style.background=c.cbg;page.appendChild(im);if(c.theme&&c.cfit!=='fit')page.style.background=''}
+ if(c.tp&&(c.title||c.author)){
+  bare();off++;var d=document.createElement('div');d.className='tp';d.style.fontFamily=c.font;d.dir=dA;
+  var t=document.createElement('div');t.className='t';t.textContent=c.title;d.appendChild(t);
+  var a=document.createElement('div');a.className='a';a.textContent=c.author;d.appendChild(a);page.appendChild(d)}
+ var tocN=0;
+ if(c.toc&&chs.length){
+  var eh=c.fs*PX/72*c.lh*1.2+6,per=Math.max(1,Math.floor(((c.ph-c.mt-c.mb)*PX-70)/eh));
+  tocN=tp||Math.ceil(chs.length/per);
+  for(var q=0;q<tocN;q++){newPage();rmPn();tocIn.push(inner);off++}
+  var th=document.createElement('div');th.className='toc';var h3=document.createElement('h3');h3.textContent=TR('المحتويات',"Contents");th.appendChild(h3);tocIn[0].appendChild(th)}
+
+ function fresh(){
+  if(!empty())newPage();
+  if(c.recto&&(idx-covN)%2===0){rmPn();newPage()}}
+ function para(text,first){
+  var words=text.split(/\s+/),cont=false;
+  while(words.length){
+   var p=document.createElement('p');p.dir=dA;if(first||cont)p.className='first';if(c.para==='space')p.classList.add('sp');
+   inner.appendChild(p);p.textContent=words.join(' ');
+   if(!over())break;
+   var lo=0,hi=words.length-1;
+   while(lo<hi){var m=Math.ceil((lo+hi)/2);p.textContent=words.slice(0,m).join(' ');if(over())hi=m-1;else lo=m}
+   if(lo===0){p.textContent=words[0];if(over()&&inner.childNodes.length>1){inner.removeChild(p);newPage();continue}}
+   p.textContent=words.slice(0,Math.max(1,lo)).join(' ');
+   words=words.slice(Math.max(1,lo));
+   if(words.length){p.classList.add('cut');newPage();cont=true}}}
+
+ if(!chs.length&&B.length&&B[0].t!=='h'){}
+ newPage();
+ var nf=true,k=0;
+ B.forEach(function(b){
+  if(b.t==='h'){
+   fresh();var d=document.createElement('div');d.className='ch';d.dir=dA;
+   var h=document.createElement('h2');h.textContent=b.main;d.appendChild(h);
+   var o=document.createElement('div');o.className='orn';
+   if(b.sub){var s=document.createElement('div');s.className='st';s.textContent=b.sub;d.appendChild(s)}
+   d.appendChild(o);inner.appendChild(d);rmPn();b.pg=idx-covN-off;newPage();nf=true}
+  else if(b.t==='gap'){if(!empty()){var g=document.createElement('div');g.style.height='1em';inner.appendChild(g);if(over())inner.removeChild(g)}}
+  else if(b.t==='sb'){
+   var s2=document.createElement('div');s2.className='sb';s2.textContent='* * *';inner.appendChild(s2);
+   if(over()){inner.removeChild(s2);newPage();s2.textContent='* * *'}nf=true}
+  else{para(b.x,nf);nf=false}});
+ if(book.lastChild&&empty()&&book.children.length>1)book.removeChild(book.lastChild);
+
+ if(tocN){
+  var pos=0;
+  for(var e=0;e<chs.length;e++){
+   var r=document.createElement('div');r.className='te';r.dir=dA==='auto'?'rtl':dA;
+   var a1=document.createElement('span');a1.textContent=chs[e].main+(chs[e].sub?' — '+chs[e].sub:'');
+   var f=document.createElement('i'),nn=document.createElement('span');nn.textContent=String(chs[e].pg);
+   r.appendChild(a1);r.appendChild(f);r.appendChild(nn);
+   inner=tocIn[pos];inner.appendChild(r);
+   if(over()){inner.removeChild(r);pos++;if(pos>=tocIn.length)return build(tocN+1);inner=tocIn[pos];inner.appendChild(r)}}}
+
+ fit();
+ $('status').textContent=TR('تم: ',"Done: ")+book.children.length+TR(' صفحة، و'," pages, ")+chs.length+TR(' فصل مكتشف.'," chapters detected.");
+ return book.children.length}
+
+function fit(){var av=Math.min(document.documentElement.clientWidth-28,760),w=curW*PX;book.style.zoom=av<w?av/w:''}
+document.querySelectorAll('details input,details select,.chk input').forEach(function(el){el.addEventListener('change',function(){if(book.children.length&&$('text').value.trim())build()})});
+window.addEventListener('resize',function(){if(book.children.length)fit()});
+$('go').addEventListener('click',function(){
+ if(!$('text').value.trim()){$('status').textContent=TR('الصق النص أولاً.',"Paste your text first.");return}
+ $('status').textContent=TR('جارٍ الترتيب...',"Arranging...");
+ setTimeout(function(){build();book.scrollIntoView({behavior:'smooth'})},30)});
+$('pdf').addEventListener('click',function(){
+ if(!$('text').value.trim()){$('status').textContent=TR('الصق النص أولاً.',"Paste your text first.");return}
+ build();$('bar').hidden=false;$('bmsg').textContent=TR('راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.',"Review the book above. If all is well, tap “Done” to download the PDF.");
+ book.scrollIntoView({behavior:'smooth'})});
+$('edit').addEventListener('click',function(){$('bar').hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
+$('prt').addEventListener('click',function(){window.print()});
+
+function renderPage(pg,c,css,W,H){return new Promise(function(res,rej){
+ var cl=pg.cloneNode(true);cl.style.width=c.pw+'in';cl.style.height=c.ph+'in';cl.style.boxShadow='none';
+ var sc=W/(c.pw*96);
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject width="'+(c.pw*96)+'" height="'+(c.ph*96)+'" transform="scale('+sc+')"><div xmlns="http://www.w3.org/1999/xhtml"><style>'+css+'</style>'+new XMLSerializer().serializeToString(cl)+'</div></foreignObject></svg>';
+ var im=new Image();
+ im.onload=function(){try{var cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
+  cv.toBlob(function(b){if(!b)return rej(new Error('canvas'));b.arrayBuffer().then(function(a){res(new Uint8Array(a))})},'image/jpeg',0.88)}catch(e){rej(e)}};
+ im.onerror=function(){rej(new Error('img'))};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+
+async function makePdf(c,prog){
+ var pgs=book.querySelectorAll('.page'),N=pgs.length,W=Math.round(c.pw*200),H=Math.round(c.ph*200);
+ var css=document.querySelector('style:not(#dyn)').textContent,parts=[],off=0,xr=[],w=(c.pw*72).toFixed(2),h=(c.ph*72).toFixed(2);
+ function add(x){if(typeof x==='string')x=new TextEncoder().encode(x);parts.push(x);off+=x.length}
+ function obj(n,b){xr[n]=off;add(n+' 0 obj\n'+b+'\nendobj\n')}
+ add('%PDF-1.4\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ var kids=[];for(var i=0;i<N;i++)kids.push((3+3*i)+' 0 R');
+ obj(2,'<< /Type /Pages /Count '+N+' /Kids ['+kids.join(' ')+'] >>');
+ for(i=0;i<N;i++){
+  prog(i+1,N);await new Promise(function(r){setTimeout(r,0)});
+  var jp=await renderPage(pgs[i],c,css,W,H),cs='q '+w+' 0 0 '+h+' 0 0 cm /Im0 Do Q';
+  obj(3+3*i,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 '+(5+3*i)+' 0 R >> >> /Contents '+(4+3*i)+' 0 R >>');
+  obj(4+3*i,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  xr[5+3*i]=off;add((5+3*i)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jp.length+' >>\nstream\n');add(jp);add('\nendstream\nendobj\n')}
+ var xo=off,T=3*N+3;add('xref\n0 '+T+'\n0000000000 65535 f \n');
+ for(var n=1;n<T;n++)add(String(xr[n]).padStart(10,'0')+' 00000 n \n');
+ add('trailer\n<< /Size '+T+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'})}
+
+$('ok').addEventListener('click',async function(){
+ if(!$('text').value.trim())return;
+ var b=$('ok');b.disabled=true;build();var c=cfg();
+ try{
+  var blob=await makePdf(c,function(i,N){$('bmsg').textContent=TR('جارٍ تجهيز PDF: صفحة ',"Preparing PDF: page ")+i+TR(' من '," of ")+N+'...'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(c.title||'book')+'.pdf';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+  $('bmsg').textContent=TR('تم التنزيل ✓ (',"Downloaded ✓ (")+(blob.size/1048576).toFixed(1)+TR(' ميغا). تلقاه بمجلد التنزيلات.'," MB). Find it in your Downloads folder.")}
+ catch(e){$('bmsg').textContent=TR('تعذر التنزيل المباشر (قد يمنع المتصفح استخراج الصور). استخدم زر «طباعة».',"Direct download failed (the browser may block image extraction). Use the “Print” button.")}
+ b.disabled=false});
+$('clr').addEventListener('click',function(){
+ $('text').value='';$('title').value='';$('author').value='';cover=null;$('cover').value='';
+ $('cinfo').textContent=TR('أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.',"Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.");
+ book.textContent='';$('bar').hidden=true;$('status').textContent=TR('تم المسح.',"Cleared.")});
+$('lang').addEventListener('click',function(){LANG=LANG==='ar'?'en':'ar';applyLang()});
+applyLang();
+})();
+</script>
+</body>
+</html>
