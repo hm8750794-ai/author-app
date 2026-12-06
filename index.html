@@ -70,6 +70,29 @@ button.alt{background:transparent;color:var(--gold)}
 .frm.diamond i.a{top:-5px;left:-5px}.frm.diamond i.b{top:-5px;right:-5px}.frm.diamond i.c{bottom:-5px;left:-5px}.frm.diamond i.d{bottom:-5px;right:-5px}
 .frm.corners i{width:.4in;height:.4in;border:0 solid currentColor}
 .frm.corners i.a{top:0;left:0;border-width:2px 0 0 2px}.frm.corners i.b{top:0;right:0;border-width:2px 2px 0 0}.frm.corners i.c{bottom:0;left:0;border-width:0 0 2px 2px}.frm.corners i.d{bottom:0;right:0;border-width:0 2px 2px 0}
+.pn.dia,.pn.line{display:flex;justify-content:center;align-items:center;gap:.5em}
+.pn.dia i{width:6px;height:6px;background:currentColor;transform:rotate(45deg)}
+.pn.line i{width:.35in;height:1px;background:currentColor}
+.pn.circ span{display:inline-block;min-width:1.7em;height:1.7em;line-height:1.6em;border:1px solid currentColor;border-radius:50%}
+.rh,.ft{position:absolute;left:0;right:0;text-align:center;font-size:9pt;opacity:.75;font-style:italic}
+.ft{bottom:.06in;font-size:8pt}
+.sh{font-weight:bold;text-indent:0;margin:.9em 0 .35em;line-height:1.35}
+.sh2{font-size:1.3em;text-align:center}.sh3{font-size:1.1em}
+.inner p.li{text-indent:0;padding-inline-start:1.6em;position:relative;margin:.1em 0}
+.inner p.li .mk{position:absolute;inset-inline-start:.2em;font-weight:normal}
+.sbd{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.9em 0}
+.sbd:before,.sbd:after{content:"";width:1.2in;max-width:30%;height:1px;background:currentColor;opacity:.6}
+.sbd i{width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+.sbl{width:1in;height:1px;background:currentColor;margin:1em auto;opacity:.7}
+.tb{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.92em;text-indent:0}
+.tb td,.tb th{border:1px solid currentColor;padding:.25em .4em;text-align:start}
+.tb th{font-weight:bold;background:rgba(128,128,128,.15)}
+.fig{margin:.5em 0}
+.cap{font-size:.85em;text-align:center;font-style:italic;margin-top:4px;text-indent:0}
+.pgfig{display:flex;flex-direction:column;height:100%}
+.pgfig .pgimg{flex:1;min-height:0;height:auto}
+.fns{position:absolute;border-top:1px solid currentColor;padding-top:3px;text-align:justify}
+sup{font-size:.7em;line-height:0}
 #bookwrap{padding-bottom:120px}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#0a0a0a;border-top:1px solid var(--gold);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:9}
 #bar[hidden]{display:none}
@@ -106,9 +129,12 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div class="hint" id="cinfo">أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.</div>
 <label style="margin-top:10px">النص</label>
 <textarea id="text" placeholder="الصق كل الفصول هنا، مثلاً:&#10;(الفصل1)&#10;نص الفصل...&#10;(الفصل2)&#10;نص الفصل..."></textarea>
-<div class="row" style="margin-top:8px;align-items:center"><label class="fbtn" for="iadd" style="margin:0">إضافة صورة</label><input type="file" id="iadd" accept="image/*" hidden><select id="imode" style="width:auto"><option value="in">ضمن النص</option><option value="page">صفحة وحدها</option></select><input type="color" id="tcol" value="#c0392b" style="width:44px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"><button id="tapply" class="alt">لوّن المحدد</button></div>
+<div class="row" style="margin-top:8px;align-items:center"><label class="fbtn" for="iadd" style="margin:0">إضافة صورة</label><input type="file" id="iadd" accept="image/*" hidden><select id="imode" style="width:auto"><option value="in">ضمن النص</option><option value="page">صفحة وحدها</option></select><input type="color" id="tcol" value="#c0392b" style="width:44px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"><button id="tapply" class="alt">لوّن المحدد</button><button id="wcadd" class="alt">ثبّت لون الكلمة</button></div>
+<div id="wclist" class="row"></div>
 <div id="ilist" class="row"></div>
 <div class="hint">ضع المؤشر بالنص ثم اختر الصورة وطريقة عرضها. وحدد كلمة أو جملة ثم اضغط «لوّن المحدد».</div>
+<div class="hint">حدد كلمة ثم اضغط «ثبّت لون الكلمة» فتتلون بكل مكان تظهر فيه تلقائياً.</div>
+<div class="hint">صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لتسمية الصورة.</div>
 <div class="hint">أو افتح ملفاً نصياً: <label class="fbtn" for="file">اختيار ملف</label><input type="file" id="file" accept=".txt,.md,text/plain" hidden><span class="fname" id="fname">لم يتم اختيار ملف</span></div>
 <div class="hint">يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.</div>
 </div>
@@ -119,9 +145,16 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div><label>حجم الورقة</label><select id="psz"><option value="5x8">5×8 بوصة (12.7×20.32 سم)</option><option value="a5">A5</option><option value="6x9">6×9 بوصة</option><option value="a4">A4</option><option value="custom">مخصص (بالسم)</option></select></div>
 <div><label>عرض مخصص (سم)</label><input type="number" id="cmw" placeholder="12.7" step="0.1" min="5"></div>
 <div><label>طول مخصص (سم)</label><input type="number" id="cmh" placeholder="20.32" step="0.1" min="5"></div>
-<div><label>الخط</label><select id="font">
-<option value='"Amiri","Traditional Arabic","Noto Naskh Arabic","Times New Roman",serif'>نسخ / سيريف</option>
-<option value='"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif'>سان سيريف</option><option value='"Courier New",monospace'>أحادي</option></select></div>
+<div><label>الخط (عربي)</label><select id="fontA"><option value="">تلقائي</option><option value="Amiri">Amiri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Traditional Arabic">Traditional Arabic</option><option value="Simplified Arabic">Simplified Arabic</option><option value="Arabic Typesetting">Arabic Typesetting</option><option value="Sakkal Majalla">Sakkal Majalla</option><option value="Andalus">Andalus</option><option value="Tahoma">Tahoma</option><option value="Segoe UI">Segoe UI</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option><option value="Calibri">Calibri</option><option value="Cairo">Cairo</option><option value="Tajawal">Tajawal</option><option value="Noto Kufi Arabic">Noto Kufi Arabic</option><option value="Scheherazade New">Scheherazade New</option><option value="Lateef">Lateef</option><option value="Dubai">Dubai</option><option value="Courier New">Courier New</option></select></div>
+<div><label>الخط (للكلمات الإنجليزية)</label><select id="fontL"><option value="">تلقائي</option><option value="Times New Roman">Times New Roman</option><option value="Georgia">Georgia</option><option value="Garamond">Garamond</option><option value="Palatino Linotype">Palatino Linotype</option><option value="Book Antiqua">Book Antiqua</option><option value="Cambria">Cambria</option><option value="Baskerville">Baskerville</option><option value="Arial">Arial</option><option value="Calibri">Calibri</option><option value="Verdana">Verdana</option><option value="Tahoma">Tahoma</option><option value="Trebuchet MS">Trebuchet MS</option><option value="Century Gothic">Century Gothic</option><option value="Segoe UI">Segoe UI</option><option value="Courier New">Courier New</option><option value="Consolas">Consolas</option><option value="Comic Sans MS">Comic Sans MS</option></select></div>
+<div><label>لون الورق</label><select id="paper"><option value="">أبيض</option><option value="#f6edd6">كريمي</option><option value="#fbf6e4">عاجي</option><option value="#eee2c3">رملي</option><option value="#ececec">رمادي فاتح</option></select></div>
+<div><label>رأس الصفحة</label><select id="hdr"><option value="">بدون</option><option value="title">عنوان الكتاب</option><option value="chapter">عنوان الفصل</option><option value="both">متناوب (كتاب/فصل)</option><option value="custom">نص مخصص</option></select></div>
+<div><label>نص الرأس المخصص</label><input type="text" id="htx"></div>
+<div><label>نص التذييل</label><input type="text" id="ftx"></div>
+<div><label>شكل الترقيم</label><select id="pnst"><option value="plain">عادي</option><option value="dash">شرطتان</option><option value="brk">أقواس « »</option><option value="dia">ماسات</option><option value="circ">دائرة</option><option value="line">خطوط</option></select></div>
+<div><label>أرقام الصفحات</label><select id="pdig"><option value="en">إنجليزية 123</option><option value="ar">عربية ١٢٣</option></select></div>
+<div><label>لون الترقيم</label><input type="color" id="ncol" value="#8a6d1f" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"></div>
+<div><label>فاصل المشاهد</label><select id="sbs"><option value="stars">نجوم</option><option value="dia">ماسة</option><option value="line">خط</option><option value="dots">نقاط</option></select></div>
 <div><label>حجم الخط (pt)</label><input type="number" id="fs" value="" placeholder="تلقائي" min="7" max="30" step="0.5"></div>
 <div><label>تباعد الأسطر</label><input type="number" id="lh" value="" placeholder="تلقائي" min="1" max="3" step="0.1"></div>
 <div><label>الاتجاه</label><select id="dir"><option value="">تلقائي حسب النص</option><option value="rtl">عربي (يمين ← يسار)</option><option value="ltr">إنجليزي</option><option value="auto">تلقائي لكل فقرة</option></select></div>
@@ -135,15 +168,18 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div><label>لون زخرفة الصفحة</label><input type="color" id="fcol" value="#b8962e" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"></div>
 </div>
 </details>
-<label class="chk"><input type="checkbox" id="clean" checked> تنظيف النصوص (روابط، أوقات، توجيه، رموز مخفية)</label>
+<label class="chk"><input type="checkbox" id="clean" checked> تنظيف نص تلگرام (روابط، أوقات، توجيه، رموز مخفية)</label>
 <label class="chk"><input type="checkbox" id="tp" checked> صفحة عنوان</label>
 <label class="chk"><input type="checkbox" id="toc" checked> فهرس محتويات تلقائي</label>
 <label class="chk"><input type="checkbox" id="pn" checked> ترقيم الصفحات</label>
 <label class="chk"><input type="checkbox" id="mir" checked> هوامش كتاب (الكعب بالجهة الداخلية)</label>
 <label class="chk"><input type="checkbox" id="recto"> كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)</label>
 <label class="chk"><input type="checkbox" id="blank" checked> تجاهل الأسطر الفارغة المتكررة</label>
+<label class="chk"><input type="checkbox" id="wid" checked> منع الأسطر اليتيمة والأرملة</label>
+<label class="chk"><input type="checkbox" id="grid"> محاذاة شبكة الأسطر</label>
+<label class="chk"><input type="checkbox" id="endorn"> زخرفة ختامية بنهاية كل فصل</label>
 <div class="row">
-<button id="go">ترتيب النصوص ومعاينتها</button>
+<button id="go">ترتيب الرواية ومعاينتها</button>
 <button id="pdf" class="alt">حفظ كـ PDF</button>
 <button id="clr" class="alt">مسح كل شي</button>
 </div>
@@ -158,17 +194,18 @@ html,body{background:#fff!important;margin:0;padding:0}
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[];
-var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={"الصق النص فيرتب نفسه مباشرة بحجم خط مناسب للصفحة تلقائياً، والعناوين والفصول بحجم وشكل مختلف. يشتغل بالكامل على جهازك بدون إنترنت، لا يرسل ولا يحفظ أي شي. الصفحة 5 × 8 بوصة (12.7 × 20.32 سم).": "Paste your text and it arranges itself with a suitable font size; titles and chapters get a distinct style. Works fully on your device, offline: nothing is sent or saved. Default page: 5 × 8 in (12.7 × 20.32 cm).", "العنوان": "Title", "المؤلف": "Author", "صورة الغلاف (اختياري)": "Cover image (optional)", "ملاءمة الغلاف": "Cover fit", "تعبئة كاملة (قص الزائد)": "Fill page (crop excess)", "كاملة بدون قص": "Whole image, no crop", "لون الإطار": "Frame color", "أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.": "Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.", "النص": "Text", "الصق كل الفصول هنا، مثلاً:\n(الفصل1)\nنص الفصل...\n(الفصل2)\nنص الفصل...": "Paste all chapters here, for example:\n(Chapter 1)\nChapter text...\n(Chapter 2)\nChapter text...", "أو افتح ملفاً نصياً:": "Or open a text file:", "يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.": "Auto-detects: Chapter 1, Chapter One, (Chapter1), Prologue, Epilogue, and Arabic chapter headings. Scene breaks such as *** or ---.", "⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)": "⚙ Advanced settings (optional, everything is automatic by default)", "حجم الورقة": "Paper size", "5×8 بوصة (12.7×20.32 سم)": "5×8 in (12.7×20.32 cm)", "6×9 بوصة": "6×9 in", "مخصص (بالسم)": "Custom (cm)", "عرض مخصص (سم)": "Custom width (cm)", "طول مخصص (سم)": "Custom height (cm)", "الخط": "Font", "نسخ / سيريف": "Naskh / Serif", "سان سيريف": "Sans serif", "أحادي": "Monospace", "حجم الخط (pt)": "Font size (pt)", "تلقائي": "Auto", "تباعد الأسطر": "Line spacing", "الاتجاه": "Direction", "تلقائي حسب النص": "Auto (from text)", "عربي (يمين ← يسار)": "Arabic (right-to-left)", "إنجليزي": "English (left-to-right)", "تلقائي لكل فقرة": "Auto per paragraph", "هامش علوي (in)": "Top margin (in)", "هامش سفلي (in)": "Bottom margin (in)", "هامش الكعب (in)": "Gutter margin (in)", "هامش خارجي (in)": "Outer margin (in)", "ثيم الصفحات": "Page theme", "كلاسيك (أبيض للطباعة)": "Classic (white, print-friendly)", "أسود وذهبي": "Black & gold", "بين الفقرات": "Between paragraphs", "إزاحة أول سطر (روايات)": "First-line indent (novel style)", "سطر فاصل صغير": "Small blank line", "تنظيف النصوص (روابط، أوقات، توجيه، رموز مخفية)": "Clean texts (links, times, forwards, hidden marks)", "صفحة عنوان": "Title page", "فهرس محتويات تلقائي": "Automatic table of contents", "ترقيم الصفحات": "Page numbers", "هوامش كتاب (الكعب بالجهة الداخلية)": "Book margins (gutter on the inside)", "كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)": "Every chapter starts on a right-hand page (premium print standard)", "تجاهل الأسطر الفارغة المتكررة": "Ignore repeated blank lines", "ترتيب النصوص ومعاينتها": "Arrange & preview texts", "حفظ كـ PDF": "Save as PDF", "مسح كل شي": "Clear everything", "اضغط «حفظ كـ PDF» فتظهر المعاينة تحت، راجعها، وإذا تمام اضغط «تم» وينزل الملف مباشرة بمقاس الصفحة الدقيق. زر «طباعة» احتياطي إذا منع المتصفح التنزيل.": "Tap “Save as PDF” to show the preview below, review it, and if it looks right tap “Done” to download the file at the exact page size. “Print” is a fallback if your browser blocks the download.", "راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.": "Review the book above. If all is well, tap “Done” to download the PDF.", "تم ✓ تنزيل PDF": "Done ✓ Download PDF", "تعديل": "Edit", "طباعة (احتياط)": "Print (fallback)", "✦ Author | مؤلف": "✦ Author"};
+var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[];
+var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={"الصق النص فيرتب نفسه مباشرة بحجم خط مناسب للصفحة تلقائياً، والعناوين والفصول بحجم وشكل مختلف. يشتغل بالكامل على جهازك بدون إنترنت، لا يرسل ولا يحفظ أي شي. الصفحة 5 × 8 بوصة (12.7 × 20.32 سم).": "Paste your text and it arranges itself with a suitable font size; titles and chapters get a distinct style. Works fully on your device, offline: nothing is sent or saved. Default page: 5 × 8 in (12.7 × 20.32 cm).", "العنوان": "Title", "المؤلف": "Author", "صورة الغلاف (اختياري)": "Cover image (optional)", "ملاءمة الغلاف": "Cover fit", "تعبئة كاملة (قص الزائد)": "Fill page (crop excess)", "كاملة بدون قص": "Whole image, no crop", "لون الإطار": "Frame color", "أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.": "Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.", "النص": "Text", "الصق كل الفصول هنا، مثلاً:\n(الفصل1)\nنص الفصل...\n(الفصل2)\nنص الفصل...": "Paste all chapters here, for example:\n(Chapter 1)\nChapter text...\n(Chapter 2)\nChapter text...", "أو افتح ملفاً نصياً:": "Or open a text file:", "يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.": "Auto-detects: Chapter 1, Chapter One, (Chapter1), Prologue, Epilogue, and Arabic chapter headings. Scene breaks such as *** or ---.", "⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)": "⚙ Advanced settings (optional, everything is automatic by default)", "حجم الورقة": "Paper size", "5×8 بوصة (12.7×20.32 سم)": "5×8 in (12.7×20.32 cm)", "6×9 بوصة": "6×9 in", "مخصص (بالسم)": "Custom (cm)", "عرض مخصص (سم)": "Custom width (cm)", "طول مخصص (سم)": "Custom height (cm)", "الخط": "Font", "نسخ / سيريف": "Naskh / Serif", "سان سيريف": "Sans serif", "أحادي": "Monospace", "حجم الخط (pt)": "Font size (pt)", "تلقائي": "Auto", "تباعد الأسطر": "Line spacing", "الاتجاه": "Direction", "تلقائي حسب النص": "Auto (from text)", "عربي (يمين ← يسار)": "Arabic (right-to-left)", "إنجليزي": "English (left-to-right)", "تلقائي لكل فقرة": "Auto per paragraph", "هامش علوي (in)": "Top margin (in)", "هامش سفلي (in)": "Bottom margin (in)", "هامش الكعب (in)": "Gutter margin (in)", "هامش خارجي (in)": "Outer margin (in)", "ثيم الصفحات": "Page theme", "كلاسيك (أبيض للطباعة)": "Classic (white, print-friendly)", "أسود وذهبي": "Black & gold", "بين الفقرات": "Between paragraphs", "إزاحة أول سطر (روايات)": "First-line indent (novel style)", "سطر فاصل صغير": "Small blank line", "تنظيف نص تلگرام (روابط، أوقات، توجيه، رموز مخفية)": "Clean Telegram text (links, times, forwards, hidden marks)", "صفحة عنوان": "Title page", "فهرس محتويات تلقائي": "Automatic table of contents", "ترقيم الصفحات": "Page numbers", "هوامش كتاب (الكعب بالجهة الداخلية)": "Book margins (gutter on the inside)", "كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)": "Every chapter starts on a right-hand page (premium print standard)", "تجاهل الأسطر الفارغة المتكررة": "Ignore repeated blank lines", "ترتيب الرواية ومعاينتها": "Arrange & preview", "حفظ كـ PDF": "Save as PDF", "مسح كل شي": "Clear everything", "اضغط «حفظ كـ PDF» فتظهر المعاينة تحت، راجعها، وإذا تمام اضغط «تم» وينزل الملف مباشرة بمقاس الصفحة الدقيق. زر «طباعة» احتياطي إذا منع المتصفح التنزيل.": "Tap “Save as PDF” to show the preview below, review it, and if it looks right tap “Done” to download the file at the exact page size. “Print” is a fallback if your browser blocks the download.", "راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.": "Review the book above. If all is well, tap “Done” to download the PDF.", "تم ✓ تنزيل PDF": "Done ✓ Download PDF", "تعديل": "Edit", "طباعة (احتياط)": "Print (fallback)", "✦ Author | مؤلف": "✦ Author"};
 D['اختيار ملف']='Choose file';D['لم يتم اختيار ملف']='No file chosen';
 Object.assign(D,{"إضافة صورة": "Add image", "ضمن النص": "Inside text", "صفحة وحدها": "Own page", "لوّن المحدد": "Color selection", "إطار الصفحة": "Page frame", "بدون": "None", "خط بسيط": "Simple line", "خط مزدوج": "Double line", "حواف مدورة": "Rounded", "زوايا": "Corner marks", "زخرفة ماسية": "Diamond ornament", "لون زخرفة الصفحة": "Page frame color", "ضع المؤشر بالنص ثم اختر الصورة وطريقة عرضها. وحدد كلمة أو جملة ثم اضغط «لوّن المحدد».": "Place the cursor in the text, then pick an image and how to show it. Select a word or phrase and tap “Color selection”."});
+Object.assign(D,{"الخط (عربي)": "Font (Arabic)", "الخط (للكلمات الإنجليزية)": "Font (English words)", "لون الورق": "Paper color", "أبيض": "White", "كريمي": "Cream", "عاجي": "Ivory", "رملي": "Sand", "رمادي فاتح": "Light gray", "رأس الصفحة": "Page header", "عنوان الكتاب": "Book title", "عنوان الفصل": "Chapter title", "متناوب (كتاب/فصل)": "Alternating (book/chapter)", "نص مخصص": "Custom text", "نص الرأس المخصص": "Custom header text", "نص التذييل": "Footer text", "شكل الترقيم": "Number style", "عادي": "Plain", "شرطتان": "Dashes", "أقواس « »": "Guillemets « »", "ماسات": "Diamonds", "دائرة": "Circle", "خطوط": "Lines", "أرقام الصفحات": "Page digits", "إنجليزية 123": "Western 123", "عربية ١٢٣": "Arabic ١٢٣", "لون الترقيم": "Number color", "فاصل المشاهد": "Scene break", "نجوم": "Stars", "ماسة": "Diamond", "خط": "Line", "نقاط": "Dots", "منع الأسطر اليتيمة والأرملة": "Avoid widows and orphans", "محاذاة شبكة الأسطر": "Align to line grid", "زخرفة ختامية بنهاية كل فصل": "Closing ornament at each chapter end", "ثبّت لون الكلمة": "Lock word color", "حدد كلمة ثم اضغط «ثبّت لون الكلمة» فتتلون بكل مكان تظهر فيه تلقائياً.": "Select a word and tap “Lock word color”: it is colored everywhere it appears.", "صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لتسمية الصورة.": "Syntax: ## subheading, ### smaller heading, • bullet, 1. numbered item, | cell | cell | for tables, [[^note text]] for a footnote, [[img:1|caption]] to caption an image."});
 function TR(a,e){return LANG==='ar'?a:e}
 function applyLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
  L.forEach(function(n){if(n.__o===undefined)n.__o=n.nodeValue;var k=n.__o.trim();if(D[k]!==undefined)n.nodeValue=LANG==='en'?n.__o.replace(k,function(){return D[k]}):n.__o});
  document.querySelectorAll('[placeholder]').forEach(function(el){if(el.__p===undefined)el.__p=el.getAttribute('placeholder');el.setAttribute('placeholder',LANG==='en'&&D[el.__p]!==undefined?D[el.__p]:el.__p)});
- renderImgs();$('lang').textContent=LANG==='ar'?'EN':'ع';
+ renderImgs();renderWC();$('lang').textContent=LANG==='ar'?'EN':'ع';
  if(book.children.length&&$('text').value.trim())build()}
 
 function size(){var v=$('psz').value,P={'5x8':[5,8],a5:[5.827,8.268],'6x9':[6,9],a4:[8.268,11.693]};if(v==='custom'){var w=parseFloat($('cmw').value),h=parseFloat($('cmh').value);if(w>=5&&h>=5)return[w/2.54,h/2.54]}return P[v]||[5,8]}
@@ -187,9 +224,9 @@ $('cover').addEventListener('change',function(e){
 
 function cfg(){var g=function(i){return $(i).value},n=function(i,d){return parseFloat($(i).value)||d},k=function(i){return $(i).checked};
  var tx=$('text').value,isA=(tx.match(/[\u0600-\u06FF]/g)||[]).length>=(tx.match(/[A-Za-z]/g)||[]).length;
- return{title:g('title').trim(),author:g('author').trim(),font:g('font'),fs:n('fs',isA?12.5:11),lh:n('lh',isA?1.65:1.5),dir:g('dir')||(isA?'rtl':'ltr'),
+ return{title:g('title').trim(),author:g('author').trim(),font:(g('fontL')?'"'+g('fontL')+'",':'')+(g('fontA')?'"'+g('fontA')+'",':'')+(isA?'"Amiri","Traditional Arabic","Noto Naskh Arabic",serif':'"Times New Roman",serif'),fs:n('fs',isA?12.5:11),lh:n('lh',isA?1.65:1.5),dir:g('dir')||(isA?'rtl':'ltr'),
  mt:n('mt',.6),mb:n('mb',.7),mi:n('mi',.75),mo:n('mo',.5),theme:g('theme'),cfit:g('cfit'),cbg:g('cbg'),
- pw:size()[0],ph:size()[1],para:g('para'),blank:k('blank'),clean:k('clean'),tp:k('tp'),toc:k('toc'),pn:k('pn'),mir:k('mir'),recto:k('recto'),frame:g('frame'),fcol:g('fcol')}}
+ pw:size()[0],ph:size()[1],para:g('para'),blank:k('blank'),clean:k('clean'),tp:k('tp'),toc:k('toc'),pn:k('pn'),mir:k('mir'),recto:k('recto'),frame:g('frame'),fcol:g('fcol'),paper:g('paper'),hdr:g('hdr'),htx:g('htx').trim(),ftx:g('ftx').trim(),pnst:g('pnst'),pdig:g('pdig'),ncol:g('ncol'),sbs:g('sbs'),wid:k('wid'),grid:k('grid'),endorn:k('endorn')}}
 
 /* ---------- smart parsing ---------- */
 function norm(s){return s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
@@ -199,14 +236,17 @@ var RE=/^[^\p{L}\p{N}]*(chapter|part|book)\s+([\d]+|[ivxlc]+|one|two|three|four|
 var RS=/^[^\p{L}\p{N}]*(?:ال)?(مقدمه|خاتمه|تمهيد|اهداء|برولوج|پرولوج|ابيلوج|epilogue|prologue|preface|introduction|dedication)[^\p{L}\p{N}]*$/iu;
 var SB=/^[\s*•⁂~_=\-–—.]{3,}$/;
 
-var TAG=/\[\[(#[0-9a-fA-F]{3,8})\|([\s\S]*?)\]\]/g;
+var TAG=/\[\[(#[0-9a-fA-F]{3,8})\|([\s\S]*?)\]\]/g,MK=/\uE000(\d+)\uE001/g,NOT=/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 function toks(s){var a=[],re=new RegExp(TAG.source,'g'),m,last=0;
  function push(t,c){t.split(/\s+/).forEach(function(w){if(w)a.push({w:w,c:c})})}
  while((m=re.exec(s))){push(s.slice(last,m.index),null);push(m[2],m[1]);last=re.lastIndex}
- push(s.slice(last),null);return a}
+ push(s.slice(last),null);
+ a.forEach(function(t){if(!t.c){var k=t.w.replace(MK,'').replace(NOT,'');if(WC[k])t.c=WC[k]}});return a}
+function addTxt(p,txt,col){txt.split(/\uE000(\d+)\uE001/).forEach(function(x,i){
+ var e;if(i%2){e=document.createElement('sup');e.textContent=x}else{if(!x)return;e=document.createTextNode(x)}
+ if(col){var s=document.createElement('span');s.style.color=col;s.appendChild(e);e=s}p.appendChild(e)})}
 function fill(p,a){p.textContent='';var i=0;while(i<a.length){var c=a[i].c,j=i,t=[];while(j<a.length&&a[j].c===c){t.push(a[j].w);j++}
- if(c){var e=document.createElement('span');e.style.color=c;e.textContent=t.join(' ');p.appendChild(e);if(j<a.length)p.appendChild(document.createTextNode(' '))}
- else p.appendChild(document.createTextNode(t.join(' ')+(j<a.length?' ':'')));i=j}}
+ addTxt(p,t.join(' '),c);if(j<a.length)p.appendChild(document.createTextNode(' '));i=j}}
 function heading(line){
  if(line.length>70)return null;var t;
  if(line.charAt(0)==='#')t=line.replace(/^#+\s*/,'');
@@ -227,11 +267,17 @@ function cleanText(s){
   return true}).join('\n').replace(/[ \t]+/g,' ').replace(/\.{3,}/g,'…')}
 
 function parse(c){
- var s=$('text').value.replace(/\r\n?/g,'\n');if(c.clean)s=cleanText(s);
+ NOTES=[];var s=$('text').value.replace(/\r\n?/g,'\n');if(c.clean)s=cleanText(s);
  var L=s.split('\n').map(function(x){return x.trim()}),B=[];
  for(var i=0;i<L.length;i++){var l=L[i];if(!l){if(!c.blank)B.push({t:'gap'});continue}
-  var mi=l.match(/^\[\[img:(\d+)\]\]$/);if(mi){B.push({t:'img',n:+mi[1]-1});continue}
+  l=l.replace(/\[\[\^([\s\S]*?)\]\]/g,function(m,t){NOTES.push(t.trim());return '\uE000'+NOTES.length+'\uE001'});
+  var mi=l.match(/^\[\[img:(\d+)(?:\|([^\]]*))?\]\]$/);if(mi){B.push({t:'img',n:+mi[1]-1,cap:mi[2]});continue}
   if(SB.test(l)){B.push({t:'sb'});continue}
+  var sh=l.match(/^(#{2,3})\s+(.+)$/);if(sh){B.push({t:'sh',lv:sh[1].length,x:sh[2].replace(TAG,'$2')});continue}
+  if(l.charAt(0)==='|'){var rows=[],j2=i;while(j2<L.length&&L[j2].charAt(0)==='|'){rows.push(L[j2]);j2++}
+   i=j2-1;var hd=rows.length>1&&/^[\s|:\-]+$/.test(rows[1]);
+   B.push({t:'tb',hd:hd,rows:rows.filter(function(r,ix){return !(hd&&ix===1)}).map(function(r){return r.replace(/^\||\|$/g,'').split('|').map(function(x){return x.trim()})})});continue}
+  var li=l.match(/^([•*]|\d{1,3}[.)])\s+(.+)$/);if(li){B.push({t:'li',m:/\d/.test(li[1])?li[1].replace(')','.'):'•',x:li[2]});continue}
   var h=heading(l.replace(TAG,'$2'));
   if(h){
    if(!h.sub){var j=i+1;while(j<L.length&&!L[j])j++;
@@ -246,23 +292,50 @@ function build(tp){
  var c=cfg(),B=parse(c),chs=B.filter(function(b){return b.t==='h'});
  book.style.zoom='';book.textContent='';curW=c.pw;
  $('dyn').textContent='@page{size:'+c.pw+'in '+c.ph+'in;margin:0}:root{--pw:'+c.pw+'in;--ph:'+c.ph+'in}';
- var rtl=c.dir!=='ltr',idx=0,covN=cover?1:0,off=0,page,inner,tocIn=[],dA=c.dir==='auto'?'auto':c.dir;
+ var rtl=c.dir!=='ltr',idx=0,covN=cover?1:0,off=0,page,inner,tocIn=[],dA=c.dir==='auto'?'auto':c.dir,curCh='',LHp=c.fs*PX/72*c.lh,figN=0,chOpen=false;
  function empty(){return !inner.childNodes.length}
  function over(){return inner.scrollHeight>inner.clientHeight+1}
  function newPage(){
   idx++;page=document.createElement('div');page.className='page'+(c.theme?' '+c.theme:'');
+  if(c.paper&&!c.theme)page.style.background=c.paper;
   inner=document.createElement('div');inner.className='inner';
-  var odd=(idx-covN)%2===1,gl=c.mir?(odd!==rtl):!rtl;
-  inner.style.top=c.mt+'in';inner.style.bottom=c.mb+'in';
+  var odd=(idx-covN)%2===1,gl=c.mir?(odd!==rtl):!rtl,bb=c.mb;
+  if(c.grid){var ln=Math.floor((c.ph-c.mt-c.mb)*PX/LHp);bb=c.ph-c.mt-ln*LHp/PX}
+  page.__bb=bb;
+  inner.style.top=c.mt+'in';inner.style.bottom=bb+'in';
   inner.style.left=(gl?c.mi:c.mo)+'in';inner.style.right=(gl?c.mo:c.mi)+'in';
-  inner.style.fontFamily=c.font;inner.style.fontSize=c.fs+'pt';inner.style.lineHeight=c.lh;
+  inner.style.fontFamily=c.font;inner.style.fontSize=c.fs+'pt';inner.style.lineHeight=c.grid?LHp+'px':c.lh;
   inner.dir=c.dir==='auto'?'rtl':c.dir;
   page.appendChild(inner);
   if(c.frame){var fr=document.createElement('div');fr.className='frm '+c.frame;fr.style.color=c.fcol;if(c.frame==='corners'||c.frame==='diamond')'abcd'.split('').forEach(function(x){var q=document.createElement('i');q.className=x;fr.appendChild(q)});page.insertBefore(fr,inner)}
-  if(c.pn){var n=document.createElement('div');n.className='pn';n.style.bottom=Math.max(.15,c.mb/2-.1)+'in';n.style.fontFamily=c.font;n.textContent=String(idx-covN-off);page.appendChild(n)}
+  if(c.pn)page.appendChild(pnNode(idx-covN-off));
+  if(c.hdr){var h0=c.hdr==='custom'?c.htx:c.hdr==='title'?c.title:c.hdr==='chapter'?curCh:(odd?curCh:c.title);
+   if(h0){var rh=document.createElement('div');rh.className='rh';rh.textContent=h0;rh.style.top=Math.max(.12,c.mt/2-.1)+'in';rh.style.fontFamily=c.font;rh.style.color=c.ncol;page.appendChild(rh)}}
+  if(c.ftx){var ft=document.createElement('div');ft.className='ft';ft.textContent=c.ftx;ft.style.color=c.ncol;ft.style.fontFamily=c.font;page.appendChild(ft)}
   book.appendChild(page)}
- function rmPn(){var p=page.querySelector('.pn');if(p)page.removeChild(p)}
+ function rmPn(){['.pn','.rh','.ft'].forEach(function(q){var p=page.querySelector(q);if(p)page.removeChild(p)})}
  function bare(){newPage();page.removeChild(inner);rmPn()}
+ function pnNode(n){var s=c.pdig==='ar'?String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(d)}):String(n),st=c.pnst,e=document.createElement('div');
+  e.className='pn '+st;e.style.bottom=Math.max(.15,c.mb/2-.1)+'in';e.style.fontFamily=c.font;e.style.color=c.ncol;
+  if(st==='dash')s='— '+s+' —';else if(st==='brk')s='« '+s+' »';
+  if(st==='dia'||st==='line'){var m=document.createElement('span');m.textContent=s;e.appendChild(document.createElement('i'));e.appendChild(m);e.appendChild(document.createElement('i'))}
+  else if(st==='circ'){var m2=document.createElement('span');m2.textContent=s;e.appendChild(m2)}
+  else e.textContent=s;return e}
+ function mkSB(){var k=c.sbs,e=document.createElement('div');e.style.color=c.fcol;
+  if(k==='dia'){e.className='sbd';e.appendChild(document.createElement('i'))}
+  else if(k==='line'){e.className='sbl';if(c.grid)e.style.margin=LHp+'px auto'}
+  else{e.className='sb';e.textContent=k==='dots'?'• • •':'* * *'}
+  if(c.grid&&k!=='line'){e.style.margin='0';e.style.height=2*LHp+'px';e.style.display='flex';e.style.alignItems='center';e.style.justifyContent='center'}
+  return e}
+ function addOrn(){if(empty())return;var e=mkSB();inner.appendChild(e);if(over())inner.removeChild(e)}
+ function noteNums(a){var r=[];a.forEach(function(t){var m,re=/\uE000(\d+)\uE001/g;while((m=re.exec(t.w)))r.push(+m[1])});return r}
+ function syncNotes(ex){var all=(page.__n||[]).concat(ex||[]),f=page.__f;
+  if(!all.length){if(f)f.style.display='none';inner.style.bottom=page.__bb+'in';return}
+  if(!f){f=document.createElement('div');f.className='fns';f.style.fontFamily=c.font;f.style.fontSize=(c.fs*.82)+'pt';f.style.lineHeight=c.lh;f.dir=dA==='auto'?'rtl':dA;f.style.left=inner.style.left;f.style.right=inner.style.right;page.appendChild(f);page.__f=f}
+  f.style.display='';f.style.bottom=page.__bb+'in';f.textContent='';
+  all.forEach(function(n){var q=document.createElement('div');q.textContent=n+'. '+NOTES[n-1];f.appendChild(q)});
+  inner.style.bottom='calc('+page.__bb+'in + '+(f.offsetHeight+8)+'px)'}
+ function commit(ex){page.__n=(page.__n||[]).concat(ex);syncNotes([])}
 
  if(cover){bare();var fr0=page.querySelector('.frm');if(fr0)page.removeChild(fr0);var im=document.createElement('img');im.className='cov '+c.cfit;im.alt='';im.src=cover;
   if(c.cfit==='fit')page.style.background=c.cbg;page.appendChild(im);if(c.theme&&c.cfit!=='fit')page.style.background=''}
@@ -280,16 +353,22 @@ function build(tp){
  function fresh(){
   if(!empty())newPage();
   if(c.recto&&(idx-covN)%2===0){rmPn();newPage()}}
- function para(text,first){
-  var words=toks(text),cont=false;
+ function para(text,first,liM){
+  var words=toks(text),cont=false,pn=[];
+  function F(p,a){fill(p,a);if(liM&&!cont){var m=document.createElement('b');m.className='mk';m.textContent=liM;p.insertBefore(m,p.firstChild)}pn=noteNums(a);syncNotes(pn)}
   while(words.length){
-   var p=document.createElement('p');p.dir=dA;if(first||cont)p.className='first';if(c.para==='space')p.classList.add('sp');
-   inner.appendChild(p);fill(p,words);
-   if(!over())break;
-   var lo=0,hi=words.length-1;
-   while(lo<hi){var m=Math.ceil((lo+hi)/2);fill(p,words.slice(0,m));if(over())hi=m-1;else lo=m}
-   if(lo===0){fill(p,[words[0]]);if(over()&&inner.childNodes.length>1){inner.removeChild(p);newPage();continue}}
-   var n=Math.max(1,lo);fill(p,words.slice(0,n));words=words.slice(n);
+   var p=document.createElement('p'),cl=[];p.dir=dA;if(liM)cl.push('li');else if(first||cont)cl.push('first');if(c.para==='space')cl.push('sp');p.className=cl.join(' ');
+   inner.appendChild(p);F(p,words);
+   if(!over()){commit(pn);break}
+   var T=Math.round(p.offsetHeight/LHp),lo=0,hi=words.length-1;
+   while(lo<hi){var m=Math.ceil((lo+hi)/2);F(p,words.slice(0,m));if(over())hi=m-1;else lo=m}
+   if(lo===0){F(p,[words[0]]);if(over()&&inner.childNodes.length>1){inner.removeChild(p);syncNotes([]);newPage();continue}}
+   var n=Math.max(1,lo);F(p,words.slice(0,n));
+   if(c.wid){var A=Math.round(p.offsetHeight/LHp);
+    if(A<2&&inner.childNodes.length>1){inner.removeChild(p);syncNotes([]);newPage();continue}
+    if(T-A<2&&n>1){while(n>1){n--;F(p,words.slice(0,n));if(Math.round(p.offsetHeight/LHp)<=T-2)break}
+     if(Math.round(p.offsetHeight/LHp)<2&&inner.childNodes.length>1){inner.removeChild(p);syncNotes([]);newPage();continue}}}
+   commit(pn);words=words.slice(n);
    if(words.length){p.classList.add('cut');newPage();cont=true}}}
 
  if(!chs.length&&B.length&&B[0].t!=='h'){}
@@ -297,21 +376,32 @@ function build(tp){
  var nf=true,k=0;
  B.forEach(function(b){
   if(b.t==='h'){
+   if(c.endorn&&chOpen)addOrn();
    fresh();var d=document.createElement('div');d.className='ch';d.dir=dA;
    var h=document.createElement('h2');h.textContent=b.main;d.appendChild(h);
    var o=document.createElement('div');o.className='orn';
    if(b.sub){var s=document.createElement('div');s.className='st';s.textContent=b.sub;d.appendChild(s)}
-   d.appendChild(o);inner.appendChild(d);rmPn();b.pg=idx-covN-off;newPage();nf=true}
+   d.appendChild(o);inner.appendChild(d);rmPn();b.pg=idx-covN-off;curCh=b.main;chOpen=true;newPage();nf=true}
   else if(b.t==='img'){var I=imgs[b.n];if(!I)return;
-   if(I.m==='page'){if(!empty())newPage();var pi=document.createElement('img');pi.src=I.s;pi.className='pgimg';inner.appendChild(pi);rmPn();newPage();nf=true}
-   else{var w2=inner.clientWidth,mh=inner.clientHeight-10,h2=w2*I.h/I.w;if(h2>mh){h2=mh;w2=h2*I.w/I.h}
-    var ii=document.createElement('img');ii.src=I.s;ii.className='inimg';ii.style.width=w2+'px';ii.style.height=h2+'px';inner.appendChild(ii);
-    if(over()){inner.removeChild(ii);newPage();inner.appendChild(ii)}nf=true}}
-  else if(b.t==='gap'){if(!empty()){var g=document.createElement('div');g.style.height='1em';inner.appendChild(g);if(over())inner.removeChild(g)}}
+   var cap=b.cap||I.cap,cd=null;
+   if(cap){figN++;cd=document.createElement('div');cd.className='cap';cd.dir=dA;cd.textContent=TR('شكل ','Figure ')+figN+': '+cap}
+   if(I.m==='page'){if(!empty())newPage();var fg=document.createElement('div');fg.className='pgfig';var pi=document.createElement('img');pi.src=I.s;pi.className='pgimg';fg.appendChild(pi);if(cd)fg.appendChild(cd);inner.appendChild(fg);rmPn();newPage();nf=true}
+   else{var capH=cd?2.6*LHp:0,w2=inner.clientWidth,mh=inner.clientHeight-10-capH,h2=w2*I.h/I.w;if(h2>mh){h2=mh;w2=h2*I.w/I.h}
+    var fg2=document.createElement('div');fg2.className='fig';var ii=document.createElement('img');ii.src=I.s;ii.className='inimg';ii.style.width=w2+'px';ii.style.height=h2+'px';fg2.appendChild(ii);if(cd)fg2.appendChild(cd);
+    inner.appendChild(fg2);if(over()){inner.removeChild(fg2);newPage();inner.appendChild(fg2)}nf=true}}
+  else if(b.t==='li'){para(b.x,false,b.m);nf=false}
+  else if(b.t==='sh'){var hh=document.createElement('div');hh.className='sh sh'+b.lv;hh.dir=dA;hh.textContent=b.x;
+   inner.appendChild(hh);var pr=document.createElement('div');pr.style.height=(2*LHp)+'px';inner.appendChild(pr);
+   var bad=over();inner.removeChild(pr);if(bad&&inner.childNodes.length>1){inner.removeChild(hh);newPage();inner.appendChild(hh)}nf=true}
+  else if(b.t==='tb'){var tb=document.createElement('table');tb.className='tb';tb.dir=dA;
+   b.rows.forEach(function(r,ri){var tr=document.createElement('tr');r.forEach(function(x){var td=document.createElement(b.hd&&ri===0?'th':'td');td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)});
+   inner.appendChild(tb);if(over()&&inner.childNodes.length>1){inner.removeChild(tb);newPage();inner.appendChild(tb)}nf=true}
+  else if(b.t==='gap'){if(!empty()){var g=document.createElement('div');g.style.height=c.grid?LHp+'px':'1em';inner.appendChild(g);if(over())inner.removeChild(g)}}
   else if(b.t==='sb'){
-   var s2=document.createElement('div');s2.className='sb';s2.textContent='* * *';inner.appendChild(s2);
-   if(over()){inner.removeChild(s2);newPage();s2.textContent='* * *'}nf=true}
+   var s2=mkSB();inner.appendChild(s2);
+   if(over()){inner.removeChild(s2);newPage()}nf=true}
   else{para(b.x,nf);nf=false}});
+ if(c.endorn&&chOpen)addOrn();
  if(book.lastChild&&empty()&&book.children.length>1)book.removeChild(book.lastChild);
 
  if(tocN){
@@ -385,7 +475,7 @@ $('ok').addEventListener('click',async function(){
 $('clr').addEventListener('click',function(){
  $('text').value='';$('title').value='';$('author').value='';cover=null;$('cover').value='';$('cname').textContent=TR('لم يتم اختيار ملف','No file chosen');$('fname').textContent=TR('لم يتم اختيار ملف','No file chosen');
  $('cinfo').textContent=TR('أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.',"Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.");
- imgs=[];renderImgs();book.textContent='';$('bar').hidden=true;$('status').textContent=TR('تم المسح.',"Cleared.")});
+ imgs=[];WC={};renderImgs();renderWC();book.textContent='';$('bar').hidden=true;$('status').textContent=TR('تم المسح.',"Cleared.")});
 function renderImgs(){var L=$('ilist');L.textContent='';
  imgs.forEach(function(I,n){if(!I)return;
   var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:4px';
@@ -393,9 +483,10 @@ function renderImgs(){var L=$('ilist');L.textContent='';
   var sl=document.createElement('select');sl.style.cssText='width:auto;padding:4px';
   [['in',TR('ضمن النص','Inside text')],['page',TR('صفحة وحدها','Own page')]].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sl.appendChild(op)});
   sl.value=I.m;sl.onchange=function(){I.m=sl.value;if(book.children.length)build()};
+  var ci=document.createElement('input');ci.type='text';ci.placeholder=TR('وصف الصورة','Caption');ci.value=I.cap||'';ci.style.cssText='width:110px;padding:4px';ci.onchange=function(){I.cap=ci.value;if(book.children.length)build()};
   var x=document.createElement('button');x.className='alt';x.style.padding='4px 10px';x.textContent='✕';
   x.onclick=function(){imgs[n]=null;var ta=$('text');ta.value=ta.value.split('\n').filter(function(l){return l.trim()!=='[[img:'+(n+1)+']]'}).join('\n');renderImgs();if(book.children.length)build()};
-  d.appendChild(t);d.appendChild(document.createTextNode('#'+(n+1)));d.appendChild(sl);d.appendChild(x);L.appendChild(d)})}
+  d.appendChild(t);d.appendChild(document.createTextNode('#'+(n+1)));d.appendChild(sl);d.appendChild(ci);d.appendChild(x);L.appendChild(d)})}
 $('iadd').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(){var im=new Image();im.onload=function(){
   var n=imgs.length;imgs.push({s:r.result,w:im.width,h:im.height,m:$('imode').value});
@@ -406,6 +497,14 @@ $('tapply').addEventListener('click',function(){var ta=$('text'),a=ta.selectionS
  if(a===b){$('status').textContent=TR('حدد كلمة أو جملة بالنص أولاً.',"Select a word or phrase in the text first.");return}
  var col=$('tcol').value,sel=v.slice(a,b).split('\n').map(function(l){return l.trim()?l.replace(/^(\s*)([\s\S]*?)(\s*)$/,'$1[['+col+'|$2]]$3'):l}).join('\n');
  ta.value=v.slice(0,a)+sel+v.slice(b);if(book.children.length)build()});
+function renderWC(){var L=$('wclist');L.textContent='';Object.keys(WC).forEach(function(k){var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:4px 8px';
+ var sw=document.createElement('span');sw.style.cssText='width:14px;height:14px;border-radius:50%;background:'+WC[k];var t=document.createElement('span');t.textContent=k;
+ var x=document.createElement('button');x.className='alt';x.style.padding='2px 8px';x.textContent='✕';x.onclick=function(){delete WC[k];renderWC();if(book.children.length)build()};
+ d.appendChild(sw);d.appendChild(t);d.appendChild(x);L.appendChild(d)})}
+$('wcadd').addEventListener('click',function(){var ta=$('text'),a=ta.selectionStart,b=ta.selectionEnd;
+ if(a===b){$('status').textContent=TR('حدد كلمة بالنص أولاً.',"Select a word in the text first.");return}
+ ta.value.slice(a,b).split(/\s+/).forEach(function(w){var k=w.replace(NOT,'');if(k)WC[k]=$('tcol').value});
+ renderWC();if(book.children.length)build()});
 $('lang').addEventListener('click',function(){LANG=LANG==='ar'?'en':'ar';applyLang()});
 applyLang();
 })();
