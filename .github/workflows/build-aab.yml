@@ -46,10 +46,12 @@ jobs:
         run: npx cap copy android
 
       - name: Build release AAB
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g"
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease
+          ./gradlew bundleRelease --stacktrace
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
