@@ -1,0 +1,48 @@
+name: Build Android AAB
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html icon.png www/
+          [ -f manifest.json ] && cp manifest.json www/ || true
+          [ -f sw.js ] && cp sw.js www/ || true
+
+      - name: Init Capacitor and add Android
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Author" "com.hm8750794.author" --web-dir www
+          npx cap add android
+
+      - name: Sync web assets into Android
+        run: npx cap copy android
+
+      - name: Build release AAB
+        run: cd android && ./gradlew bundleRelease
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: author-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
