@@ -103,8 +103,21 @@ sup{font-size:.7em;line-height:0}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#0a0a0a;border-top:1px solid var(--gold);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:9}
 #bar[hidden]{display:none}
 #bar span{flex:1 1 100%;font-size:.85rem;color:var(--gold2)}
+#deck{position:fixed;inset:0;background:#080808;color:var(--fg);z-index:50;display:flex;flex-direction:column}
+#deck[hidden]{display:none}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#110f0d;flex-wrap:wrap}
+.dmeta{font-size:.85rem;color:var(--gold2);font-weight:600}
+.dstage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.slide{width:min(92vw,860px);min-height:min(70vh,540px);background:#141210;border:1px solid var(--gold);border-radius:16px;padding:32px 36px;box-shadow:0 12px 36px rgba(0,0,0,.75);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.slide.cover-slide{align-items:center;text-align:center}
+.slide h2{margin:0;color:var(--gold2);font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.35}
+.slide .sub{color:var(--gold);font-size:clamp(1rem,2vw,1.3rem);opacity:.9}
+.slide p{margin:0;font-size:clamp(1.05rem,2.1vw,1.4rem);line-height:1.75}
+.slide ul{margin:0;padding-inline-start:1.4em;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.75}
+.slide li{margin-bottom:8px}
+.dbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#110f0d}
 @media print{
-#bar{display:none!important}
+#bar,#deck{display:none!important}
 #bookwrap{padding:0}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#fff!important;margin:0;padding:0}
@@ -203,6 +216,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 <label class="chk"><input type="checkbox" id="endorn"> زخرفة ختامية بنهاية كل فصل</label>
 <div class="row">
 <button id="go">ترتيب النصوص ومعاينتها</button>
+<button id="slidesBtn" class="alt">PowerPoint / Slides</button>
 <button id="pdf" class="alt">حفظ كـ PDF</button>
 <button id="clr" class="alt">مسح كل شي</button>
 </div>
@@ -213,13 +227,27 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div id="bookwrap"><div id="book"></div></div>
 </div>
 
+<div id="deck" hidden>
+  <div class="dtop">
+    <div class="dmeta" id="sinfo">شريحة 1 / 1</div>
+    <button id="sclose" class="alt sm">✕ خروج</button>
+  </div>
+  <div class="dstage">
+    <div id="sview" class="slide"></div>
+  </div>
+  <div class="dbot">
+    <button id="sprev" class="alt sm">→ السابق</button>
+    <button id="snext" class="sm">التالي ←</button>
+  </div>
+</div>
+
 <div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok">تم ✓ تنزيل PDF</button><button id="edit" class="alt">تعديل</button><button id="prt" class="alt">طباعة (احتياط)</button></div>
 <script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[];
 var HKEY='author_history_v1',HMAX=15,HMAX_CHARS=350000;
-var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={"العنوان": "Title", "المؤلف": "Author", "صورة الغلاف (اختياري)": "Cover image (optional)", "ملاءمة الغلاف": "Cover fit", "تعبئة كاملة (قص الزائد)": "Fill page (crop excess)", "كاملة بدون قص": "Whole image, no crop", "لون الإطار": "Frame color", "أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.": "Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.", "النص": "Text", "الصق كل الفصول هنا، مثلاً:\n(الفصل1)\nنص الفصل...\n(الفصل2)\nنص الفصل...": "Paste all chapters here, for example:\n(Chapter 1)\nChapter text...\n(Chapter 2)\nChapter text...", "أو افتح ملفاً نصياً:": "Or open a text file:", "يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.": "Auto-detects: Chapter 1, Chapter One, (Chapter1), Prologue, Epilogue, and Arabic chapter headings. Scene breaks such as *** or ---.", "⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)": "⚙ Advanced settings (optional, everything is automatic by default)", "حجم الورقة": "Paper size", "5×8 بوصة (12.7×20.32 سم)": "5×8 in (12.7×20.32 cm)", "6×9 بوصة": "6×9 in", "مخصص (بالسم)": "Custom (cm)", "عرض مخصص (سم)": "Custom width (cm)", "طول مخصص (سم)": "Custom height (cm)", "الخط": "Font", "نسخ / سيريف": "Naskh / Serif", "سان سيريف": "Sans serif", "أحادي": "Monospace", "حجم الخط (pt)": "Font size (pt)", "تلقائي": "Auto", "تباعد الأسطر": "Line spacing", "الاتجاه": "Direction", "تلقائي حسب النص": "Auto (from text)", "عربي (يمين ← يسار)": "Arabic (right-to-left)", "إنجليزي": "English (left-to-right)", "تلقائي لكل فقرة": "Auto per paragraph", "هامش علوي (in)": "Top margin (in)", "هامش سفلي (in)": "Bottom margin (in)", "هامش الكعب (in)": "Gutter margin (in)", "هامش خارجي (in)": "Outer margin (in)", "ثيم الصفحات": "Page theme", "كلاسيك (أبيض للطباعة)": "Classic (white, print-friendly)", "أسود وذهبي": "Black & gold", "بين الفقرات": "Between paragraphs", "إزاحة أول سطر (روايات)": "First-line indent (novel style)", "سطر فاصل صغير": "Small blank line", "تنظيف النصوص (روابط، أوقات، توجيه، رموز مخفية)": "Clean texts (links, times, forwards, hidden marks)", "صفحة عنوان": "Title page", "فهرس محتويات تلقائي": "Automatic table of contents", "ترقيم الصفحات": "Page numbers", "هوامش كتاب (الكعب بالجهة الداخلية)": "Book margins (gutter on the inside)", "كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)": "Every chapter starts on a right-hand page (premium print standard)", "تجاهل الأسطر الفارغة المتكررة": "Ignore repeated blank lines", "ترتيب النصوص ومعاينتها": "Arrange & preview texts", "حفظ كـ PDF": "Save as PDF", "مسح كل شي": "Clear everything", "اضغط «حفظ كـ PDF» لإظهار المعاينة أدناه، ثم راجعها؛ وإذا كانت مناسبة اضغط «تم» ليُنزَّل الملف مباشرة بمقاس الصفحة الدقيق. يُعدّ زر «طباعة» خياراً احتياطياً إذا منع المتصفح التنزيل.": "Tap “Save as PDF” to show the preview below, review it, and if it looks right tap “Done” to download the file at the exact page size. “Print” is a fallback if your browser blocks the download.", "راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.": "Review the book above. If all is well, tap “Done” to download the PDF.", "تم ✓ تنزيل PDF": "Done ✓ Download PDF", "تعديل": "Edit", "طباعة (احتياط)": "Print (fallback)", "✦ Author | مؤلف": "✦ Author"};
+var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={"العنوان": "Title", "المؤلف": "Author", "صورة الغلاف (اختياري)": "Cover image (optional)", "ملاءمة الغلاف": "Cover fit", "تعبئة كاملة (قص الزائد)": "Fill page (crop excess)", "كاملة بدون قص": "Whole image, no crop", "لون الإطار": "Frame color", "أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.": "Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.", "النص": "Text", "الصق كل الفصول هنا، مثلاً:\n(الفصل1)\nنص الفصل...\n(الفصل2)\nنص الفصل...": "Paste all chapters here, for example:\n(Chapter 1)\nChapter text...\n(Chapter 2)\nChapter text...", "أو افتح ملفاً نصياً:": "Or open a text file:", "يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.": "Auto-detects: Chapter 1, Chapter One, (Chapter1), Prologue, Epilogue, and Arabic chapter headings. Scene breaks such as *** or ---.", "⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)": "⚙ Advanced settings (optional, everything is automatic by default)", "حجم الورقة": "Paper size", "5×8 بوصة (12.7×20.32 سم)": "5×8 in (12.7×20.32 cm)", "6×9 بوصة": "6×9 in", "مخصص (بالسم)": "Custom (cm)", "عرض مخصص (سم)": "Custom width (cm)", "طول مخصص (سم)": "Custom height (cm)", "الخط": "Font", "نسخ / سيريف": "Naskh / Serif", "سان سيريف": "Sans serif", "أحادي": "Monospace", "حجم الخط (pt)": "Font size (pt)", "تلقائي": "Auto", "تباعد الأسطر": "Line spacing", "الاتجاه": "Direction", "تلقائي حسب النص": "Auto (from text)", "عربي (يمين ← يسار)": "Arabic (right-to-left)", "إنجليزي": "English (left-to-right)", "تلقائي لكل فقرة": "Auto per paragraph", "هامش علوي (in)": "Top margin (in)", "هامش سفلي (in)": "Bottom margin (in)", "هامش الكعب (in)": "Gutter margin (in)", "هامش خارجي (in)": "Outer margin (in)", "ثيم الصفحات": "Page theme", "كلاسيك (أبيض للطباعة)": "Classic (white, print-friendly)", "أسود وذهبي": "Black & gold", "بين الفقرات": "Between paragraphs", "إزاحة أول سطر (روايات)": "First-line indent (novel style)", "سطر فاصل صغير": "Small blank line", "تنظيف النصوص (روابط، أوقات، توجيه، رموز مخفية)": "Clean texts (links, times, forwards, hidden marks)", "صفحة عنوان": "Title page", "فهرس محتويات تلقائي": "Automatic table of contents", "ترقيم الصفحات": "Page numbers", "هوامش كتاب (الكعب بالجهة الداخلية)": "Book margins (gutter on the inside)", "كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)": "Every chapter starts on a right-hand page (premium print standard)", "تجاهل الأسطر الفارغة المتكررة": "Ignore repeated blank lines", "ترتيب النصوص ومعاينتها": "Arrange & preview texts", "PowerPoint / Slides": "PowerPoint / Slides", "حفظ كـ PDF": "Save as PDF", "مسح كل شي": "Clear everything", "اضغط «حفظ كـ PDF» لإظهار المعاينة أدناه، ثم راجعها؛ وإذا كانت مناسبة اضغط «تم» ليُنزَّل الملف مباشرة بمقاس الصفحة الدقيق. يُعدّ زر «طباعة» خياراً احتياطياً إذا منع المتصفح التنزيل.": "Tap “Save as PDF” to show the preview below, review it, and if it looks right tap “Done” to download the file at the exact page size. “Print” is a fallback if your browser blocks the download.", "راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.": "Review the book above. If all is well, tap “Done” to download the PDF.", "تم ✓ تنزيل PDF": "Done ✓ Download PDF", "تعديل": "Edit", "طباعة (احتياط)": "Print (fallback)", "✦ Author | مؤلف": "✦ Author"};
 D['اختيار ملف']='Choose file';D['لم يتم اختيار ملف']='No file chosen';
 Object.assign(D,{"إضافة صورة": "Add image", "ضمن النص": "Inside text", "صفحة وحدها": "Own page", "لوّن المحدد": "Color selection", "إطار الصفحة": "Page frame", "بدون": "None", "خط بسيط": "Simple line", "خط مزدوج": "Double line", "حواف مدورة": "Rounded", "زوايا": "Corner marks", "زخرفة ماسية": "Diamond ornament", "لون زخرفة الصفحة": "Page frame color", "ضع المؤشر بالنص ثم اختر الصورة وطريقة عرضها. وحدد كلمة أو جملة ثم اضغط «لوّن المحدد».": "Place the cursor in the text, then pick an image and how to show it. Select a word or phrase and tap “Color selection”."});
 Object.assign(D,{"الخط (عربي)": "Font (Arabic)", "الخط (للكلمات الإنجليزية)": "Font (English words)", "لون الورق": "Paper color", "أبيض": "White", "كريمي": "Cream", "عاجي": "Ivory", "رملي": "Sand", "رمادي فاتح": "Light gray", "أسود": "Black", "رأس الصفحة": "Page header", "عنوان الكتاب": "Book title", "عنوان الفصل": "Chapter title", "متناوب (كتاب/فصل)": "Alternating (book/chapter)", "نص مخصص": "Custom text", "نص الرأس المخصص": "Custom header text", "نص التذييل": "Footer text", "شكل الترقيم": "Number style", "عادي": "Plain", "شرطتان": "Dashes", "أقواس « »": "Guillemets « »", "ماسات": "Diamonds", "دائرة": "Circle", "خطوط": "Lines", "أرقام الصفحات": "Page digits", "إنجليزية 123": "Western 123", "عربية ١٢٣": "Arabic ١٢٣", "لون الترقيم": "Number color", "فاصل المشاهد": "Scene break", "نجوم": "Stars", "ماسة": "Diamond", "خط": "Line", "نقاط": "Dots", "منع الأسطر اليتيمة والأرملة": "Avoid widows and orphans", "محاذاة شبكة الأسطر": "Align to line grid", "زخرفة ختامية بنهاية كل فصل": "Closing ornament at each chapter end", "ثبّت لون الكلمة": "Lock word color", "حدد كلمة ثم اضغط «ثبّت لون الكلمة» فتتلون بكل مكان تظهر فيه تلقائياً.": "Select a word and tap “Lock word color”: it is colored everywhere it appears.", "صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لتسمية الصورة.": "Syntax: ## subheading, ### smaller heading, • bullet, 1. numbered item, | cell | cell | for tables, [[^note text]] for a footnote, [[img:1|caption]] to caption an image."});
@@ -232,6 +260,9 @@ function applyLang(){
  L.forEach(function(n){if(n.__o===undefined)n.__o=n.nodeValue;var k=n.__o.trim();if(D[k]!==undefined)n.nodeValue=LANG==='en'?n.__o.replace(k,function(){return D[k]}):n.__o});
  document.querySelectorAll('[placeholder]').forEach(function(el){if(el.__p===undefined)el.__p=el.getAttribute('placeholder');el.setAttribute('placeholder',LANG==='en'&&D[el.__p]!==undefined?D[el.__p]:el.__p)});
  renderImgs();renderWC();renderHist();$('lang').textContent=LANG==='ar'?'EN':'ع';
+ $('sprev').textContent=LANG==='ar'?'→ السابق':'← Prev';
+ $('snext').textContent=LANG==='ar'?'التالي ←':'Next →';
+ $('sclose').textContent=LANG==='ar'?'✕ خروج':'✕ Exit';
  if(!$('bar').hidden)$('bmsg').textContent=TR('راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.',"Review the book above. If all is well, tap “Done” to download the PDF.");
  if(book.children.length&&$('text').value.trim())build()}
 
@@ -366,6 +397,79 @@ function parse(c){
    B.push(h);continue}
   B.push({t:'p',x:l})}
  return B}
+
+/* ---------- slides mode ---------- */
+var SLIDES=[],sIdx=0;
+function makeSlides(){
+ var c=cfg(),B=parse(c),out=[];
+ if(c.title||c.author)out.push({kind:'cover',title:c.title||TR('عرض تقديمي','Presentation'),sub:c.author||''});
+ var curTitle=c.title||TR('الشرائح','Slides'),buf=[];
+ function flush(title){
+  if(!buf.length)return;
+  var items=[];
+  buf.forEach(function(it){
+   if(it.type==='li')items.push(it.text);
+   else{
+    var sents=it.text.split(/(?<=[.!?؟…])\s+/).filter(Boolean);
+    if(sents.length>2){
+     for(var k=0;k<sents.length;k+=2)out.push({kind:'body',title:title,text:sents.slice(k,k+2).join(' ')});
+    }else out.push({kind:'body',title:title,text:it.text});
+   }
+  });
+  if(items.length){
+   for(var m=0;m<items.length;m+=4)out.push({kind:'list',title:title,items:items.slice(m,m+4)});
+  }
+  buf=[];
+ }
+ B.forEach(function(b){
+  if(b.t==='h'){
+   flush(curTitle);
+   curTitle=b.main+(b.sub?' — '+b.sub:'');
+   out.push({kind:'section',title:b.main,sub:b.sub||''});
+  }else if(b.t==='sh'){
+   flush(curTitle);
+   curTitle=b.x.replace(MK,'');
+   out.push({kind:'section',title:curTitle,sub:''});
+  }else if(b.t==='li'){
+   buf.push({type:'li',text:b.x.replace(MK,'')});
+  }else if(b.t==='p'){
+   buf.push({type:'p',text:b.x.replace(MK,'')});
+  }
+ });
+ flush(curTitle);
+ if(!out.length)out.push({kind:'body',title:curTitle,text:$('text').value.trim()});
+ return out;
+}
+function renderSlide(){
+ var sv=$('sview');sv.textContent='';sv.className='slide';
+ var sl=SLIDES[sIdx];if(!sl)return;
+ sv.dir=cfg().dir==='ltr'?'ltr':'rtl';
+ if(sl.kind==='cover'){
+  sv.classList.add('cover-slide');
+  var h2=document.createElement('h2');h2.textContent=sl.title;sv.appendChild(h2);
+  if(sl.sub){var sub=document.createElement('div');sub.className='sub';sub.textContent=sl.sub;sv.appendChild(sub)}
+ }else if(sl.kind==='section'){
+  sv.classList.add('cover-slide');
+  var h=document.createElement('h2');h.textContent=sl.title;sv.appendChild(h);
+  if(sl.sub){var s=document.createElement('div');s.className='sub';s.textContent=sl.sub;sv.appendChild(s)}
+ }else if(sl.kind==='list'){
+  var lh=document.createElement('h2');lh.textContent=sl.title;sv.appendChild(lh);
+  var ul=document.createElement('ul');
+  sl.items.forEach(function(txt){var li=document.createElement('li');li.textContent=txt;ul.appendChild(li)});
+  sv.appendChild(ul);
+ }else{
+  var bh=document.createElement('h2');bh.textContent=sl.title;sv.appendChild(bh);
+  var p=document.createElement('p');p.textContent=sl.text;sv.appendChild(p);
+ }
+ $('sinfo').textContent=TR('شريحة ','Slide ')+(sIdx+1)+' / '+SLIDES.length;
+ $('sprev').disabled=sIdx<=0;
+ $('snext').disabled=sIdx>=SLIDES.length-1;
+}
+function openSlides(){
+ if(!$('text').value.trim()){$('status').textContent=TR('الصق النص أولاً.',"Paste your text first.");return}
+ SLIDES=makeSlides();sIdx=0;renderSlide();$('deck').hidden=false;
+}
+function closeSlides(){$('deck').hidden=true}
 
 /* ---------- layout ---------- */
 function build(tp){
@@ -507,6 +611,15 @@ $('go').addEventListener('click',function(){
  if(!$('text').value.trim()){$('status').textContent=TR('الصق النص أولاً.',"Paste your text first.");return}
  $('status').textContent=TR('جارٍ الترتيب...',"Arranging...");
  setTimeout(function(){build();book.scrollIntoView({behavior:'smooth'})},30)});
+$('slidesBtn').addEventListener('click',openSlides);
+$('sprev').addEventListener('click',function(){if(sIdx>0){sIdx--;renderSlide()}});
+$('snext').addEventListener('click',function(){if(sIdx<SLIDES.length-1){sIdx++;renderSlide()}});
+$('sclose').addEventListener('click',closeSlides);
+document.addEventListener('keydown',function(e){
+ if($('deck').hidden)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(sIdx<SLIDES.length-1){sIdx++;renderSlide()}}
+ else if(e.key==='Escape')closeSlides();
+});
 $('pdf').addEventListener('click',function(){
  if(!$('text').value.trim()){$('status').textContent=TR('الصق النص أولاً.',"Paste your text first.");return}
  build();$('bar').hidden=false;$('bmsg').textContent=TR('راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.',"Review the book above. If all is well, tap “Done” to download the PDF.");
