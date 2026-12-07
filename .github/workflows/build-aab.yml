@@ -45,7 +45,7 @@ jobs:
       - name: Sync web assets into Android
         run: npx cap copy android
 
-      - name: Build release AAB
+      - name: Build and sign release AAB
         env:
           GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g"
         run: |
@@ -53,7 +53,31 @@ jobs:
           chmod +x gradlew
           ./gradlew bundleRelease --stacktrace
 
-      - name: Upload AAB artifact
+          KEYSTORE_PASS="AuthorReleaseKey2026!"
+          KEY_ALIAS="author-key"
+          KEYSTORE_FILE="author-release.keystore"
+          AAB_PATH="app/build/outputs/bundle/release/app-release.aab"
+
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE_FILE" \
+            -alias "$KEY_ALIAS" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$KEYSTORE_PASS" \
+            -keypass "$KEYSTORE_PASS" \
+            -dname "CN=Author, OU=Mobile, O=AuthorApp, L=Kut, S=Wasit, C=IQ"
+
+          jarsigner -verbose \
+            -sigalg SHA256withRSA \
+            -digestalg SHA-256 \
+            -keystore "$KEYSTORE_FILE" \
+            -storepass "$KEYSTORE_PASS" \
+            -keypass "$KEYSTORE_PASS" \
+            "$AAB_PATH" \
+            "$KEY_ALIAS"
+
+      - name: Upload signed AAB artifact
         uses: actions/upload-artifact@v4
         with:
           name: author-release-aab
