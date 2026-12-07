@@ -13,7 +13,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -24,13 +24,20 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html icon.png www/
+          cp index.html www/
+          [ -f icon.png ] && cp icon.png www/ || true
           [ -f manifest.json ] && cp manifest.json www/ || true
           [ -f sw.js ] && cp sw.js www/ || true
 
-      - name: Init Capacitor and add Android
+      - name: Create package.json and install Capacitor
         run: |
-          npm init -y
+          cat << 'EOF' > package.json
+          {
+            "name": "author-app",
+            "version": "1.0.0",
+            "private": true
+          }
+          EOF
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Author" "com.hm8750794.author" --web-dir www
           npx cap add android
@@ -39,7 +46,10 @@ jobs:
         run: npx cap copy android
 
       - name: Build release AAB
-        run: cd android && ./gradlew bundleRelease
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
