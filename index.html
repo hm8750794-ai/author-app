@@ -26,8 +26,9 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
 textarea{min-height:260px;resize:vertical;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.font-sample{margin-top:5px;padding:5px 8px;border:1px dashed var(--line);border-radius:7px;background:#090807;color:var(--gold2);font-size:1.05rem;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.font-sample small{font-family:system-ui,sans-serif;font-size:.7rem;color:var(--fg);opacity:.65}
+.font-sample{margin-top:6px;padding:7px 10px;border:1px dashed var(--gold);border-radius:8px;background:#090807;color:var(--gold2);font-size:1.2rem;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:none}
+.font-sample .sample-word{display:inline-block;line-height:1.4;font-size:1.25rem;color:var(--gold2)}
+.font-sample small{font-family:system-ui,"Segoe UI",Tahoma,sans-serif!important;font-size:.7rem;color:var(--fg);opacity:.7;white-space:nowrap}
 .chk{display:flex;align-items:center;gap:6px;font-size:.85rem;margin-top:8px;color:var(--fg)}
 input[type=checkbox]{accent-color:var(--gold)}
 button{padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;font:inherit;font-weight:600;cursor:pointer}
@@ -219,7 +220,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div class="card">
-<details open><summary style="cursor:pointer;color:var(--gold2);font-size:.85rem">⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)</summary>
+<details open><summary style="cursor:pointer;color:var(--gold2);font-size:.85rem">⚙ إعدادات متقدمة (الافتراضي: الخط العادي الرسمي للمشاريع)</summary>
 <div class="grid3" style="margin-top:10px">
 <div><label for="psz">حجم الورقة</label><select id="psz"><option value="5x8">5×8 بوصة (12.7×20.32 سم)</option><option value="a5">A5</option><option value="6x9">6×9 بوصة</option><option value="a4">A4</option><option value="custom">مخصص (بالسم)</option></select></div>
 <div><label for="cmw">عرض مخصص (سم)</label><input type="number" id="cmw" placeholder="12.7" step="0.1" min="5"></div>
@@ -227,7 +228,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div>
   <label for="fontA">الخط (عربي)</label>
   <select id="fontA">
-    <option value="">تلقائي</option>
+    <option value="" selected>الخط العادي</option>
     <option value="Amiri">Amiri (أميري)</option>
     <option value="Noto Naskh Arabic">Noto Naskh Arabic (نسخ نوتو)</option>
     <option value="Scheherazade New">Scheherazade New (شهرزاد)</option>
@@ -263,12 +264,12 @@ html,body{background:#fff!important;margin:0;padding:0}
     <option value="Calibri">Calibri</option>
     <option value="Courier New">Courier New</option>
   </select>
-  <div class="font-sample" id="sampleA"><span id="sampleAText">مؤلف</span><small id="sampleALabel">Amiri</small></div>
+  <div class="font-sample" id="sampleA"><span class="sample-word" id="sampleAText">مؤلف</span><small id="sampleALabel">الخط العادي</small></div>
 </div>
 <div>
   <label for="fontL">الخط (للكلمات الإنجليزية)</label>
   <select id="fontL">
-    <option value="">تلقائي</option>
+    <option value="" selected>الخط العادي</option>
     <option value="Merriweather">Merriweather</option>
     <option value="Playfair Display">Playfair Display</option>
     <option value="Lora">Lora</option>
@@ -303,7 +304,7 @@ html,body{background:#fff!important;margin:0;padding:0}
     <option value="Consolas">Consolas</option>
     <option value="Comic Sans MS">Comic Sans MS</option>
   </select>
-  <div class="font-sample" id="sampleL"><span id="sampleLText">Author</span><small id="sampleLLabel">Auto</small></div>
+  <div class="font-sample" id="sampleL"><span class="sample-word" id="sampleLText">Author</span><small id="sampleLLabel">الخط العادي</small></div>
 </div>
 <div><label for="paper">لون الورق</label><select id="paper"><option value="">أبيض</option><option value="#f6edd6">كريمي</option><option value="#fbf6e4">عاجي</option><option value="#eee2c3">رملي</option><option value="#ececec">رمادي فاتح</option><option value="#0b0b0b">أسود</option></select></div>
 <div><label for="hdr">رأس الصفحة</label><select id="hdr"><option value="">بدون</option><option value="title">عنوان الكتاب</option><option value="chapter">عنوان الفصل</option><option value="both">متناوب (كتاب/فصل)</option><option value="custom">نص مخصص</option></select></div>
@@ -404,7 +405,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
-var SEL_TARGET=null,SEL_DOM=null,CLR_ARMED=false,CLR_TIMER=null,LAST_PAGE_IDX=0;
+var SEL_TARGET=null,SEL_DOM=null,CLR_ARMED=false,CLR_TIMER=null,LAST_PAGE_IDX=0,BUILD_DEBOUNCE=null;
 var HKEY='author_history_v2',DKEY='author_draft_v1',HMAX=15,HMAX_CHARS=350000;
 var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "العنوان":"Title","المؤلف":"Author","صورة الغلاف (اختياري)":"Cover image (optional)","ملاءمة الغلاف":"Cover fit",
@@ -414,7 +415,8 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "الصق كل الفصول هنا، مثلاً:\n(الفصل1)\nنص الفصل...\n(الفصل2)\nنص الفصل...":"Paste all chapters here, for example:\n(Chapter 1)\nChapter text...\n(Chapter 2)\nChapter text...",
 "أو افتح ملفاً نصياً:":"Or open a text file:",
 "يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.":"Auto-detects: Chapter 1, Chapter One, (Chapter1), Prologue, Epilogue, and Arabic chapter headings. Scene breaks such as *** or ---.",
-"⚙ إعدادات متقدمة (اختياري، الأصل كله تلقائي)":"⚙ Advanced settings (optional, everything is automatic by default)",
+"⚙ إعدادات متقدمة (الافتراضي: الخط العادي الرسمي للمشاريع)":"⚙ Advanced settings (Default: Standard Font for official work)",
+"الخط العادي":"Standard Font",
 "حجم الورقة":"Paper size","5×8 بوصة (12.7×20.32 سم)":"5×8 in (12.7×20.32 cm)","6×9 بوصة":"6×9 in","مخصص (بالسم)":"Custom (cm)",
 "عرض مخصص (سم)":"Custom width (cm)","طول مخصص (سم)":"Custom height (cm)","حجم الخط (pt)":"Font size (pt)","تلقائي":"Auto",
 "تباعد الأسطر":"Line spacing","الاتجاه":"Direction","تلقائي حسب النص":"Auto (from text)","عربي (يمين ← يسار)":"Arabic (right-to-left)",
@@ -485,19 +487,52 @@ function restoreVisiblePage(idx){
  if(el)el.scrollIntoView({behavior:'instant',block:'nearest'});
 }
 
+function resolveFontStack(fontA,fontL,isA){
+ var stdAr='system-ui,"Segoe UI",Tahoma,sans-serif';
+ var stdLat='system-ui,"Segoe UI",Tahoma,sans-serif';
+ var arStack=fontA?'"'+fontA+'",'+stdAr:stdAr;
+ var latStack=fontL?'"'+fontL+'",'+stdLat:stdLat;
+ return isA?(arStack+(fontL?','+fontL:'')):(latStack+(fontA?','+fontA:''));
+}
+
 function updateFontSamples(){
  var aVal=$('fontA').value;
  var lVal=$('fontL').value;
  var sA=$('sampleA'),sAText=$('sampleAText'),sALabel=$('sampleALabel');
  var sL=$('sampleL'),sLText=$('sampleLText'),sLLabel=$('sampleLLabel');
- var resolvedA=aVal?'"'+aVal+'","Amiri","Noto Naskh Arabic",serif':'"Amiri","Noto Naskh Arabic",serif';
- var resolvedL=lVal?'"'+lVal+'","Times New Roman",serif':'"Times New Roman",serif';
- sAText.style.fontFamily=resolvedA;
+ var stackA=resolveFontStack(aVal,'',true);
+ var stackL=resolveFontStack('',lVal,false);
+
+ sA.style.fontFamily=stackA;
+ sAText.style.fontFamily=stackA;
  sAText.textContent=TR('مؤلف','Author');
- sALabel.textContent=aVal||TR('تلقائي (Amiri)','Auto (Amiri)');
- sLText.style.fontFamily=resolvedL;
+ sALabel.textContent=aVal||TR('الخط العادي','Standard Font');
+
+ sL.style.fontFamily=stackL;
+ sLText.style.fontFamily=stackL;
  sLText.textContent='Author';
- sLLabel.textContent=lVal||TR('تلقائي','Auto');
+ sLLabel.textContent=lVal||TR('الخط العادي','Standard Font');
+
+ /* Apply immediately to existing preview pages without waiting for full repagination */
+ var tx=$('text').value;
+ var isA=(tx.match(/[\u0600-\u06FF]/g)||[]).length>=(tx.match(/[A-Za-z]/g)||[]).length;
+ var liveStack=resolveFontStack(aVal,lVal,isA);
+ book.querySelectorAll('.inner,.tp,.rh,.ft,.pn').forEach(function(el){el.style.fontFamily=liveStack});
+
+ if(document.fonts&&document.fonts.load){
+  if(aVal)document.fonts.load('16px "'+aVal+'"').then(function(){sA.style.fontFamily=stackA;sAText.style.fontFamily=stackA}).catch(function(){});
+  if(lVal)document.fonts.load('16px "'+lVal+'"').then(function(){sL.style.fontFamily=stackL;sLText.style.fontFamily=stackL}).catch(function(){});
+ }
+}
+
+function scheduleRebuild(){
+ if(!book.children.length||!$('text').value.trim())return;
+ captureVisiblePage();
+ if(BUILD_DEBOUNCE)clearTimeout(BUILD_DEBOUNCE);
+ BUILD_DEBOUNCE=setTimeout(function(){
+  BUILD_DEBOUNCE=null;
+  build(null,LAST_PAGE_IDX);
+ },60);
 }
 
 function resetClearBtn(){
@@ -636,18 +671,10 @@ function compressImage(file,maxDim,quality,done){
  r.readAsDataURL(file);
 }
 
-function buildFontStack(fontA,fontL,isA){
- var arBase=fontA?'"'+fontA+'",':'';
- var latBase=fontL?'"'+fontL+'",':'';
- var arFallback='"Amiri","Noto Naskh Arabic","Traditional Arabic",serif';
- var latFallback='"Times New Roman",Georgia,serif';
- return isA?(arBase+arFallback+(fontL?','+fontL:'')):(latBase+latFallback+(fontA?','+fontA:''));
-}
-
 function cfg(){var g=function(i){return $(i).value},n=function(i,d){return parseFloat($(i).value)||d},k=function(i){return $(i).checked};
  var tx=$('text').value,isA=(tx.match(/[\u0600-\u06FF]/g)||[]).length>=(tx.match(/[A-Za-z]/g)||[]).length;
  var fA=g('fontA'),fL=g('fontL');
- return{title:g('title').trim(),author:g('author').trim(),font:buildFontStack(fA,fL,isA),fs:n('fs',isA?12.5:11),lh:n('lh',isA?1.65:1.5),dir:g('dir')||(isA?'rtl':'ltr'),
+ return{title:g('title').trim(),author:g('author').trim(),font:resolveFontStack(fA,fL,isA),fs:n('fs',isA?12.5:11),lh:n('lh',isA?1.65:1.5),dir:g('dir')||(isA?'rtl':'ltr'),
  mt:n('mt',.6),mb:n('mb',.7),mi:n('mi',.75),mo:n('mo',.5),theme:g('theme'),cfit:g('cfit'),cbg:g('cbg'),
  pw:size()[0],ph:size()[1],para:g('para'),topicPage:k('topicPage'),blank:k('blank'),clean:k('clean'),tp:k('tp'),toc:k('toc'),pn:k('pn'),mir:k('mir'),recto:k('recto'),frame:g('frame'),fcol:g('fcol'),thbg:g('thbg'),paper:g('paper'),hdr:g('hdr'),htx:g('htx').trim(),ftx:g('ftx').trim(),pnst:g('pnst'),pdig:g('pdig'),ncol:g('ncol'),sbs:g('sbs'),wid:k('wid'),grid:k('grid'),endorn:k('endorn')}}
 
@@ -1322,8 +1349,10 @@ function build(tp,keepPageIdx){
  return book.children.length}
 
 function fit(){var av=Math.min(document.documentElement.clientWidth-28,760),w=curW*PX;book.style.zoom=av<w?av/w:''}
-$('fontA').addEventListener('change',function(){updateFontSamples();if(book.children.length&&$('text').value.trim())build()});
-$('fontL').addEventListener('change',function(){updateFontSamples();if(book.children.length&&$('text').value.trim())build()});
+$('fontA').addEventListener('change',function(){updateFontSamples();scheduleRebuild()});
+$('fontA').addEventListener('input',function(){updateFontSamples()});
+$('fontL').addEventListener('change',function(){updateFontSamples();scheduleRebuild()});
+$('fontL').addEventListener('input',function(){updateFontSamples()});
 document.querySelectorAll('details input:not(#fontA):not(#fontL),details select:not(#fontA):not(#fontL),.chk input').forEach(function(el){el.addEventListener('change',function(){if(book.children.length&&$('text').value.trim())build()})});
 window.addEventListener('resize',function(){if(book.children.length)fit()});
 $('go').addEventListener('click',function(){
@@ -1375,6 +1404,7 @@ function renderPage(pg,c,css,W,H,q){return new Promise(function(res,rej){
  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 
 async function makePdf(c,prog){
+ if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
  var pgs=book.querySelectorAll('.page'),N=pgs.length;
  var area=c.pw*c.ph,dpi=N>120||area>95?150:N>60||area>65?175:200,q=N>120?0.84:0.88;
  var W=Math.round(c.pw*dpi),H=Math.round(c.ph*dpi);
