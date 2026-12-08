@@ -91,13 +91,14 @@ button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
 .sbd:before,.sbd:after{content:"";width:1.2in;max-width:30%;height:1px;background:currentColor;opacity:.6}
 .sbd i{width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
 .sbl{width:1in;height:1px;background:currentColor;margin:1em auto;opacity:.7}
-.tb{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.92em;text-indent:0}
+.tb{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.92em;text-indent:0;cursor:pointer}
 .tb td,.tb th{border:1px solid currentColor;padding:.28em .45em;text-align:start}
 .tb th{font-weight:bold;background:var(--thbg,#d8d8d8)}
-.fig{margin:.5em 0}
+.fig{margin:.5em 0;cursor:pointer}
 .cap{font-size:.85em;text-align:center;font-style:italic;margin-top:4px;text-indent:0}
-.pgfig{display:flex;flex-direction:column;height:100%}
+.pgfig{display:flex;flex-direction:column;height:100%;cursor:pointer}
 .pgfig .pgimg{flex:1;min-height:0;height:auto}
+.sel-item{outline:2px solid #d4af37;outline-offset:3px;border-radius:4px}
 .fns{position:absolute;border-top:1px solid currentColor;padding-top:3px;text-align:justify}
 sup{font-size:.7em;line-height:0}
 .hlist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
@@ -107,6 +108,12 @@ sup{font-size:.7em;line-height:0}
 .hsub{font-size:.74rem;opacity:.7}
 .hacts{display:flex;gap:6px;flex:none}
 #bookwrap{padding-bottom:120px}
+#inspBar{position:fixed;left:10px;right:10px;bottom:64px;max-width:740px;margin:0 auto;background:#16130e;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;z-index:12;box-shadow:0 8px 24px rgba(0,0,0,.75)}
+#inspBar[hidden]{display:none}
+.insp-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.insp-row label{margin:0;font-size:.75rem}
+.insp-row input[type=range]{width:110px;accent-color:var(--gold)}
+.insp-row select,.insp-row input[type=number]{width:auto;padding:4px 7px;font-size:.78rem}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#0a0a0a;border-top:1px solid var(--gold);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:9}
 #bar[hidden]{display:none}
 #bar span{flex:1 1 100%;font-size:.85rem;color:var(--gold2)}
@@ -129,7 +136,7 @@ sup{font-size:.7em;line-height:0}
 .slide .sb-deco{text-align:center;color:var(--gold);font-size:1.5rem;letter-spacing:.5em;margin:10px 0}
 .dbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#110f0d}
 @media print{
-#bar,#deck{display:none!important}
+#bar,#deck,#inspBar{display:none!important}
 #bookwrap{padding:0}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#fff!important;margin:0;padding:0}
@@ -138,6 +145,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 #book{display:block;padding:0;gap:0;zoom:1!important}
 .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
 .page:last-child{break-after:auto;page-break-after:auto}
+.sel-item{outline:none!important}
 }
 </style>
 </head>
@@ -188,9 +196,10 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 <div id="wclist" class="row"></div>
 <div id="ilist" class="row"></div>
+<div class="hint">اضغط على أي صورة أو جدول في المعاينة بالأسفل للتحكم بحجمه ومكانه مباشرة قبل التصدير.</div>
 <div class="hint">ضع المؤشر بالنص ثم اختر الصورة أو «+ جدول» أو «+ صفحة جديدة». وحدد كلمة أو جملة ثم اضغط «لوّن المحدد».</div>
 <div class="hint">حدد كلمة ثم اضغط «ثبّت لون الكلمة» فتتلون بكل مكان تظهر فيه تلقائياً.</div>
-<div class="hint">صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [page] أو === لفتح صفحة جديدة ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لتسمية الصورة.</div>
+<div class="hint">صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [page] أو === لفتح صفحة جديدة ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لوصف الصورة.</div>
 <div class="hint">أو افتح ملفاً نصياً: <label class="fbtn" for="file">اختيار ملف</label><input type="file" id="file" accept=".txt,.md,text/plain" hidden><span class="fname" id="fname">لم يتم اختيار ملف</span></div>
 <div class="hint">يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.</div>
 </div>
@@ -249,6 +258,27 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div id="bookwrap"><div id="book"></div></div>
 </div>
 
+<div id="inspBar" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <strong id="inspTitle" style="color:var(--gold2);font-size:.85rem">تعديل العنصر</strong>
+    <button id="inspClose" type="button" class="alt sm">✕ إغلاق</button>
+  </div>
+  <div class="insp-row">
+    <label>الموقع:</label>
+    <select id="inspPos">
+      <option value="center">وسط</option>
+      <option value="right">يمين</option>
+      <option value="left">يسار</option>
+    </select>
+    <label>الحجم %:</label>
+    <input type="range" id="inspSizeRange" min="25" max="100" step="5" value="100">
+    <input type="number" id="inspSizeNum" min="20" max="100" step="5" value="100" style="width:62px">
+    <label>إزاحة عمودية (px):</label>
+    <input type="number" id="inspY" min="-200" max="200" step="5" value="0" style="width:68px">
+    <button id="inspApply" type="button" class="sm">تطبيق</button>
+  </div>
+</div>
+
 <div id="deck" hidden>
   <div class="dtop">
     <div class="dmeta" id="sinfo">شريحة 1 / 1</div>
@@ -270,7 +300,8 @@ html,body{background:#fff!important;margin:0;padding:0}
 <script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[];
+var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
+var SEL_TARGET=null,SEL_DOM=null;
 var HKEY='author_history_v2',DKEY='author_draft_v1',HMAX=15,HMAX_CHARS=350000;
 var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "العنوان":"Title","المؤلف":"Author","صورة الغلاف (اختياري)":"Cover image (optional)","ملاءمة الغلاف":"Cover fit",
@@ -313,8 +344,9 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "منع الأسطر اليتيمة والأرملة":"Avoid widows and orphans","محاذاة شبكة الأسطر":"Align to line grid",
 "زخرفة ختامية بنهاية كل فصل":"Closing ornament at each chapter end","ثبّت لون الكلمة":"Lock word color",
 "حدد كلمة ثم اضغط «ثبّت لون الكلمة» فتتلون بكل مكان تظهر فيه تلقائياً.":"Select a word and tap “Lock word color”: it is colored everywhere it appears.",
-"صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [page] أو === لفتح صفحة جديدة ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لتسمية الصورة.":"Syntax: ## subheading, ### smaller heading, • bullet, 1. numbered item, | cell | cell | for tables, [page] or === for a new page, [[^note text]] for a footnote, [[img:1|caption]] to caption an image.",
-"🗂 السجل":"🗂 History","السجل المحفوظ":"Saved history","حفظ النسخة الحالية":"Save current","تفريغ السجل":"Clear history"
+"صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [page] أو === لفتح صفحة جديدة ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لوصف الصورة.":"Syntax: ## subheading, ### smaller heading, • bullet, 1. numbered item, | cell | cell | for tables, [page] or === for a new page, [[^note text]] for a footnote, [[img:1|caption]] to caption an image.",
+"🗂 السجل":"🗂 History","السجل المحفوظ":"Saved history","حفظ النسخة الحالية":"Save current","تفريغ السجل":"Clear history",
+"تعديل العنصر":"Edit element","إغلاق":"Close","الموقع:":"Pos:","وسط":"Center","يمين":"Right","يسار":"Left","الحجم %:":"Size %:","إزاحة عمودية (px):":"Y offset (px):","تطبيق":"Apply"
 };
 
 function TR(a,e){return LANG==='ar'?a:e}
@@ -404,7 +436,9 @@ function renderHist(){
 $('histBtn').addEventListener('click',function(){renderHist();$('histCard').hidden=!$('histCard').hidden});
 $('histClose').addEventListener('click',function(){$('histCard').hidden=true});
 $('histSaveNow').addEventListener('click',function(){saveHist(false)});
-$('histClear').addEventListener('click',function(){writeHist([]);renderHist();$('status').textContent=TR('تم تفريغ السجل.','History cleared.')});
+$('histClear').addEventListener('click',function(){
+ if(!confirm(TR('هل أنت متأكد من تفريغ جميع النسخ المحفوظة في السجل؟','Are you sure you want to clear all saved history items?')))return;
+ writeHist([]);renderHist();$('status').textContent=TR('تم تفريغ السجل.','History cleared.')});
 
 function size(){var v=$('psz').value,P={'5x8':[5,8],a5:[5.827,8.268],'6x9':[6,9],a4:[8.268,11.693]};if(v==='custom'){var w=parseFloat($('cmw').value),h=parseFloat($('cmh').value);if(w>=5&&h>=5)return[w/2.54,h/2.54]}return P[v]||[5,8]}
 
@@ -490,7 +524,7 @@ function cleanText(s){
 
 function parse(c){
  NOTES=[];var s=$('text').value.replace(/\r\n?/g,'\n');if(c.clean)s=cleanText(s);
- var L=s.split('\n').map(function(x){return x.trim()}),B=[];
+ var L=s.split('\n').map(function(x){return x.trim()}),B=[],tbIdx=0;
  for(var i=0;i<L.length;i++){var l=L[i];if(!l){if(!c.blank)B.push({t:'gap'});continue}
   if(/^(\[page\]|===)$/i.test(l)){B.push({t:'brk'});continue}
   l=l.replace(/\[\[\^([\s\S]*?)\]\]/g,function(m,t){NOTES.push(t.trim());return '\uE000'+NOTES.length+'\uE001'});
@@ -505,7 +539,7 @@ function parse(c){
   var sh=l.match(/^(#{2,3})\s+(.+)$/);if(sh){B.push({t:'sh',lv:sh[1].length,x:sh[2].replace(TAG,'$2')});continue}
   if(l.charAt(0)==='|'){var rows=[],j2=i;while(j2<L.length&&L[j2].charAt(0)==='|'){rows.push(L[j2]);j2++}
    i=j2-1;var hasSep=rows.length>1&&/^[\s|:\-]+$/.test(rows[1]);
-   B.push({t:'tb',hd:true,rows:rows.filter(function(r,ix){return !(hasSep&&ix===1)}).map(function(r){return r.replace(/^\||\|$/g,'').split('|').map(function(x){return x.trim()})})});continue}
+   B.push({t:'tb',tbId:'tb_'+tbIdx++,hd:true,rows:rows.filter(function(r,ix){return !(hasSep&&ix===1)}).map(function(r){return r.replace(/^\||\|$/g,'').split('|').map(function(x){return x.trim()})})});continue}
   var li=l.match(/^([•*]|\d{1,3}[.)])\s+(.+)$/);if(li){B.push({t:'li',m:/\d/.test(li[1])?li[1].replace(')','.'):'•',x:li[2]});continue}
   var h=heading(l.replace(TAG,'$2'));
   if(h){
@@ -515,6 +549,55 @@ function parse(c){
    B.push(h);continue}
   B.push({t:'p',x:l})}
  return B}
+
+/* ---------- interactive preview inspector for images & tables ---------- */
+function clearSel(){
+ if(SEL_DOM){SEL_DOM.classList.remove('sel-item');SEL_DOM=null}
+ SEL_TARGET=null;
+ $('inspBar').hidden=true;
+}
+function openInspector(target,domEl){
+ clearSel();
+ SEL_TARGET=target;SEL_DOM=domEl;
+ if(SEL_DOM)SEL_DOM.classList.add('sel-item');
+ var st=target.kind==='img'?(imgs[target.n]||{al:'center',sc:'100',y:0}):(TBL_STYLE[target.tbId]||{al:'center',sc:'100',y:0});
+ var posVal=st.al||'center';
+ if(posVal==='auto')posVal='center';
+ var szVal=parseFloat(st.sc)||100;
+ var yVal=parseFloat(st.y)||0;
+ $('inspTitle').textContent=target.kind==='img'?TR('تعديل الصورة #'+(target.n+1),'Edit Image #'+(target.n+1)):TR('تعديل الجدول','Edit Table');
+ $('inspPos').value=posVal;
+ $('inspSizeRange').value=Math.max(25,Math.min(100,szVal));
+ $('inspSizeNum').value=szVal;
+ $('inspY').value=yVal;
+ $('inspBar').hidden=false;
+}
+$('inspSizeRange').addEventListener('input',function(){$('inspSizeNum').value=$('inspSizeRange').value});
+$('inspSizeNum').addEventListener('input',function(){var v=parseFloat($('inspSizeNum').value)||100;$('inspSizeRange').value=Math.max(25,Math.min(100,v))});
+$('inspClose').addEventListener('click',clearSel);
+$('inspApply').addEventListener('click',function(){
+ if(!SEL_TARGET)return;
+ var pos=$('inspPos').value;
+ var sz=Math.max(20,Math.min(100,parseFloat($('inspSizeNum').value)||100));
+ var yOff=Math.max(-200,Math.min(200,parseFloat($('inspY').value)||0));
+ if(SEL_TARGET.kind==='img'&&imgs[SEL_TARGET.n]){
+  imgs[SEL_TARGET.n].al=pos;
+  imgs[SEL_TARGET.n].sc=String(sz);
+  imgs[SEL_TARGET.n].y=yOff;
+  renderImgs();
+ }else if(SEL_TARGET.kind==='tb'){
+  TBL_STYLE[SEL_TARGET.tbId]={al:pos,sc:String(sz),y:yOff};
+ }
+ var keep=SEL_TARGET;
+ build();
+ if(keep.kind==='img'){
+  var found=book.querySelector('.fig[data-img="'+keep.n+'"],.pgfig[data-img="'+keep.n+'"]');
+  if(found)openInspector(keep,found);
+ }else{
+  var foundTb=book.querySelector('.tb[data-tbid="'+keep.tbId+'"]');
+  if(foundTb)openInspector(keep,foundTb);
+ }
+});
 
 /* ---------- slides mode + real PPTX generator ---------- */
 var SLIDES=[],sIdx=0;
@@ -736,11 +819,19 @@ function makePptxBlob(slides,c){
 }
 
 /* ---------- layout ---------- */
+function applyBoxPos(el,al,yOff){
+ el.style.position='relative';
+ if(al==='left'){el.style.marginInlineStart='0';el.style.marginInlineEnd='auto'}
+ else if(al==='right'){el.style.marginInlineStart='auto';el.style.marginInlineEnd='0'}
+ else{el.style.marginInlineStart='auto';el.style.marginInlineEnd='auto'}
+ el.style.top=(parseFloat(yOff)||0)+'px';
+}
 function build(tp){
+ clearSel();
  var c=cfg(),B=parse(c),chs=B.filter(function(b){return b.t==='h'});
  book.style.zoom='';book.textContent='';curW=c.pw;
  $('dyn').textContent='@page{size:'+c.pw+'in '+c.ph+'in;margin:0}:root{--pw:'+c.pw+'in;--ph:'+c.ph+'in}';
- var rtl=c.dir!=='ltr',idx=0,covN=cover?1:0,off=0,page,inner,tocIn=[],dA=c.dir==='auto'?'auto':c.dir,curCh='',LHp=c.fs*PX/72*c.lh,figN=0,chOpen=false,hasContent=false;
+ var rtl=c.dir!=='ltr',idx=0,covN=cover?1:0,off=0,page,inner,tocIn=[],dA=c.dir==='auto'?'auto':c.dir,curCh='',LHp=c.fs*PX/72*c.lh,chOpen=false,hasContent=false;
  var frameInset=Math.min(0.32,Math.max(0.18,Math.min(c.mt,c.mb,c.mi,c.mo)*0.45));
  function empty(){return !inner.childNodes.length}
  function over(){return inner.scrollHeight>inner.clientHeight+1}
@@ -853,23 +944,29 @@ function build(tp){
    if(b.sub){var s=document.createElement('div');s.className='st';s.textContent=b.sub;d.appendChild(s)}
    d.appendChild(o);inner.appendChild(d);rmPn();b.pg=idx-covN-off;curCh=b.main;chOpen=true;newPage();nf=true;hasContent=true}
   else if(b.t==='img'){var I=imgs[b.n];if(!I)return;
-   var cap=b.cap||I.cap,cd=null;
-   var al=b.al||I.al||'auto';
-   var sc=parseFloat(b.sc||I.sc)||0;
-   if(cap){figN++;cd=document.createElement('div');cd.className='cap';cd.dir=dA;cd.textContent=TR('شكل ','Figure ')+figN+': '+cap}
-   if(I.m==='page'){if(!empty())newPage();var fg=document.createElement('div');fg.className='pgfig';var pi=document.createElement('img');pi.src=I.s;pi.className='pgimg';fg.appendChild(pi);if(cd)fg.appendChild(cd);inner.appendChild(fg);rmPn();newPage();nf=true}
+   var cap=(b.cap||I.cap||'').trim();
+   var al=b.al||I.al||'center';
+   var sc=parseFloat(b.sc||I.sc)||100;
+   var yOff=parseFloat(I.y)||0;
+   var cd=null;
+   if(cap){cd=document.createElement('div');cd.className='cap';cd.dir=dA;cd.textContent=cap}
+   if(I.m==='page'){if(!empty())newPage();var fg=document.createElement('div');fg.className='pgfig';fg.setAttribute('data-img',b.n);
+    var pi=document.createElement('img');pi.src=I.s;pi.className='pgimg';
+    if(sc<100)pi.style.width=sc+'%';
+    fg.appendChild(pi);if(cd)fg.appendChild(cd);
+    applyBoxPos(fg,al,yOff);
+    fg.addEventListener('click',function(ev){ev.stopPropagation();openInspector({kind:'img',n:b.n},fg)});
+    inner.appendChild(fg);rmPn();newPage();nf=true}
    else{
     var capH=cd?2.6*LHp:0;
-    var maxW=sc>0?Math.max(40,inner.clientWidth*(sc/100)):inner.clientWidth;
+    var maxW=Math.max(40,inner.clientWidth*(sc/100));
     var w2=Math.min(inner.clientWidth,maxW),mh=inner.clientHeight-10-capH,h2=w2*I.h/I.w;
     if(h2>mh){h2=mh;w2=h2*I.w/I.h}
-    var fg2=document.createElement('div');fg2.className='fig';
-    var ii=document.createElement('img');ii.src=I.s;ii.className='inimg';ii.style.width=w2+'px';ii.style.height=h2+'px';
-    if(al==='center'){ii.style.margin='0 auto'}
-    else if(al==='left'){ii.style.margin='0 auto 0 0'}
-    else if(al==='right'){ii.style.margin='0 0 0 auto'}
-    else{ii.style.margin='0 auto'}
+    var fg2=document.createElement('div');fg2.className='fig';fg2.setAttribute('data-img',b.n);
+    var ii=document.createElement('img');ii.src=I.s;ii.className='inimg';ii.style.width=w2+'px';ii.style.height=h2+'px';ii.style.margin='0 auto';
     fg2.appendChild(ii);if(cd)fg2.appendChild(cd);
+    applyBoxPos(fg2,al,yOff);
+    fg2.addEventListener('click',function(ev){ev.stopPropagation();openInspector({kind:'img',n:b.n},fg2)});
     inner.appendChild(fg2);if(over()){inner.removeChild(fg2);newPage();inner.appendChild(fg2)}nf=true}
    hasContent=true}
   else if(b.t==='li'){para(b.x,false,b.m);nf=false;hasContent=true}
@@ -878,7 +975,12 @@ function build(tp){
    var hh=document.createElement('div');hh.className='sh sh'+b.lv;hh.dir=dA;hh.textContent=b.x;
    inner.appendChild(hh);var pr=document.createElement('div');pr.style.height=(2*LHp)+'px';inner.appendChild(pr);
    var bad=over();inner.removeChild(pr);if(bad&&inner.childNodes.length>1){inner.removeChild(hh);newPage();inner.appendChild(hh)}nf=true;hasContent=true}
-  else if(b.t==='tb'){var tb=document.createElement('table');tb.className='tb';tb.dir=dA;
+  else if(b.t==='tb'){var tb=document.createElement('table');tb.className='tb';tb.dir=dA;tb.setAttribute('data-tbid',b.tbId);
+   var tSt=TBL_STYLE[b.tbId]||{al:'center',sc:'100',y:0};
+   var tSc=parseFloat(tSt.sc)||100;
+   if(tSc<100)tb.style.width=tSc+'%';
+   applyBoxPos(tb,tSt.al||'center',tSt.y||0);
+   tb.addEventListener('click',function(ev){ev.stopPropagation();openInspector({kind:'tb',tbId:b.tbId},tb)});
    b.rows.forEach(function(r,ri){var tr=document.createElement('tr');r.forEach(function(x){var td=document.createElement(b.hd&&ri===0?'th':'td');td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)});
    inner.appendChild(tb);if(over()&&inner.childNodes.length>1){inner.removeChild(tb);newPage();inner.appendChild(tb)}nf=true;hasContent=true}
   else if(b.t==='gap'){if(!empty()){var g=document.createElement('div');g.style.height=c.grid?LHp+'px':'1em';inner.appendChild(g);if(over())inner.removeChild(g)}}
@@ -942,10 +1044,11 @@ $('pdf').addEventListener('click',function(){
  build();$('bar').hidden=false;$('bmsg').textContent=TR('راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.',"Review the book above. If all is well, tap “Done” to download the PDF.");
  book.scrollIntoView({behavior:'smooth'})});
 $('edit').addEventListener('click',function(){$('bar').hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
-$('prt').addEventListener('click',function(){window.print()});
+$('prt').addEventListener('click',function(){clearSel();window.print()});
 
 function renderPage(pg,c,css,W,H,q){return new Promise(function(res,rej){
  var cl=pg.cloneNode(true);cl.style.width=c.pw+'in';cl.style.height=c.ph+'in';cl.style.boxShadow='none';
+ cl.querySelectorAll('.sel-item').forEach(function(el){el.classList.remove('sel-item')});
  var sc=W/(c.pw*96);
  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject width="'+(c.pw*96)+'" height="'+(c.ph*96)+'" transform="scale('+sc+')"><div xmlns="http://www.w3.org/1999/xhtml"><style>'+css+'</style>'+new XMLSerializer().serializeToString(cl)+'</div></foreignObject></svg>';
  var im=new Image(),cv=document.createElement('canvas');
@@ -979,6 +1082,7 @@ async function makePdf(c,prog){
 
 $('ok').addEventListener('click',async function(){
  if(!$('text').value.trim())return;
+ clearSel();
  var b=$('ok');b.disabled=true;build();var c=cfg();
  try{
   var blob=await makePdf(c,function(i,N){$('bmsg').textContent=TR('جارٍ تجهيز PDF: صفحة ',"Preparing PDF: page ")+i+TR(' من '," of ")+N+'...'});
@@ -988,9 +1092,11 @@ $('ok').addEventListener('click',async function(){
  catch(e){$('bmsg').textContent=TR('تعذر التنزيل المباشر (قد يمنع المتصفح استخراج الصور). استخدم زر «طباعة».',"Direct download failed (the browser may block image extraction). Use the “Print” button.")}
  b.disabled=false});
 $('clr').addEventListener('click',function(){
+ if(!confirm(TR('تنبيه: سيتم مسح النص والصور والمشروع الحالي. هل أنت متأكد؟','Warning: This will clear your text, images, and current project. Are you sure?')))return;
+ clearSel();
  $('text').value='';$('title').value='';$('author').value='';cover=null;$('cover').value='';$('cname').textContent=TR('لم يتم اختيار ملف','No file chosen');$('fname').textContent=TR('لم يتم اختيار ملف','No file chosen');
  $('cinfo').textContent=TR('أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.',"Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.");
- imgs=[];WC={};renderImgs();renderWC();book.textContent='';$('bar').hidden=true;$('status').textContent=TR('تم المسح.',"Cleared.");
+ imgs=[];WC={};TBL_STYLE={};renderImgs();renderWC();book.textContent='';$('bar').hidden=true;$('status').textContent=TR('تم المسح.',"Cleared.");
  try{localStorage.removeItem(DKEY)}catch(e){}});
 
 function insertAtCursor(snippet){
@@ -1020,18 +1126,18 @@ function renderImgs(){var L=$('ilist');L.textContent='';
   [['in',TR('ضمن النص','Inside text')],['page',TR('صفحة وحدها','Own page')]].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sl.appendChild(op)});
   sl.value=I.m;sl.onchange=function(){I.m=sl.value;if(book.children.length)build()};
   var alSel=document.createElement('select');alSel.style.cssText='width:auto;padding:4px';
-  [['auto',TR('موقع: تلقائي','Pos: Auto')],['right',TR('يمين','Right')],['center',TR('وسط','Center')],['left',TR('يسار','Left')]].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];alSel.appendChild(op)});
-  alSel.value=I.al||'auto';alSel.onchange=function(){I.al=alSel.value;if(book.children.length)build()};
+  [['center',TR('وسط','Center')],['right',TR('يمين','Right')],['left',TR('يسار','Left')]].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];alSel.appendChild(op)});
+  alSel.value=(I.al&&I.al!=='auto')?I.al:'center';alSel.onchange=function(){I.al=alSel.value;if(book.children.length)build()};
   var scSel=document.createElement('select');scSel.style.cssText='width:auto;padding:4px';
-  [['auto',TR('حجم: تلقائي','Size: Auto')],['25','25%'],['40','40%'],['60','60%'],['80','80%'],['100','100%']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];scSel.appendChild(op)});
-  scSel.value=I.sc||'auto';scSel.onchange=function(){I.sc=scSel.value;if(book.children.length)build()};
+  [['100',TR('حجم: 100%','Size: 100%')],['80','80%'],['60','60%'],['40','40%'],['25','25%']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];scSel.appendChild(op)});
+  scSel.value=I.sc||'100';scSel.onchange=function(){I.sc=scSel.value;if(book.children.length)build()};
   var ci=document.createElement('input');ci.type='text';ci.placeholder=TR('وصف الصورة','Caption');ci.value=I.cap||'';ci.style.cssText='width:110px;padding:4px';ci.onchange=function(){I.cap=ci.value;if(book.children.length)build()};
   var x=document.createElement('button');x.type='button';x.className='alt';x.style.padding='4px 10px';x.textContent='✕';
   x.onclick=function(){imgs[n]=null;var ta=$('text');ta.value=ta.value.split('\n').filter(function(l){return l.trim()!=='[[img:'+(n+1)+']]'}).join('\n');renderImgs();if(book.children.length)build()};
   d.appendChild(t);d.appendChild(document.createTextNode('#'+(n+1)));d.appendChild(sl);d.appendChild(alSel);d.appendChild(scSel);d.appendChild(ci);d.appendChild(x);L.appendChild(d)})}
 $('iadd').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
  compressImage(f,1400,0.84,function(dataUrl,w,h){
-  var n=imgs.length;imgs.push({s:dataUrl,w:w,h:h,m:$('imode').value,al:'auto',sc:'auto'});
+  var n=imgs.length;imgs.push({s:dataUrl,w:w,h:h,m:$('imode').value,al:'center',sc:'100',y:0});
   var ta=$('text'),v=ta.value,p=ta.selectionStart==null?v.length:ta.selectionStart;
   ta.value=v.slice(0,p)+(p>0&&v.charAt(p-1)!=='\n'?'\n':'')+'[[img:'+(n+1)+']]\n'+v.slice(p);
   saveDraft();renderImgs();if(book.children.length)build();
