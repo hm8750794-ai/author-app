@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Katibeh&family=Lalezar&family=Lateef&family=Lemonada:wght@400;700&family=Mada:wght@400;600;700&family=Mirza:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Rakkas&family=Readex+Pro:wght@400;600;700&family=Rubik:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700&family=Vazirmatn:wght@400;600;700&family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Lato:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Raleway:wght@400;600;700&family=Roboto:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Katibeh&family=Lalezar&family=Lateef&family=Lemonada:wght@400;700&family=Mada:wght@400;600;700&family=Mirza:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Rakkas&family=Readex+Pro:wght@400;600;700&family=Rubik:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700&family=Vazirmatn:wght@400;600;700&family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Lato:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Raleway:wght@400;600;700&family=Roboto:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Author | مؤلف</title>
 <style id="dyn"></style>
@@ -21,14 +21,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe 
 h1{font-size:1.25rem;margin:6px 0 2px;color:var(--gold)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
 label{display:block;font-size:.8rem;margin:0 0 4px;color:var(--gold2);opacity:.9}
-input[type=text],input[type=number],select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit}
+input[type=text],input[type=number],select,textarea{width:100%;max-width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit}
 input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
 textarea{min-height:260px;resize:vertical;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.font-sample{margin-top:6px;padding:7px 10px;border:1px dashed var(--gold);border-radius:8px;background:#090807;color:var(--gold2);font-size:1.2rem;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:none}
-.font-sample .sample-word{display:inline-block;line-height:1.4;font-size:1.25rem;color:var(--gold2)}
-.font-sample small{font-family:system-ui,"Segoe UI",Tahoma,sans-serif!important;font-size:.7rem;color:var(--fg);opacity:.7;white-space:nowrap}
+.grid > *,.grid3 > *{min-width:0}
+.font-box{margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#100e0c}
+.font-box-head{font-size:.78rem;color:var(--gold2);margin-bottom:7px;font-weight:600}
+.font-sample{margin-top:5px;padding:5px 8px;border:1px dashed rgba(212,175,55,.55);border-radius:7px;background:#090807;color:var(--gold2);font-size:1.05rem;min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:6px;overflow:hidden}
+.font-sample .sample-word{display:inline-block;line-height:1.35;font-size:1.1rem;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.font-sample small{font-family:system-ui,"Segoe UI",Tahoma,sans-serif!important;font-size:.66rem;color:var(--fg);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
 .chk{display:flex;align-items:center;gap:6px;font-size:.85rem;margin-top:8px;color:var(--fg)}
 input[type=checkbox]{accent-color:var(--gold)}
 button{padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;font:inherit;font-weight:600;cursor:pointer}
@@ -198,6 +201,62 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div><label for="cbg">لون الإطار</label><input type="color" id="cbg" value="#000000" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"></div>
 </div>
 <div class="hint" id="cinfo">أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.</div>
+
+<div class="font-box">
+  <div class="font-box-head" id="fontBoxTitle">الخطوط (الافتراضي: الخط العادي الرسمي)</div>
+  <div class="grid">
+    <div>
+      <label for="fontA">الخط (عربي)</label>
+      <select id="fontA">
+        <option value="" selected>الخط العادي</option>
+        <option value="Amiri">Amiri (أميري)</option>
+        <option value="Noto Naskh Arabic">Noto Naskh Arabic (نسخ نوتو)</option>
+        <option value="Scheherazade New">Scheherazade New (شهرزاد)</option>
+        <option value="Aref Ruqaa">Aref Ruqaa (رقعة)</option>
+        <option value="Cairo">Cairo (القاهرة)</option>
+        <option value="Tajawal">Tajawal (تجوال)</option>
+        <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic (آي بي إم)</option>
+        <option value="El Messiri">El Messiri (المسيري)</option>
+        <option value="Changa">Changa (تشانغا)</option>
+        <option value="Readex Pro">Readex Pro (ريدكس)</option>
+        <option value="Mada">Mada (مدى)</option>
+        <option value="Vazirmatn">Vazirmatn (وزيرمتن)</option>
+        <option value="Noto Kufi Arabic">Noto Kufi Arabic (كوفي)</option>
+        <option value="Reem Kufi">Reem Kufi (ريم كوفي)</option>
+        <option value="Katibeh">Katibeh (كتيبة)</option>
+        <option value="Mirza">Mirza (ميرزا)</option>
+        <option value="Lateef">Lateef (لطيف)</option>
+        <option value="Tahoma">Tahoma</option>
+      </select>
+      <div class="font-sample" id="sampleA"><span class="sample-word" id="sampleAText">مؤلف</span><small id="sampleALabel">الخط العادي</small></div>
+    </div>
+    <div>
+      <label for="fontL">الخط (للكلمات الإنجليزية)</label>
+      <select id="fontL">
+        <option value="" selected>الخط العادي</option>
+        <option value="Merriweather">Merriweather</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Lora">Lora</option>
+        <option value="Libre Baskerville">Libre Baskerville</option>
+        <option value="EB Garamond">EB Garamond</option>
+        <option value="Cormorant Garamond">Cormorant Garamond</option>
+        <option value="PT Serif">PT Serif</option>
+        <option value="Source Serif 4">Source Serif 4</option>
+        <option value="Cinzel">Cinzel</option>
+        <option value="Open Sans">Open Sans</option>
+        <option value="Roboto">Roboto</option>
+        <option value="Lato">Lato</option>
+        <option value="Montserrat">Montserrat</option>
+        <option value="Raleway">Raleway</option>
+        <option value="JetBrains Mono">JetBrains Mono</option>
+        <option value="Fira Code">Fira Code</option>
+        <option value="Georgia">Georgia</option>
+      </select>
+      <div class="font-sample" id="sampleL"><span class="sample-word" id="sampleLText">Author</span><small id="sampleLLabel">الخط العادي</small></div>
+    </div>
+  </div>
+</div>
+
 <label for="text" style="margin-top:10px">النص</label>
 <textarea id="text" placeholder="الصق كل الفصول هنا، مثلاً:&#10;(الفصل1)&#10;نص الفصل...&#10;(الفصل2)&#10;نص الفصل..."></textarea>
 <div class="row" style="margin-top:8px;align-items:center">
@@ -220,92 +279,11 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div class="card">
-<details open><summary style="cursor:pointer;color:var(--gold2);font-size:.85rem">⚙ إعدادات متقدمة (الافتراضي: الخط العادي الرسمي للمشاريع)</summary>
+<details><summary style="cursor:pointer;color:var(--gold2);font-size:.85rem">⚙ إعدادات متقدمة</summary>
 <div class="grid3" style="margin-top:10px">
 <div><label for="psz">حجم الورقة</label><select id="psz"><option value="5x8">5×8 بوصة (12.7×20.32 سم)</option><option value="a5">A5</option><option value="6x9">6×9 بوصة</option><option value="a4">A4</option><option value="custom">مخصص (بالسم)</option></select></div>
 <div><label for="cmw">عرض مخصص (سم)</label><input type="number" id="cmw" placeholder="12.7" step="0.1" min="5"></div>
 <div><label for="cmh">طول مخصص (سم)</label><input type="number" id="cmh" placeholder="20.32" step="0.1" min="5"></div>
-<div>
-  <label for="fontA">الخط (عربي)</label>
-  <select id="fontA">
-    <option value="" selected>الخط العادي</option>
-    <option value="Amiri">Amiri (أميري)</option>
-    <option value="Noto Naskh Arabic">Noto Naskh Arabic (نسخ نوتو)</option>
-    <option value="Scheherazade New">Scheherazade New (شهرزاد)</option>
-    <option value="Aref Ruqaa">Aref Ruqaa (عارف رقعة)</option>
-    <option value="Cairo">Cairo (القاهرة)</option>
-    <option value="Tajawal">Tajawal (تجوال)</option>
-    <option value="IBM Plex Sans Arabic">IBM Plex Sans Arabic (آي بي إم عربي)</option>
-    <option value="El Messiri">El Messiri (المسيري)</option>
-    <option value="Changa">Changa (تشانغا)</option>
-    <option value="Readex Pro">Readex Pro (ريدكس)</option>
-    <option value="Rubik">Rubik (روبيك)</option>
-    <option value="Mada">Mada (مدى)</option>
-    <option value="Vazirmatn">Vazirmatn (وزيرمتن)</option>
-    <option value="Noto Kufi Arabic">Noto Kufi Arabic (كوفي نوتو)</option>
-    <option value="Reem Kufi">Reem Kufi (ريم كوفي)</option>
-    <option value="Lalezar">Lalezar (لاله زار)</option>
-    <option value="Rakkas">Rakkas (رقاص)</option>
-    <option value="Katibeh">Katibeh (كتيبة)</option>
-    <option value="Mirza">Mirza (ميرزا)</option>
-    <option value="Lemonada">Lemonada (ليمونادا)</option>
-    <option value="Lateef">Lateef (لطيف)</option>
-    <option value="Noto Nastaliq Urdu">Noto Nastaliq Urdu (نستعليق)</option>
-    <option value="Traditional Arabic">Traditional Arabic (عربي تقليدي)</option>
-    <option value="Simplified Arabic">Simplified Arabic (عربي مبسط)</option>
-    <option value="Arabic Typesetting">Arabic Typesetting (تنضيد عربي)</option>
-    <option value="Sakkal Majalla">Sakkal Majalla (صقال مجلة)</option>
-    <option value="Andalus">Andalus (أندلس)</option>
-    <option value="Dubai">Dubai (دبي)</option>
-    <option value="Tahoma">Tahoma (تاهوما)</option>
-    <option value="Segoe UI">Segoe UI</option>
-    <option value="Arial">Arial</option>
-    <option value="Times New Roman">Times New Roman</option>
-    <option value="Calibri">Calibri</option>
-    <option value="Courier New">Courier New</option>
-  </select>
-  <div class="font-sample" id="sampleA"><span class="sample-word" id="sampleAText">مؤلف</span><small id="sampleALabel">الخط العادي</small></div>
-</div>
-<div>
-  <label for="fontL">الخط (للكلمات الإنجليزية)</label>
-  <select id="fontL">
-    <option value="" selected>الخط العادي</option>
-    <option value="Merriweather">Merriweather</option>
-    <option value="Playfair Display">Playfair Display</option>
-    <option value="Lora">Lora</option>
-    <option value="Libre Baskerville">Libre Baskerville</option>
-    <option value="EB Garamond">EB Garamond</option>
-    <option value="Cormorant Garamond">Cormorant Garamond</option>
-    <option value="PT Serif">PT Serif</option>
-    <option value="Source Serif 4">Source Serif 4</option>
-    <option value="Cinzel">Cinzel</option>
-    <option value="Open Sans">Open Sans</option>
-    <option value="Roboto">Roboto</option>
-    <option value="Lato">Lato</option>
-    <option value="Montserrat">Montserrat</option>
-    <option value="Raleway">Raleway</option>
-    <option value="JetBrains Mono">JetBrains Mono</option>
-    <option value="Fira Code">Fira Code</option>
-    <option value="Times New Roman">Times New Roman</option>
-    <option value="Georgia">Georgia</option>
-    <option value="Garamond">Garamond</option>
-    <option value="Palatino Linotype">Palatino Linotype</option>
-    <option value="Book Antiqua">Book Antiqua</option>
-    <option value="Cambria">Cambria</option>
-    <option value="Baskerville">Baskerville</option>
-    <option value="Arial">Arial</option>
-    <option value="Calibri">Calibri</option>
-    <option value="Verdana">Verdana</option>
-    <option value="Tahoma">Tahoma</option>
-    <option value="Trebuchet MS">Trebuchet MS</option>
-    <option value="Century Gothic">Century Gothic</option>
-    <option value="Segoe UI">Segoe UI</option>
-    <option value="Courier New">Courier New</option>
-    <option value="Consolas">Consolas</option>
-    <option value="Comic Sans MS">Comic Sans MS</option>
-  </select>
-  <div class="font-sample" id="sampleL"><span class="sample-word" id="sampleLText">Author</span><small id="sampleLLabel">الخط العادي</small></div>
-</div>
 <div><label for="paper">لون الورق</label><select id="paper"><option value="">أبيض</option><option value="#f6edd6">كريمي</option><option value="#fbf6e4">عاجي</option><option value="#eee2c3">رملي</option><option value="#ececec">رمادي فاتح</option><option value="#0b0b0b">أسود</option></select></div>
 <div><label for="hdr">رأس الصفحة</label><select id="hdr"><option value="">بدون</option><option value="title">عنوان الكتاب</option><option value="chapter">عنوان الفصل</option><option value="both">متناوب (كتاب/فصل)</option><option value="custom">نص مخصص</option></select></div>
 <div><label for="htx">نص الرأس المخصص</label><input type="text" id="htx"></div>
@@ -411,12 +389,13 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "العنوان":"Title","المؤلف":"Author","صورة الغلاف (اختياري)":"Cover image (optional)","ملاءمة الغلاف":"Cover fit",
 "تعبئة كاملة (قص الزائد)":"Fill page (crop excess)","كاملة بدون قص":"Whole image, no crop","لون الإطار":"Frame color",
 "أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.":"Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.",
+"الخطوط (الافتراضي: الخط العادي الرسمي)":"Fonts (Default: Standard Font)",
+"الخط العادي":"Standard Font",
 "النص":"Text",
 "الصق كل الفصول هنا، مثلاً:\n(الفصل1)\nنص الفصل...\n(الفصل2)\nنص الفصل...":"Paste all chapters here, for example:\n(Chapter 1)\nChapter text...\n(Chapter 2)\nChapter text...",
 "أو افتح ملفاً نصياً:":"Or open a text file:",
 "يكتشف تلقائياً: الفصل 1، الفصل الأول، (الفصل1)، Chapter 1، مقدمة، خاتمة. وفواصل المشاهد مثل *** أو ---.":"Auto-detects: Chapter 1, Chapter One, (Chapter1), Prologue, Epilogue, and Arabic chapter headings. Scene breaks such as *** or ---.",
-"⚙ إعدادات متقدمة (الافتراضي: الخط العادي الرسمي للمشاريع)":"⚙ Advanced settings (Default: Standard Font for official work)",
-"الخط العادي":"Standard Font",
+"⚙ إعدادات متقدمة":"⚙ Advanced settings",
 "حجم الورقة":"Paper size","5×8 بوصة (12.7×20.32 سم)":"5×8 in (12.7×20.32 cm)","6×9 بوصة":"6×9 in","مخصص (بالسم)":"Custom (cm)",
 "عرض مخصص (سم)":"Custom width (cm)","طول مخصص (سم)":"Custom height (cm)","حجم الخط (pt)":"Font size (pt)","تلقائي":"Auto",
 "تباعد الأسطر":"Line spacing","الاتجاه":"Direction","تلقائي حسب النص":"Auto (from text)","عربي (يمين ← يسار)":"Arabic (right-to-left)",
@@ -513,7 +492,6 @@ function updateFontSamples(){
  sLText.textContent='Author';
  sLLabel.textContent=lVal||TR('الخط العادي','Standard Font');
 
- /* Apply immediately to existing preview pages without waiting for full repagination */
  var tx=$('text').value;
  var isA=(tx.match(/[\u0600-\u06FF]/g)||[]).length>=(tx.match(/[A-Za-z]/g)||[]).length;
  var liveStack=resolveFontStack(aVal,lVal,isA);
@@ -1353,7 +1331,7 @@ $('fontA').addEventListener('change',function(){updateFontSamples();scheduleRebu
 $('fontA').addEventListener('input',function(){updateFontSamples()});
 $('fontL').addEventListener('change',function(){updateFontSamples();scheduleRebuild()});
 $('fontL').addEventListener('input',function(){updateFontSamples()});
-document.querySelectorAll('details input:not(#fontA):not(#fontL),details select:not(#fontA):not(#fontL),.chk input').forEach(function(el){el.addEventListener('change',function(){if(book.children.length&&$('text').value.trim())build()})});
+document.querySelectorAll('details input,details select,.chk input').forEach(function(el){el.addEventListener('change',function(){if(book.children.length&&$('text').value.trim())build()})});
 window.addEventListener('resize',function(){if(book.children.length)fit()});
 $('go').addEventListener('click',function(){
  if(!$('text').value.trim()){$('status').textContent=TR('الصق النص أولاً.',"Paste your text first.");return}
