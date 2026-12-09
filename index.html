@@ -201,7 +201,7 @@ html,body{background:#fff!important;margin:0;padding:0}
   <div class="home-top">
     <div class="home-brand">
       <img src="icon.png" alt="" class="home-brand-thumb">
-      <h1 style="margin:0">✦ Author | مؤلف</h1>
+      <h1 style="margin:0">♜ Author | مؤلف</h1>
     </div>
     <button id="homeLang" class="alt" style="padding:4px 12px">EN</button>
   </div>
@@ -227,12 +227,12 @@ html,body{background:#fff!important;margin:0;padding:0}
     </div>
   </div>
 
-  <div class="home-foot" id="homeFoot">✦ مؤلف • Author</div>
+  <div class="home-foot" id="homeFoot">♜ مؤلف • Author</div>
 </div>
 
 <div id="editorScreen" hidden>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-  <h1>✦ Author | مؤلف</h1>
+  <h1>♜ Author | مؤلف</h1>
   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
     <button id="toHomeBtn" type="button" class="alt sm">⌂ البداية</button>
     <a href="sheets.html" id="toSheetsBtn" style="text-decoration:none"><button type="button" class="alt sm">⊞ جداول وحسابات</button></a>
@@ -477,7 +477,7 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "PowerPoint / Slides":"PowerPoint / Slides","حفظ كـ PDF":"Save as PDF","مسح كل شي":"Clear everything","تأكيد المسح؟ ✓":"Confirm clear? ✓",
 "اضغط «حفظ كـ PDF» لإظهار المعاينة أدناه، ثم راجعها؛ وإذا كانت مناسبة اضغط «تم» ليُنزَّل الملف مباشرة بمقاس الصفحة الدقيق. يُعدّ زر «طباعة» خياراً احتياطياً إذا منع المتصفح التنزيل.":"Tap “Save as PDF” to show the preview below, review it, and if all is well tap “Done” to download the file at the exact page size. “Print” is a fallback if your browser blocks the download.",
 "راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.":"Review the book above. If all is well, tap “Done” to download the PDF.",
-"تم ✓ تنزيل PDF":"Done ✓ Download PDF","تعديل":"Edit","طباعة (احتياط)":"Print (fallback)","✦ Author | مؤلف":"✦ Author",
+"تم ✓ تنزيل PDF":"Done ✓ Download PDF","تعديل":"Edit","طباعة (احتياط)":"Print (fallback)","♜ Author | مؤلف":"♜ Author",
 "اختيار ملف":"Choose file","لم يتم اختيار ملف":"No file chosen","إضافة صورة":"Add image","ضمن النص":"Inside text",
 "صفحة وحدها":"Own page","لوّن المحدد":"Color selection","إطار الصفحة":"Page frame","بدون":"None","خط بسيط":"Simple line",
 "خط مزدوج":"Double line","حواف مدورة":"Rounded","زوايا":"Corner marks","زخرفة ماسية":"Diamond ornament",
@@ -1248,7 +1248,7 @@ function makePptxBlob(slides,c){
       else if(b.bType==='break')pLines.push(b.deco);
      });
      var pXml=pLines.map(function(ln){return '<a:p><a:pPr algn="'+align+'" rtl="'+(rtl?1:0)+'"/><a:r><a:rPr lang="'+(rtl?'ar-IQ':'en-US')+'" sz="2000"><a:solidFill><a:srgbClr val="EADFC3"/></a:solidFill></a:rPr><a:t>'+xmlEsc(ln)+'</a:t></a:r></a:p>'}).join('')||'<a:p/>';
-     bodyXml+='<p:sp><p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="700000" y="1450000"/><a:ext cx="10792800" cy="4800000"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>'+pXml+'</p:txBody></p:sp>';
+     bodyXml+='<p:sp><p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="700000" y="1450000"/><a:ext cx="10792800" cy="4800000"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>'+pXml+'</a:txBody></p:sp>';
     }
    }else{
     var txtVal=sl.cap||sl.text||'';
@@ -1263,7 +1263,7 @@ function makePptxBlob(slides,c){
  var sldIds=slides.map(function(_,i){return '<p:sldId id="'+(256+i)+'" r:id="rId'+(i+2)+'"/>'}).join('');
  var ctSlides=slides.map(function(_,i){return '<Override PartName="/ppt/slides/slide'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>'}).join('');
  var files=[
-  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.slideLayout+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.slideMaster+xml"/>'+ctSlides+'</Types>'},
+  {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>'+ctSlides+'</Types>'},
   {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>'},
   {name:'ppt/presentation.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" rtl="'+(rtl?1:0)+'"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>'+sldIds+'</p:sldIdLst><p:sldSz cx="12192000" cy="6858000" type="screen16x9"/></p:presentation>'},
   {name:'ppt/_rels/presentation.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>'+slideRels.join('')+'</Relationships>'},
