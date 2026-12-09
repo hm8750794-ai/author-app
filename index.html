@@ -43,27 +43,87 @@ button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
 #status{font-size:.85rem;margin-top:8px;min-height:1.2em;color:var(--gold2)}
 .hint{font-size:.75rem;opacity:.65;margin-top:6px;line-height:1.6}
 
-/* Home launcher screen */
-#homeScreen{position:relative;overflow:hidden;min-height:calc(100vh - 28px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);border-radius:18px;padding:18px 16px 22px;background:radial-gradient(circle at 50% 22%,rgba(212,175,55,.11),transparent 62%),linear-gradient(180deg,#110f0c 0%,#0a0a0a 100%)}
+/* Home launcher screen + Book face-open & center emerge animation */
+#homeScreen{position:relative;overflow:hidden;min-height:calc(100vh - 28px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);border-radius:18px;padding:18px 16px 22px;background:radial-gradient(circle at 50% 24%,rgba(212,175,55,.13),transparent 64%),linear-gradient(180deg,#110f0c 0%,#0a0a0a 100%)}
 #homeScreen[hidden]{display:none}
 .home-bg-layer{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;z-index:0}
-.home-bg-word{font-size:clamp(4.2rem,19vw,9.2rem);font-weight:800;letter-spacing:.04em;line-height:1;color:rgba(212,175,55,.065);user-select:none;text-align:center;white-space:nowrap}
-.home-bg-icon{width:min(54vw,240px);height:min(54vw,240px);object-fit:contain;opacity:.09;border-radius:28px;filter:drop-shadow(0 0 24px rgba(212,175,55,.16))}
+.home-bg-word{font-size:clamp(4.2rem,19vw,9.2rem);font-weight:800;letter-spacing:.04em;line-height:1;color:rgba(212,175,55,.06);user-select:none;text-align:center;white-space:nowrap}
+.home-bg-icon{width:min(54vw,240px);height:min(54vw,240px);object-fit:contain;opacity:.08;border-radius:28px;filter:drop-shadow(0 0 24px rgba(212,175,55,.16))}
 .home-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(212,175,55,.18)}
 .home-brand{display:flex;align-items:center;gap:10px}
 .home-brand-thumb{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#0d0c0a}
-.home-center{position:relative;z-index:1;margin:auto 0;padding:24px 0}
-.home-sub{text-align:center;font-size:.88rem;color:var(--gold2);opacity:.88;margin-bottom:20px}
-.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mode-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px 14px;border-radius:16px;border:1px solid rgba(212,175,55,.45);background:rgba(20,18,16,.84);backdrop-filter:blur(4px);color:var(--fg);cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease}
-.mode-card:hover{transform:translateY(-2px);border-color:var(--gold2);background:rgba(28,24,18,.94)}
-.mode-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);color:var(--gold2)}
+.home-center{position:relative;z-index:1;margin:auto 0;padding:18px 0;display:flex;flex-direction:column;align-items:center}
+
+/* Book face opening from the front sheet/page crease */
+.book-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:16px}
+.book-face-wrap{position:relative;width:118px;height:118px;border-radius:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(212,175,55,.55);background:radial-gradient(circle at 50% 45%,rgba(241,215,122,.16),rgba(14,12,10,.96) 72%);box-shadow:0 10px 28px rgba(0,0,0,.65),0 0 0 rgba(212,175,55,0)}
+.book-face-img{width:100%;height:100%;object-fit:cover;display:block}
+.book-crease{position:absolute;top:4%;bottom:4%;left:50%;width:2px;transform:translateX(-50%) scaleY(.25);background:linear-gradient(180deg,transparent,rgba(241,215,122,.75) 25%,rgba(212,175,55,.9) 50%,rgba(241,215,122,.75) 75%,transparent);box-shadow:0 0 10px rgba(241,215,122,.55);opacity:0;pointer-events:none}
+.book-page-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(241,215,122,.28) 0%,rgba(212,175,55,.06) 55%,transparent 78%);opacity:0;pointer-events:none}
+
+.home-sub{text-align:center;font-size:.88rem;color:var(--gold2);opacity:.9;margin-bottom:16px}
+.mode-stack{position:relative;width:100%;max-width:440px;display:grid;grid-template-columns:1fr;gap:14px}
+.mode-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;padding:20px 16px;border-radius:16px;border:1px solid rgba(212,175,55,.48);background:rgba(20,18,16,.88);backdrop-filter:blur(4px);color:var(--fg);cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .25s ease}
+.mode-card:hover{transform:translateY(-2px);border-color:var(--gold2);background:rgba(28,24,18,.96)}
+.mode-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.38);color:var(--gold2)}
 .mode-title{font-size:1rem;font-weight:700;color:var(--gold2)}
-.mode-en{font-size:.76rem;color:var(--gold);opacity:.85}
-.mode-desc{font-size:.75rem;opacity:.75;line-height:1.45}
-.home-foot{position:relative;z-index:1;text-align:center;font-size:.74rem;opacity:.6;padding-top:10px}
+.mode-en{font-size:.75rem;color:var(--gold);opacity:.85}
+.mode-desc{font-size:.75rem;opacity:.76;line-height:1.45}
+.home-foot{position:relative;z-index:1;text-align:center;font-size:.74rem;opacity:.62;padding-top:10px}
+
+/* Smooth moderate-to-swift book open + center emergence + golden glow */
+#homeScreen.anim-run .book-face-wrap{animation:bookFaceOpen .64s cubic-bezier(.22,1,.36,1) both}
+#homeScreen.anim-run .book-crease{animation:bookCreaseOpen .68s cubic-bezier(.22,1,.36,1) both}
+#homeScreen.anim-run .book-page-glow{animation:bookPageGlow .78s ease-out both}
+#homeScreen.anim-run .home-sub{animation:subEmerge .52s cubic-bezier(.22,1,.36,1) .08s both}
+#homeScreen.anim-run .mode-card.emerge-1{animation:emergeFromCenterTop .62s cubic-bezier(.22,1,.36,1) .12s both,goldBurst .86s ease-out .16s both}
+#homeScreen.anim-run .mode-card.emerge-2{animation:emergeFromCenterBottom .62s cubic-bezier(.22,1,.36,1) .19s both,goldBurst .86s ease-out .23s both}
+
+@keyframes bookFaceOpen{
+ 0%{transform:scale(.88);filter:brightness(.82)}
+ 45%{transform:scale(1.05);filter:brightness(1.16)}
+ 100%{transform:scale(1);filter:brightness(1)}
+}
+@keyframes bookCreaseOpen{
+ 0%{opacity:0;transform:translateX(-50%) scaleY(.2)}
+ 40%{opacity:1;transform:translateX(-50%) scaleY(1)}
+ 100%{opacity:0;transform:translateX(-50%) scaleY(1)}
+}
+@keyframes bookPageGlow{
+ 0%{opacity:0;transform:scale(.6)}
+ 42%{opacity:1;transform:scale(1.08)}
+ 100%{opacity:0;transform:scale(1.25)}
+}
+@keyframes subEmerge{
+ 0%{opacity:0;transform:translateY(8px) scale(.96)}
+ 100%{opacity:.9;transform:translateY(0) scale(1)}
+}
+@keyframes emergeFromCenterTop{
+ 0%{opacity:0;transform:translateY(42px) scale(.82)}
+ 65%{opacity:1}
+ 100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes emergeFromCenterBottom{
+ 0%{opacity:0;transform:translateY(-42px) scale(.82)}
+ 65%{opacity:1}
+ 100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes goldBurst{
+ 0%{box-shadow:0 0 0 rgba(241,215,122,0),inset 0 0 0 rgba(241,215,122,0);border-color:rgba(212,175,55,.48)}
+ 38%{box-shadow:0 0 24px rgba(241,215,122,.42),0 0 42px rgba(212,175,55,.22),inset 0 0 14px rgba(241,215,122,.16);border-color:var(--gold2)}
+ 100%{box-shadow:0 0 0 rgba(241,215,122,0),inset 0 0 0 rgba(241,215,122,0);border-color:rgba(212,175,55,.48)}
+}
+
+@media (prefers-reduced-motion:reduce){
+ #homeScreen.anim-run .book-face-wrap,
+ #homeScreen.anim-run .book-crease,
+ #homeScreen.anim-run .book-page-glow,
+ #homeScreen.anim-run .home-sub,
+ #homeScreen.anim-run .mode-card.emerge-1,
+ #homeScreen.anim-run .mode-card.emerge-2{animation:none!important}
+}
+
 #editorScreen[hidden]{display:none}
-@media (max-width:520px){.mode-grid{grid-template-columns:1fr}}
 
 #book{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0 30px}
 .page{position:relative;width:var(--pw,5in);height:var(--ph,8in);background:#fff;color:#111;--pbg:#fff;--thbg:#d8d8d8;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.6);flex:none}
@@ -207,9 +267,18 @@ html,body{background:#fff!important;margin:0;padding:0}
   </div>
 
   <div class="home-center">
+    <div class="book-stage" aria-hidden="true">
+      <div class="book-face-wrap">
+        <img src="icon.png" alt="" class="book-face-img">
+        <div class="book-page-glow"></div>
+        <div class="book-crease"></div>
+      </div>
+    </div>
+
     <div class="home-sub" id="homeSub">اختر نوع العمل الذي تريد البدء به</div>
-    <div class="mode-grid">
-      <button type="button" class="mode-card" id="openWritingBtn">
+
+    <div class="mode-stack">
+      <button type="button" class="mode-card emerge-1" id="openWritingBtn">
         <div class="mode-ico">✎</div>
         <div class="mode-title" id="modeWritingTitle">تحرير نصوص</div>
         <div class="mode-en">Writing Studio</div>
@@ -217,7 +286,7 @@ html,body{background:#fff!important;margin:0;padding:0}
       </button>
 
       <a href="sheets.html" id="openSheetsLink" style="text-decoration:none;display:flex">
-        <div class="mode-card" style="width:100%">
+        <div class="mode-card emerge-2" style="width:100%">
           <div class="mode-ico">⊞</div>
           <div class="mode-title" id="modeSheetsTitle">جداول وحسابات</div>
           <div class="mode-en">Sheets &amp; Calc</div>
@@ -506,11 +575,21 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 };
 
 function TR(a,e){return LANG==='ar'?a:e}
+function triggerHomeAnim(){
+ var hs=$('homeScreen');
+ if(!hs||hs.hidden)return;
+ hs.classList.remove('anim-run');
+ void hs.offsetWidth;
+ hs.classList.add('anim-run');
+}
 function setScreen(mode){
  var isEditor=(mode==='editor');
  $('homeScreen').hidden=isEditor;
  $('editorScreen').hidden=!isEditor;
- if(!isEditor)$('bar').hidden=true;
+ if(!isEditor){
+  $('bar').hidden=true;
+  triggerHomeAnim();
+ }
 }
 function updateLauncherTexts(){
  $('homeBgWord').textContent=LANG==='ar'?'مؤلف':'AUTHOR';
