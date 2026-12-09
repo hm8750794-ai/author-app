@@ -42,6 +42,29 @@ button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #status{font-size:.85rem;margin-top:8px;min-height:1.2em;color:var(--gold2)}
 .hint{font-size:.75rem;opacity:.65;margin-top:6px;line-height:1.6}
+
+/* Home launcher screen */
+#homeScreen{position:relative;overflow:hidden;min-height:calc(100vh - 28px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);border-radius:18px;padding:18px 16px 22px;background:radial-gradient(circle at 50% 22%,rgba(212,175,55,.11),transparent 62%),linear-gradient(180deg,#110f0c 0%,#0a0a0a 100%)}
+#homeScreen[hidden]{display:none}
+.home-bg-layer{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;z-index:0}
+.home-bg-word{font-size:clamp(4.2rem,19vw,9.2rem);font-weight:800;letter-spacing:.04em;line-height:1;color:rgba(212,175,55,.065);user-select:none;text-align:center;white-space:nowrap}
+.home-bg-icon{width:min(54vw,240px);height:min(54vw,240px);object-fit:contain;opacity:.09;border-radius:28px;filter:drop-shadow(0 0 24px rgba(212,175,55,.16))}
+.home-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(212,175,55,.18)}
+.home-brand{display:flex;align-items:center;gap:10px}
+.home-brand-thumb{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#0d0c0a}
+.home-center{position:relative;z-index:1;margin:auto 0;padding:24px 0}
+.home-sub{text-align:center;font-size:.88rem;color:var(--gold2);opacity:.88;margin-bottom:20px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mode-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px 14px;border-radius:16px;border:1px solid rgba(212,175,55,.45);background:rgba(20,18,16,.84);backdrop-filter:blur(4px);color:var(--fg);cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.mode-card:hover{transform:translateY(-2px);border-color:var(--gold2);background:rgba(28,24,18,.94)}
+.mode-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);color:var(--gold2)}
+.mode-title{font-size:1rem;font-weight:700;color:var(--gold2)}
+.mode-en{font-size:.76rem;color:var(--gold);opacity:.85}
+.mode-desc{font-size:.75rem;opacity:.75;line-height:1.45}
+.home-foot{position:relative;z-index:1;text-align:center;font-size:.74rem;opacity:.6;padding-top:10px}
+#editorScreen[hidden]{display:none}
+@media (max-width:520px){.mode-grid{grid-template-columns:1fr}}
+
 #book{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0 30px}
 .page{position:relative;width:var(--pw,5in);height:var(--ph,8in);background:#fff;color:#111;--pbg:#fff;--thbg:#d8d8d8;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.6);flex:none}
 .page.dk{background:#0b0b0b;color:#e9d9a6;--pbg:#0b0b0b;--thbg:#2c2618}
@@ -82,7 +105,6 @@ button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
 .frm.corners i{width:.4in;height:.4in;border:0 solid currentColor}
 .frm.corners i.a{top:0;left:0;border-width:2px 0 0 2px}.frm.corners i.b{top:0;right:0;border-width:2px 2px 0 0}.frm.corners i.c{bottom:0;left:0;border-width:0 0 2px 2px}.frm.corners i.d{bottom:0;right:0;border-width:0 2px 2px 0}
 
-/* Page number styles & seamless integration with page frame */
 .pn.dia,.pn.line{display:flex;justify-content:center;align-items:center;gap:.45em}
 .pn.dia i{width:6px;height:6px;background:currentColor;transform:rotate(45deg);flex:none}
 .pn.line i{width:.35in;height:1px;background:currentColor;flex:none}
@@ -154,11 +176,11 @@ sup{font-size:.7em;line-height:0}
 .slide .sb-deco{text-align:center;color:var(--gold);font-size:1.5rem;letter-spacing:.5em;margin:10px 0}
 .dbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#110f0d}
 @media print{
-#bar,#deck,#inspBar,#tblModal,.item-edit-btn{display:none!important}
+#bar,#deck,#inspBar,#tblModal,.item-edit-btn,#homeScreen{display:none!important}
 #bookwrap{padding:0}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#fff!important;margin:0;padding:0}
-#app>:not(#bookwrap){display:none!important}
+#app>:not(#bookwrap):not(#editorScreen){display:none!important}
 #app{padding:0;max-width:none}
 #book{display:block;padding:0;gap:0;zoom:1!important}
 .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
@@ -169,9 +191,51 @@ html,body{background:#fff!important;margin:0;padding:0}
 </head>
 <body>
 <div id="app">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+
+<div id="homeScreen">
+  <div class="home-bg-layer" aria-hidden="true">
+    <div class="home-bg-word" id="homeBgWord">مؤلف</div>
+    <img src="icon.png" alt="" class="home-bg-icon">
+  </div>
+
+  <div class="home-top">
+    <div class="home-brand">
+      <img src="icon.png" alt="" class="home-brand-thumb">
+      <h1 style="margin:0">✦ Author | مؤلف</h1>
+    </div>
+    <button id="homeLang" class="alt" style="padding:4px 12px">EN</button>
+  </div>
+
+  <div class="home-center">
+    <div class="home-sub" id="homeSub">اختر نوع العمل الذي تريد البدء به</div>
+    <div class="mode-grid">
+      <button type="button" class="mode-card" id="openWritingBtn">
+        <div class="mode-ico">✎</div>
+        <div class="mode-title" id="modeWritingTitle">تحرير نصوص</div>
+        <div class="mode-en">Writing Studio</div>
+        <div class="mode-desc" id="modeWritingDesc">ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض الشرائح</div>
+      </button>
+
+      <a href="sheets.html" id="openSheetsLink" style="text-decoration:none;display:flex">
+        <div class="mode-card" style="width:100%">
+          <div class="mode-ico">⊞</div>
+          <div class="mode-title" id="modeSheetsTitle">جداول وحسابات</div>
+          <div class="mode-en">Sheets &amp; Calc</div>
+          <div class="mode-desc" id="modeSheetsDesc">شبكة خلايا، معادلات وصيغ تلقائية، وتصدير .xlsx و .csv</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="home-foot" id="homeFoot">✦ مؤلف • Author</div>
+</div>
+
+<div id="editorScreen" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
   <h1>✦ Author | مؤلف</h1>
-  <div style="display:flex;gap:6px;align-items:center">
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <button id="toHomeBtn" type="button" class="alt sm">⌂ البداية</button>
+    <a href="sheets.html" id="toSheetsBtn" style="text-decoration:none"><button type="button" class="alt sm">⊞ جداول وحسابات</button></a>
     <button id="histBtn" class="alt sm" title="السجل">🗂 السجل</button>
     <button id="lang" class="alt" style="padding:4px 12px">EN</button>
   </div>
@@ -329,6 +393,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 
 <div id="bookwrap"><div id="book"></div></div>
 </div>
+</div>
 
 <div id="tblModal" hidden>
   <div class="tbox">
@@ -432,10 +497,33 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [page] أو === لفتح صفحة جديدة ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لوصف الصورة.":"Syntax: ## subheading, ### smaller heading, • bullet, 1. numbered item, | cell | cell | for tables, [page] or === for a new page, [[^note text]] for a footnote, [[img:1|caption]] to caption an image.",
 "🗂 السجل":"🗂 History","السجل المحفوظ":"Saved history","حفظ النسخة الحالية":"Save current","تفريغ السجل":"Clear history",
 "تعديل العنصر (اسحبه الآن أو عدّل القيم)":"Edit element (drag now or adjust values)","إغلاق":"Close","الحجم %:":"Size %:","إزاحة أفقية (px):":"X offset (px):","إزاحة عمودية (px):":"Y offset (px):","تطبيق":"Apply",
-"إدراج جدول":"Insert Table","عدد الأعمدة":"Columns","عدد الصفوف":"Rows","إلغاء":"Cancel","إدراج الجدول":"Insert Table"
+"إدراج جدول":"Insert Table","عدد الأعمدة":"Columns","عدد الصفوف":"Rows","إلغاء":"Cancel","إدراج الجدول":"Insert Table",
+"اختر نوع العمل الذي تريد البدء به":"Choose the workspace you want to open",
+"تحرير نصوص":"Writing Studio","جداول وحسابات":"Sheets & Calc",
+"ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض الشرائح":"Arrange chapters & pages, preview books, export PDF & slides",
+"شبكة خلايا، معادلات وصيغ تلقائية، وتصدير .xlsx و .csv":"Cell grid, formulas & calculations, export .xlsx & .csv",
+"⌂ البداية":"⌂ Home","⊞ جداول وحسابات":"⊞ Sheets & Calc"
 };
 
 function TR(a,e){return LANG==='ar'?a:e}
+function setScreen(mode){
+ var isEditor=(mode==='editor');
+ $('homeScreen').hidden=isEditor;
+ $('editorScreen').hidden=!isEditor;
+ if(!isEditor)$('bar').hidden=true;
+}
+function updateLauncherTexts(){
+ $('homeBgWord').textContent=LANG==='ar'?'مؤلف':'AUTHOR';
+ $('homeSub').textContent=TR('اختر نوع العمل الذي تريد البدء به','Choose the workspace you want to open');
+ $('modeWritingTitle').textContent=TR('تحرير نصوص','Writing Studio');
+ $('modeWritingDesc').textContent=TR('ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض الشرائح','Arrange chapters & pages, preview books, export PDF & slides');
+ $('modeSheetsTitle').textContent=TR('جداول وحسابات','Sheets & Calc');
+ $('modeSheetsDesc').textContent=TR('شبكة خلايا، معادلات وصيغ تلقائية، وتصدير .xlsx و .csv','Cell grid, formulas & calculations, export .xlsx & csv');
+ $('homeLang').textContent=LANG==='ar'?'EN':'ع';
+ $('toHomeBtn').textContent=TR('⌂ البداية','⌂ Home');
+ $('toSheetsBtn').innerHTML='<button type="button" class="alt sm">'+(TR('⊞ جداول وحسابات','⊞ Sheets & Calc'))+'</button>';
+}
+
 function parseAnyInt(val,defVal){
  var normDigits=String(val||'').trim()
   .replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660)})
@@ -525,6 +613,7 @@ function applyLang(){
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);
  L.forEach(function(n){if(n.__o===undefined)n.__o=n.nodeValue;var k=n.__o.trim();if(D[k]!==undefined)n.nodeValue=LANG==='en'?n.__o.replace(k,function(){return D[k]}):n.__o});
  document.querySelectorAll('[placeholder]').forEach(function(el){if(el.__p===undefined)el.__p=el.getAttribute('placeholder');el.setAttribute('placeholder',LANG==='en'&&D[el.__p]!==undefined?D[el.__p]:el.__p)});
+ updateLauncherTexts();
  renderImgs();renderWC();renderHist();updateFontSamples();$('lang').textContent=LANG==='ar'?'EN':'ع';
  if(CLR_ARMED)$('clr').textContent=LANG==='en'?D['تأكيد المسح؟ ✓']:'تأكيد المسح؟ ✓';
  $('sprev').textContent=LANG==='ar'?'→ السابق':'← Prev';
@@ -763,7 +852,6 @@ function parse(c){
   B.push({t:'p',pId:'p_'+pIdx++,x:l})}
  return B}
 
-/* Sync edited paragraph back to source textarea */
 function syncParagraphToSource(pId,newText){
  captureVisiblePage();
  var cleaned=String(newText||'').replace(/\s+/g,' ').trim();
@@ -787,7 +875,6 @@ function syncParagraphToSource(pId,newText){
  }
 }
 
-/* Sync edited table matrix back to source textarea */
 function syncTableToSource(tbId,matrix){
  captureVisiblePage();
  var targetIdx=parseInt(String(tbId).replace('tb_',''),10);
@@ -818,7 +905,6 @@ function syncTableToSource(tbId,matrix){
  }
 }
 
-/* ---------- explicit edit toggle + drag + inspector for images & tables ---------- */
 function clearSel(){
  if(SEL_DOM){SEL_DOM.classList.remove('sel-item');SEL_DOM=null}
  SEL_TARGET=null;
@@ -1078,7 +1164,6 @@ function openSlides(){
 }
 function closeSlides(){$('deck').hidden=true}
 
-/* Pure JS ZIP + PPTX builder (zero external libraries, CSP-safe) */
 var CRC_TAB=(function(){
  var t=new Uint32Array(256);
  for(var i=0;i<256;i++){var c=i;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}
@@ -1097,55 +1182,28 @@ function buildZip(entries){
   var crc=crc32(dataBytes);
   var lh=new Uint8Array(30+nameBytes.length);
   var lv=new DataView(lh.buffer);
-  lv.setUint32(0,0x04034b50,true);
-  lv.setUint16(4,20,true);
-  lv.setUint16(6,0x0800,true);
-  lv.setUint16(8,0,true);
-  lv.setUint16(10,0,true);
-  lv.setUint16(12,0,true);
-  lv.setUint32(14,crc,true);
-  lv.setUint32(18,dataBytes.length,true);
-  lv.setUint32(22,dataBytes.length,true);
-  lv.setUint16(26,nameBytes.length,true);
-  lv.setUint16(28,0,true);
-  lh.set(nameBytes,30);
-  parts.push(lh,dataBytes);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);
+  lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0,true);
+  lv.setUint32(14,crc,true);lv.setUint32(18,dataBytes.length,true);lv.setUint32(22,dataBytes.length,true);
+  lv.setUint16(26,nameBytes.length,true);lv.setUint16(28,0,true);
+  lh.set(nameBytes,30);parts.push(lh,dataBytes);
 
   var cd=new Uint8Array(46+nameBytes.length);
   var cv=new DataView(cd.buffer);
-  cv.setUint32(0,0x02014b50,true);
-  cv.setUint16(4,20,true);
-  cv.setUint16(6,20,true);
-  cv.setUint16(8,0x0800,true);
-  cv.setUint16(10,0,true);
-  cv.setUint16(12,0,true);
-  cv.setUint16(14,0,true);
-  cv.setUint32(16,crc,true);
-  cv.setUint32(20,dataBytes.length,true);
-  cv.setUint32(24,dataBytes.length,true);
-  cv.setUint16(28,nameBytes.length,true);
-  cv.setUint16(30,0,true);
-  cv.setUint16(32,0,true);
-  cv.setUint16(34,0,true);
-  cv.setUint16(36,0,true);
-  cv.setUint32(38,0,true);
-  cv.setUint32(42,offset,true);
-  cd.set(nameBytes,46);
-  cdParts.push(cd);
-
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);
+  cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0,true);
+  cv.setUint32(16,crc,true);cv.setUint32(20,dataBytes.length,true);cv.setUint32(24,dataBytes.length,true);
+  cv.setUint16(28,nameBytes.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+  cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+  cd.set(nameBytes,46);cdParts.push(cd);
   offset+=lh.length+dataBytes.length;
  });
  var cdSize=0;cdParts.forEach(function(p){cdSize+=p.length});
  var eocd=new Uint8Array(22);
  var ev=new DataView(eocd.buffer);
- ev.setUint32(0,0x06054b50,true);
- ev.setUint16(4,0,true);
- ev.setUint16(6,0,true);
- ev.setUint16(8,entries.length,true);
- ev.setUint16(10,entries.length,true);
- ev.setUint32(12,cdSize,true);
- ev.setUint32(16,offset,true);
- ev.setUint16(20,0,true);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);
+ ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);
+ ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
  return new Blob(parts.concat(cdParts,[eocd]),{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
 }
 function xmlEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -1217,7 +1275,6 @@ function makePptxBlob(slides,c){
  return buildZip(files.concat(slideEntries));
 }
 
-/* ---------- layout ---------- */
 function build(tp,keepPageIdx){
  clearSel();
  var c=cfg(),B=parse(c),chs=B.filter(function(b){return b.t==='h'});
@@ -1615,6 +1672,12 @@ $('wcadd').addEventListener('click',function(){var ta=$('text'),a=ta.selectionSt
  ta.value.slice(a,b).split(/\s+/).forEach(function(w){var k=w.replace(NOT,'');if(k)WC[k]=$('tcol').value});
  saveDraft();renderWC();if(book.children.length)build()});
 $('lang').addEventListener('click',function(){LANG=LANG==='ar'?'en':'ar';applyLang()});
+$('homeLang').addEventListener('click',function(){LANG=LANG==='ar'?'en':'ar';applyLang()});
+$('openWritingBtn').addEventListener('click',function(){setScreen('editor');if(book.children.length)fit()});
+$('toHomeBtn').addEventListener('click',function(){setScreen('home')});
+
+var params=new URLSearchParams(location.search||'');
+setScreen(params.get('mode')==='editor'?'editor':'home');
 loadDraft();
 applyLang();
 })();
