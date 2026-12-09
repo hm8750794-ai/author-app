@@ -231,13 +231,7 @@ table.sheet td.in-range{background:rgba(212,175,55,.14)}
 <div class="modal-bg" id="helpModal" hidden>
   <div class="modal-box">
     <h3 id="helpTitle">! دليل نظام الجداول والحسابات</h3>
-    <ul class="help-list" id="helpList">
-      <li><strong>التحرير السريع على الموبايل:</strong> انقر على الخلية لتحديدها، ثم انقر عليها مرة أخرى أو اضغط زر <code>✎</code> للكتابة المباشرة بداخلها.</li>
-      <li><strong>الحساب التلقائي بلمسة واحدة:</strong> اختر خلية فارغة أسفل أو بجانب أرقامك واضغط <strong>Σ مجموع</strong> أو <strong>μ متوسط</strong> لإدراج المعادلة تلقائياً مثل Excel.</li>
-      <li><strong>القوالب بأمان:</strong> الخيار الأول هو <strong>«بدون قالب»</strong>؛ وعند اختيار أي قالب جاهز تُحفظ نسخة تلقائية في السجل أولاً لتتمكن من الرجوع بأي وقت.</li>
-      <li><strong>الترتيب الذكي وتجميد الرأس:</strong> من «أدوات متقدمة» يمكنك ضغط <strong>✦ ترتيب ذكي</strong> لتنظيم الصفوف وتنسيق الأرقام، أو <strong>📌 تجميد الصف الأول</strong> لإبقاء العناوين ظاهرة أثناء التمرير.</li>
-      <li><strong>تصدير Excel حقيقي (.xlsx):</strong> يحفظ جميع الأوراق مع المعادلات والنتائج معاً حتى تبقى الصيغ فعّالة عند فتحها في برنامج Excel.</li>
-    </ul>
+    <ul class="help-list" id="helpList"></ul>
     <div class="row" style="justify-content:flex-end;margin-top:12px">
       <button type="button" class="sm" id="helpCloseBtn">فهمت</button>
     </div>
@@ -569,7 +563,7 @@ function insertAutoFn(fnName){
  $('fxInput').focus();
 }
 
-/* ---------- Formula evaluator (with % support & Excel functions) ---------- */
+/* ---------- Formula evaluator ---------- */
 function getRangeRefs(aRef,bRef){
  var p1=parseRef(aRef),p2=parseRef(bRef);
  if(!p1||!p2)return[];
@@ -1527,10 +1521,30 @@ $('histClearBtn').addEventListener('click',function(){
  $('status').textContent=TR('تم تفريغ السجل.','History cleared.');
 });
 
+function renderHelpList(){
+ var list=$('helpList');if(!list)return;
+ var items=LANG==='ar'?[
+  '<strong>التحرير السريع على الموبايل:</strong> انقر على الخلية لتحديدها، ثم انقر عليها مرة أخرى أو اضغط زر <code>✎</code> للكتابة المباشرة بداخلها.',
+  '<strong>الحساب التلقائي بلمسة واحدة:</strong> اختر خلية فارغة أسفل أو بجانب أرقامك واضغط <strong>مجموع Σ</strong> أو <strong>متوسط μ</strong> لإدراج المعادلة تلقائياً مثل Excel.',
+  '<strong>القوالب بأمان:</strong> الخيار الأول هو <strong>«بدون قالب»</strong>؛ وعند اختيار أي قالب جاهز تُحفظ نسخة تلقائية في السجل أولاً لتتمكن من الرجوع بأي وقت.',
+  '<strong>الترتيب الذكي وتجميد الرأس:</strong> من «أدوات متقدمة» يمكنك ضغط <strong>✦ ترتيب ذكي</strong> لتنظيم الصفوف وتنسيق الأرقام، أو <strong>📌 تجميد الصف الأول</strong> لإبقاء العناوين ظاهرة أثناء التمرير.',
+  '<strong>تصدير Excel حقيقي (.xlsx):</strong> يحفظ جميع الأوراق مع المعادلات والنتائج معاً حتى تبقى الصيغ فعّالة عند فتحها في برنامج Excel.'
+ ]:[
+  '<strong>Quick Mobile Editing:</strong> Tap a cell to select it, then tap it again or press <code>✎</code> to edit directly inside the cell.',
+  '<strong>One-Tap Auto Calc:</strong> Select an empty cell below or beside your numbers and tap <strong>Sum Σ</strong> or <strong>Avg μ</strong> to insert the formula automatically.',
+  '<strong>Safe Templates:</strong> The first option is always <strong>“No template”</strong>; choosing a template saves an automatic snapshot to History first so you can revert anytime.',
+  '<strong>Smart Arrange & Freeze Header:</strong> Under Advanced tools, tap <strong>✦ Smart arrange</strong> to organize rows, or <strong>📌 Freeze top row</strong> to keep headers visible while scrolling.',
+  '<strong>True Excel (.xlsx) Export:</strong> Saves all sheets with both live formulas and values intact for Excel.'
+ ];
+ list.innerHTML=items.map(function(it){return '<li>'+it+'</li>'}).join('');
+}
+
 function applyLang(){
  document.documentElement.lang=LANG;
  document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
  $('langBtn').textContent=LANG==='ar'?'EN':'ع';
+ $('helpBtn').title=TR('تعليمات','Help');
+ $('editCellBtn').title=TR('تحرير الخلية المحددة','Edit selected cell');
  $('pageTitle').textContent=TR('⊞ جداول وحسابات','⊞ Sheets & Calc');
  $('toEditorBtn').textContent=TR('✎ تحرير نصوص','✎ Writing Studio');
  $('toHomeBtn').textContent=TR('⌂ البداية','⌂ Home');
@@ -1539,6 +1553,10 @@ function applyLang(){
  $('histSaveBtn').textContent=TR('حفظ نسخة الآن','Save snapshot');
  $('histClearBtn').textContent=TR('تفريغ السجل','Clear history');
  $('bookName').placeholder=TR('اسم ملف الجداول','Spreadsheet file name');
+ $('fxInput').placeholder=TR(
+  'اكتب قيمة أو معادلة مثل =SUM(B2:B6) أو 20%',
+  'Enter a value or formula like =SUM(B2:B6) or 20%'
+ );
  $('tplSelect').options[0].textContent=TR('بدون قالب','No template');
  $('tplSelect').options[1].textContent=TR('ميزانية ومصروفات','Budget & Expenses');
  $('tplSelect').options[2].textContent=TR('مبيعات وجرد مخزون','Sales & Inventory');
@@ -1552,12 +1570,24 @@ function applyLang(){
  $('fillDownBtn').textContent=TR('تعبئة ↓','Fill ↓');
  if(!CLEAR_ARMED)$('clearAllBtn').textContent=TR('مسح كل شيء','Clear all');
  $('autoFnLbl').textContent=TR('حساب تلقائي:','Auto calc:');
+ var autoLabels={
+  SUM:TR('مجموع Σ','Sum Σ'),
+  AVERAGE:TR('متوسط μ','Avg μ'),
+  COUNT:TR('عدد #','Count #'),
+  MAX:TR('أعلى ↑','Max ↑'),
+  MIN:TR('أدنى ↓','Min ↓')
+ };
+ document.querySelectorAll('[data-autofn]').forEach(function(btn){
+  var fn=btn.getAttribute('data-autofn');
+  if(autoLabels[fn])btn.textContent=autoLabels[fn];
+ });
  $('numFmtSelect').options[0].textContent=TR('تنسيق: تلقائي','Format: Auto');
  $('numFmtSelect').options[1].textContent=TR('رقم (1,234.50)','Number (1,234.50)');
  $('numFmtSelect').options[2].textContent=TR('عدد صحيح (1,235)','Integer (1,235)');
  $('numFmtSelect').options[3].textContent=TR('نسبة مئوية (%)','Percentage (%)');
  $('numFmtSelect').options[4].textContent=TR('عملة ($)','Currency ($)');
  $('xlsxBtn').textContent=TR('↓ .xlsx (مع المعادلات)','↓ .xlsx (with formulas)');
+ $('copyTextBtn').textContent=TR('نسخ للنص','Copy as text');
  $('printSheetBtn').textContent=TR('🖨 طباعة','🖨 Print');
  $('importCsvLbl').textContent=TR('↑ استيراد CSV','↑ Import CSV');
  $('exportTitle').textContent=TR('التصدير والطباعة','Export & Print');
@@ -1592,6 +1622,7 @@ function applyLang(){
   'الصيغ المدعومة: =SUM(A1:A5)، =AVERAGE(A1:A5)، =MEDIAN(A1:A5)، =COUNT(A1:A5)، =COUNTA(A1:A5)، =MIN(A1:A5)، =MAX(A1:A5)، =SUMIF(A1:A5,">10",B1:B5)، =AVERAGEIF(A1:A5,">10",B1:B5)، =COUNTIF(A1:A5,">50")، =IFERROR(A1/B1,0)، =ROUND(A1,2)، =ABS(A1)، =POWER(A1,2)، =SQRT(A1)، =CONCAT(A1," ",B1)، =LEN(A1)، =TODAY()، =IF(A1>=50,"ناجح","راسب")، أو حساب مباشر مثل =(A1+B1)*15%',
   'Supported formulas: =SUM(A1:A5), =AVERAGE(A1:A5), =MEDIAN(A1:A5), =COUNT(A1:A5), =COUNTA(A1:A5), =MIN(A1:A5), =MAX(A1:A5), =SUMIF(A1:A5,">10",B1:B5), =AVERAGEIF(A1:A5,">10",B1:B5), =COUNTIF(A1:A5,">50"), =IFERROR(A1/B1,0), =ROUND(A1,2), =ABS(A1), =POWER(A1,2), =SQRT(A1), =CONCAT(A1," ",B1), =LEN(A1), =TODAY(), =IF(A1>=50,"Pass","Fail"), or direct math like =(A1+B1)*15%'
  );
+ renderHelpList();
  renderTabs();
  renderHist();
 }
