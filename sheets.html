@@ -5,61 +5,75 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <title>Sheets &amp; Calc | مؤلف</title>
 <style>
-:root{--bg:#0a0a0a;--card:#141210;--fg:#eadfc3;--line:#3b3220;--gold:#d4af37;--gold2:#f1d77a;--cell:#0e0c0a;--hdr:#1b1712}
+:root{--bg:#0a0a0a;--card:#141210;--fg:#eadfc3;--line:#3b3220;--gold:#d4af37;--gold2:#f1d77a;--cell:#0e0c0a;--hdr:#1b1712;--zoom:1}
 *{box-sizing:border-box}
 html,body{overscroll-behavior-y:contain}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
-#wrap{max-width:1040px;margin:0 auto;padding:12px 14px 48px}
+#wrap{max-width:1100px;margin:0 auto;padding:12px 14px 72px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 h1{font-size:1.15rem;margin:0;color:var(--gold)}
 .tacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px}
 .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .row+.row{margin-top:8px}
-input[type=text],input[type=number],select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit;font-size:.85rem}
+input[type=text],input[type=number],select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit;font-size:.84rem}
 input:focus,select:focus{outline:1px solid var(--gold)}
-button{padding:7px 11px;border-radius:9px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+button{padding:7px 11px;border-radius:9px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;touch-action:manipulation}
 button.alt{background:transparent;color:var(--gold)}
+button.danger{background:linear-gradient(135deg,#c0392b,#8e2419);border-color:#e74c3c;color:#fff}
 button.sm{padding:5px 9px;font-size:.75rem;border-radius:7px}
+button.active-pill{background:rgba(212,175,55,.22);color:var(--gold2);border-color:var(--gold2)}
 button:disabled{opacity:.42;cursor:not-allowed}
-.fx-bar{display:flex;gap:7px;align-items:center;margin-top:8px}
-.cell-ref{min-width:60px;text-align:center;padding:7px 8px;border:1px solid var(--gold);border-radius:8px;background:#191510;color:var(--gold2);font-weight:700;font-size:.84rem}
+.info-ico{width:28px;height:28px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.88rem}
+.fx-bar{display:flex;gap:6px;align-items:center;margin-top:8px}
+.cell-ref{min-width:56px;text-align:center;padding:7px 6px;border:1px solid var(--gold);border-radius:8px;background:#191510;color:var(--gold2);font-weight:700;font-size:.82rem}
 .fx-in{flex:1;min-width:0}
+.auto-fn-bar{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .tab{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#0d0c0a;color:var(--fg);font-size:.78rem;cursor:pointer}
 .tab.active{border-color:var(--gold);background:rgba(212,175,55,.18);color:var(--gold2);font-weight:700}
 .quick-stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;padding:7px 10px;border-radius:9px;background:#0d0c0a;border:1px solid rgba(212,175,55,.25);font-size:.76rem;color:var(--gold2)}
 .quick-stats span strong{color:var(--fg)}
-details summary{cursor:pointer;color:var(--gold2);font-size:.84rem;font-weight:600}
+details summary{cursor:pointer;color:var(--gold2);font-size:.84rem;font-weight:600;user-select:none}
 .adv-body{margin-top:9px;display:flex;flex-direction:column;gap:8px}
-.formula-help{font-size:.74rem;opacity:.8;line-height:1.55;background:#0d0c0a;border:1px solid var(--line);border-radius:8px;padding:8px}
+.formula-help{font-size:.74rem;opacity:.85;line-height:1.6;background:#0d0c0a;border:1px solid var(--line);border-radius:8px;padding:8px}
 .hlist{display:flex;flex-direction:column;gap:7px;margin-top:8px}
 .hitem{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#0d0c0a}
 .hmeta{font-size:.8rem;line-height:1.35;min-width:0}
 .htitle{color:var(--gold2);font-weight:700;word-break:break-word}
 .hsub{font-size:.72rem;opacity:.7}
 .hacts{display:flex;gap:6px;flex:none}
-.grid-scroll{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:12px;background:var(--cell)}
-table.sheet{border-collapse:collapse;width:max-content;min-width:100%;font-size:.85rem}
-table.sheet th,table.sheet td{border:1px solid #2b2418;min-width:92px;max-width:260px;height:34px;padding:0}
+.grid-scroll{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:12px;background:var(--cell);-webkit-overflow-scrolling:touch}
+table.sheet{border-collapse:collapse;width:max-content;min-width:100%;font-size:calc(.85rem * var(--zoom))}
+table.sheet th,table.sheet td{border:1px solid #2b2418;min-width:calc(92px * var(--zoom));max-width:280px;height:calc(35px * var(--zoom));padding:0}
 table.sheet th{background:var(--hdr);color:var(--gold2);font-weight:700;text-align:center;user-select:none;position:sticky;top:0;z-index:2}
-table.sheet th.row-h{left:0;z-index:3;min-width:46px;width:46px;position:sticky}
-table.sheet th.corner{left:0;top:0;z-index:4;min-width:46px;width:46px}
+table.sheet th.row-h{left:0;z-index:3;min-width:44px;width:44px;position:sticky}
+table.sheet th.corner{left:0;top:0;z-index:4;min-width:44px;width:44px}
+table.sheet.freeze-first tbody tr:first-child td{position:sticky;top:calc(35px * var(--zoom));z-index:2;background:#18140e;font-weight:700;border-bottom:2px solid var(--gold)}
 table.sheet td{background:var(--cell);color:var(--fg);position:relative}
 table.sheet td.sel{outline:2px solid var(--gold2);outline-offset:-2px;z-index:1}
-table.sheet td.in-range{background:rgba(212,175,55,.13)}
-.cview{width:100%;height:32px;padding:4px 7px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:cell}
+table.sheet td.in-range{background:rgba(212,175,55,.14)}
+.cview{width:100%;height:100%;padding:4px 7px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:cell}
 .cview.num{justify-content:flex-end;direction:ltr;font-variant-numeric:tabular-nums}
 .cview.al-center{justify-content:center}
 .cview.al-left{justify-content:flex-start;direction:ltr}
 .cview.al-right{justify-content:flex-end;direction:rtl}
-.cedit{width:100%;height:32px;border:none;border-radius:0;background:#18140e;color:var(--gold2);padding:4px 7px;font:inherit;font-size:.85rem}
+.cview.bold-txt{font-weight:700}
+.cedit{width:100%;height:100%;border:none;border-radius:0;background:#1c1710;color:var(--gold2);padding:4px 7px;font:inherit;font-size:calc(.85rem * var(--zoom))}
+.export-dock{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.export-title{font-size:.82rem;font-weight:700;color:var(--gold2);margin-bottom:8px}
 #status{margin-top:8px;font-size:.8rem;color:var(--gold2);min-height:1.2em}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(3px);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-bg[hidden]{display:none}
+.modal-box{width:min(94vw,460px);max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.88)}
+.modal-box h3{margin:0 0 10px;color:var(--gold2);font-size:1rem}
+.help-list{margin:0;padding-inline-start:18px;font-size:.8rem;line-height:1.68;color:var(--fg)}
+.help-list li{margin-bottom:6px}
 @media print{
- .top,.card,#status{display:none!important}
+ .top,.card,.export-dock,#status,.modal-bg{display:none!important}
  body,#wrap,.grid-scroll{background:#fff!important;color:#111!important;max-width:none;overflow:visible;max-height:none;border:none;padding:0}
  table.sheet th,table.sheet td{border:1px solid #444!important;background:#fff!important;color:#111!important;position:static!important}
  table.sheet th{background:#eee!important;color:#111!important}
@@ -71,6 +85,7 @@ table.sheet td.in-range{background:rgba(212,175,55,.13)}
   <div class="top">
     <h1 id="pageTitle">⊞ جداول وحسابات</h1>
     <div class="tacts">
+      <button type="button" class="alt info-ico" id="helpBtn" title="تعليمات">!</button>
       <a href="index.html?mode=editor" id="toEditorLink" style="text-decoration:none"><button type="button" class="alt sm" id="toEditorBtn">✎ تحرير نصوص</button></a>
       <a href="index.html" id="toHomeLink" style="text-decoration:none"><button type="button" class="alt sm" id="toHomeBtn">⌂ البداية</button></a>
       <button type="button" class="alt sm" id="histToggleBtn">🗂 السجل</button>
@@ -92,34 +107,44 @@ table.sheet td.in-range{background:rgba(212,175,55,.13)}
 
   <div class="card">
     <div class="row">
-      <input type="text" id="bookName" placeholder="اسم ملف الجداول" style="flex:1;min-width:150px">
+      <input type="text" id="bookName" placeholder="اسم ملف الجداول" style="flex:1;min-width:140px">
       <select id="tplSelect" style="width:auto">
-        <option value="">قالب جاهز...</option>
+        <option value="none">بدون قالب</option>
         <option value="budget">ميزانية ومصروفات</option>
         <option value="sales">مبيعات وجرد مخزون</option>
         <option value="tasks">متابعة مهام وعمل</option>
-        <option value="grades">جدول حسابات وتقييم</option>
+        <option value="eval">جدول حسابات وتقييم</option>
       </select>
       <button type="button" class="alt sm" id="undoBtn" disabled>↶ تراجع</button>
       <button type="button" class="alt sm" id="redoBtn" disabled>↷ إعادة</button>
       <button type="button" class="alt sm" id="rangeBtn">⊞ تحديد نطاق</button>
-      <button type="button" class="alt sm" id="copyRangeBtn">نسخ النطاق</button>
+      <button type="button" class="alt sm" id="copyRangeBtn">نسخ</button>
       <button type="button" class="alt sm" id="pasteBtn">لصق</button>
-    </div>
-
-    <div class="row">
-      <button type="button" class="sm" id="xlsxBtn">↓ .xlsx</button>
-      <button type="button" class="alt sm" id="csvBtn">↓ .csv</button>
-      <button type="button" class="alt sm" id="copyTextBtn">نسخ للنص</button>
-      <button type="button" class="alt sm" id="fillDownBtn">تعبئة للأسفل</button>
-      <button type="button" class="alt sm" id="printSheetBtn">🖨 طباعة</button>
-      <label class="alt sm" for="importCsv" style="border:1px solid var(--gold);padding:5px 9px;border-radius:7px;color:var(--gold);cursor:pointer;font-weight:700" id="importCsvLbl">↑ استيراد CSV</label>
-      <input type="file" id="importCsv" accept=".csv,text/csv" hidden>
+      <button type="button" class="alt sm" id="fillDownBtn">تعبئة ↓</button>
+      <button type="button" class="alt sm" id="clearAllBtn">مسح كل شيء</button>
     </div>
 
     <div class="fx-bar">
       <div class="cell-ref" id="activeRef">A1</div>
-      <input type="text" id="fxInput" class="fx-in" placeholder="=SUM(A2:A6), =AVERAGE(B2:B6), =IF(A2>=50,&quot;ناجح&quot;,&quot;راسب&quot;)">
+      <input type="text" id="fxInput" class="fx-in" placeholder="اكتب قيمة أو معادلة مثل =SUM(B2:B6) أو 20%">
+      <button type="button" class="sm" id="editCellBtn" title="تحرير الخلية المحددة">✎</button>
+    </div>
+
+    <div class="auto-fn-bar">
+      <span style="font-size:.74rem;color:var(--gold2)" id="autoFnLbl">حساب تلقائي:</span>
+      <button type="button" class="alt sm" data-autofn="SUM">Σ مجموع</button>
+      <button type="button" class="alt sm" data-autofn="AVERAGE">μ متوسط</button>
+      <button type="button" class="alt sm" data-autofn="COUNT"># عدد</button>
+      <button type="button" class="alt sm" data-autofn="MAX">↑ أعلى</button>
+      <button type="button" class="alt sm" data-autofn="MIN">↓ أدنى</button>
+      <select id="numFmtSelect" style="width:auto;padding:4px 7px;font-size:.75rem">
+        <option value="">تنسيق: تلقائي</option>
+        <option value="num">رقم (1,234.50)</option>
+        <option value="int">عدد صحيح (1,235)</option>
+        <option value="pct">نسبة مئوية (%)</option>
+        <option value="cur">عملة ($)</option>
+      </select>
+      <button type="button" class="alt sm" id="boldBtn"><strong>B</strong></button>
     </div>
 
     <div class="tabs" id="sheetTabsBar"></div>
@@ -133,33 +158,39 @@ table.sheet td.in-range{background:rgba(212,175,55,.13)}
     </div>
 
     <details style="margin-top:9px">
-      <summary id="advSummary">⚙ أدوات إضافية (صفوف/أعمدة، محاذاة، ألوان، فرز، بحث)</summary>
+      <summary id="advSummary">⚙ أدوات متقدمة (ترتيب ذكي، تجميد، تكبير، صفوف/أعمدة، ألوان، فرز، بحث)</summary>
       <div class="adv-body">
         <div class="row">
+          <button type="button" class="alt sm" id="smartArrangeBtn">✦ ترتيب ذكي</button>
+          <button type="button" class="alt sm" id="freezeBtn">📌 تجميد الصف الأول</button>
+          <button type="button" class="alt sm" id="zoomOutBtn">A−</button>
+          <button type="button" class="alt sm" id="zoomInBtn">A+</button>
           <button type="button" class="alt sm" id="addRowBtn">+ صف</button>
           <button type="button" class="alt sm" id="delRowBtn">− صف</button>
           <button type="button" class="alt sm" id="addColBtn">+ عمود</button>
           <button type="button" class="alt sm" id="delColBtn">− عمود</button>
+        </div>
+        <div class="row">
           <button type="button" class="alt sm" id="sortAscBtn">▲ فرز تصاعدي</button>
           <button type="button" class="alt sm" id="sortDescBtn">▼ فرز تنازلي</button>
           <button type="button" class="alt sm" id="clearCellBtn">مسح المحدد</button>
-        </div>
-        <div class="row">
           <select id="cellAlign" style="width:auto">
             <option value="">محاذاة تلقائية</option>
             <option value="right">يمين</option>
             <option value="center">وسط</option>
             <option value="left">يسار</option>
           </select>
-          <label style="font-size:.78rem;color:var(--gold2)" id="bgLbl">لون الخلية:</label>
-          <input type="color" id="cellBg" value="#0e0c0a" style="width:42px;height:30px;padding:1px;border:1px solid var(--line);border-radius:6px;background:#0d0c0a">
-          <label style="font-size:.78rem;color:var(--gold2)" id="fgLbl">لون النص:</label>
-          <input type="color" id="cellFg" value="#eadfc3" style="width:42px;height:30px;padding:1px;border:1px solid var(--line);border-radius:6px;background:#0d0c0a">
-          <input type="text" id="findInput" placeholder="بحث في الورقة..." style="width:150px">
+          <label style="font-size:.78rem;color:var(--gold2)" id="bgLbl">الخلفية:</label>
+          <input type="color" id="cellBg" value="#0e0c0a" style="width:38px;height:28px;padding:1px;border:1px solid var(--line);border-radius:6px;background:#0d0c0a">
+          <label style="font-size:.78rem;color:var(--gold2)" id="fgLbl">النص:</label>
+          <input type="color" id="cellFg" value="#eadfc3" style="width:38px;height:28px;padding:1px;border:1px solid var(--line);border-radius:6px;background:#0d0c0a">
+        </div>
+        <div class="row">
+          <input type="text" id="findInput" placeholder="بحث في الورقة..." style="flex:1;min-width:130px">
           <button type="button" class="alt sm" id="findBtn">بحث</button>
         </div>
         <div class="formula-help" id="formulaHelp">
-          الصيغ المدعومة: =SUM(A1:A5)، =AVERAGE(A1:A5)، =MEDIAN(A1:A5)، =COUNT(A1:A5)، =COUNTA(A1:A5)، =MIN(A1:A5)، =MAX(A1:A5)، =SUMIF(A1:A5,"&gt;10",B1:B5)، =COUNTIF(A1:A5,"&gt;50")، =ROUND(A1,2)، =ABS(A1)، =POWER(A1,2)، =CONCAT(A1," ",B1)، =TODAY()، =IF(A1&gt;=50,"ناجح","راسب")، أو حساب مباشر مثل =(A1+B1)*0.15
+          الصيغ المدعومة: =SUM(A1:A5)، =AVERAGE(A1:A5)، =MEDIAN(A1:A5)، =COUNT(A1:A5)، =COUNTA(A1:A5)، =MIN(A1:A5)، =MAX(A1:A5)، =SUMIF(A1:A5,"&gt;10",B1:B5)، =AVERAGEIF(A1:A5,"&gt;10",B1:B5)، =COUNTIF(A1:A5,"&gt;50")، =IFERROR(A1/B1,0)، =ROUND(A1,2)، =ABS(A1)، =POWER(A1,2)، =SQRT(A1)، =CONCAT(A1," ",B1)، =LEN(A1)، =TODAY()، =IF(A1&gt;=50,"ناجح","راسب")، أو حساب مباشر مثل =(A1+B1)*15%
         </div>
       </div>
     </details>
@@ -170,21 +201,67 @@ table.sheet td.in-range{background:rgba(212,175,55,.13)}
   <div class="grid-scroll">
     <table class="sheet" id="gridTable"></table>
   </div>
+
+  <div class="export-dock">
+    <div class="export-title" id="exportTitle">التصدير والطباعة</div>
+    <div class="row" style="margin-top:0">
+      <button type="button" class="sm" id="xlsxBtn">↓ .xlsx (مع المعادلات)</button>
+      <button type="button" class="alt sm" id="csvBtn">↓ .csv</button>
+      <button type="button" class="alt sm" id="copyTextBtn">نسخ للنص</button>
+      <button type="button" class="alt sm" id="printSheetBtn">🖨 طباعة</button>
+      <label class="alt sm" for="importCsv" style="border:1px solid var(--gold);padding:5px 9px;border-radius:7px;color:var(--gold);cursor:pointer;font-weight:700" id="importCsvLbl">↑ استيراد CSV</label>
+      <input type="file" id="importCsv" accept=".csv,text/csv" hidden>
+    </div>
+  </div>
+</div>
+
+<!-- Styled Modal for Rename / Input -->
+<div class="modal-bg" id="promptModal" hidden>
+  <div class="modal-box">
+    <h3 id="promptTitle">تسمية الورقة</h3>
+    <input type="text" id="promptInput" style="width:100%;margin-top:6px">
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button type="button" class="alt sm" id="promptCancel">إلغاء</button>
+      <button type="button" class="sm" id="promptOk">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Styled Help Modal (!) -->
+<div class="modal-bg" id="helpModal" hidden>
+  <div class="modal-box">
+    <h3 id="helpTitle">! دليل نظام الجداول والحسابات</h3>
+    <ul class="help-list" id="helpList">
+      <li><strong>التحرير السريع على الموبايل:</strong> انقر على الخلية لتحديدها، ثم انقر عليها مرة أخرى أو اضغط زر <code>✎</code> للكتابة المباشرة بداخلها.</li>
+      <li><strong>الحساب التلقائي بلمسة واحدة:</strong> اختر خلية فارغة أسفل أو بجانب أرقامك واضغط <strong>Σ مجموع</strong> أو <strong>μ متوسط</strong> لإدراج المعادلة تلقائياً مثل Excel.</li>
+      <li><strong>القوالب بأمان:</strong> الخيار الأول هو <strong>«بدون قالب»</strong>؛ وعند اختيار أي قالب جاهز تُحفظ نسخة تلقائية في السجل أولاً لتتمكن من الرجوع بأي وقت.</li>
+      <li><strong>الترتيب الذكي وتجميد الرأس:</strong> من «أدوات متقدمة» يمكنك ضغط <strong>✦ ترتيب ذكي</strong> لتنظيم الصفوف وتنسيق الأرقام، أو <strong>📌 تجميد الصف الأول</strong> لإبقاء العناوين ظاهرة أثناء التمرير.</li>
+      <li><strong>تصدير Excel حقيقي (.xlsx):</strong> يحفظ جميع الأوراق مع المعادلات والنتائج معاً حتى تبقى الصيغ فعّالة عند فتحها في برنامج Excel.</li>
+    </ul>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button type="button" class="sm" id="helpCloseBtn">فهمت</button>
+    </div>
+  </div>
 </div>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
 var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en';
-var DKEY='author_sheets_draft_v2',HKEY='author_sheets_hist_v2',HMAX=15;
+var DKEY='author_sheets_draft_v4',HKEY='author_sheets_hist_v4',HMAX=15;
 
 var STATE={
  name:'',
  active:0,
- sheets:[{name:'Sheet 1',rows:18,cols:8,cells:{},styles:{}}]
+ template:'none',
+ freezeFirst:false,
+ zoom:1,
+ sheets:[{name:'Sheet 1',rows:20,cols:8,cells:{},styles:{}}]
 };
 var UNDO=[],REDO=[];
 var SEL={r:0,c:0},ANCHOR=null,RANGE_MODE=false,CLIPBOARD=null;
+var CLEAR_ARMED=false,CLEAR_TIMER=null,DEL_SHEET_ARMED=false,DEL_SHEET_TIMER=null;
+var PROMPT_CB=null;
 
 function TR(a,e){return LANG==='ar'?a:e}
 function colLabel(c){
@@ -194,7 +271,7 @@ function colLabel(c){
 }
 function cellRef(r,c){return colLabel(c)+(r+1)}
 function parseRef(ref){
- var m=String(ref||'').trim().toUpperCase().match(/^([A-Z]+)(\d+)$/);
+ var m=String(ref||'').trim().toUpperCase().match(/^\$?([A-Z]+)\$?(\d+)$/);
  if(!m)return null;
  var c=0;
  for(var i=0;i<m[1].length;i++)c=c*26+(m[1].charCodeAt(i)-64);
@@ -205,13 +282,16 @@ function parseRef(ref){
 function curSheet(){return STATE.sheets[STATE.active]||STATE.sheets[0]}
 
 function snapshot(){
- return JSON.stringify({name:STATE.name,active:STATE.active,sheets:STATE.sheets});
+ return JSON.stringify({
+  name:STATE.name,active:STATE.active,template:STATE.template,
+  freezeFirst:STATE.freezeFirst,zoom:STATE.zoom,sheets:STATE.sheets
+ });
 }
 function pushUndo(prevSnap){
  if(!prevSnap)return;
  if(UNDO.length&&UNDO[UNDO.length-1]===prevSnap)return;
  UNDO.push(prevSnap);
- if(UNDO.length>40)UNDO.shift();
+ if(UNDO.length>50)UNDO.shift();
  REDO=[];
  updateUndoButtons();
 }
@@ -281,8 +361,9 @@ function renderHist(){
    pushUndo(snapshot());
    try{
     var d=JSON.parse(it.sig);
-    STATE.name=d.name||'';STATE.active=d.active||0;STATE.sheets=d.sheets;
-    $('bookName').value=STATE.name;
+    STATE.name=d.name||'';STATE.active=d.active||0;STATE.template=d.template||'none';
+    STATE.freezeFirst=!!d.freezeFirst;STATE.zoom=d.zoom||1;STATE.sheets=d.sheets;
+    $('bookName').value=STATE.name;$('tplSelect').value=STATE.template;
     saveDraft();renderAll();
     $('histPanel').hidden=true;
     $('status').textContent=TR('تمت استعادة النسخة من السجل ✓','Restored snapshot from history ✓');
@@ -296,16 +377,51 @@ function renderHist(){
  });
 }
 
-/* ---------- Templates for all users ---------- */
+/* ---------- Custom Modal (No native browser prompt/alert) ---------- */
+function openPromptModal(title,initialVal,cb){
+ PROMPT_CB=cb;
+ $('promptTitle').textContent=title;
+ $('promptInput').value=initialVal||'';
+ $('promptModal').hidden=false;
+ $('promptInput').focus();
+ $('promptInput').select();
+}
+function closePromptModal(){
+ $('promptModal').hidden=true;
+ PROMPT_CB=null;
+}
+$('promptCancel').addEventListener('click',closePromptModal);
+$('promptOk').addEventListener('click',function(){
+ var v=$('promptInput').value;
+ var fn=PROMPT_CB;
+ closePromptModal();
+ if(fn)fn(v);
+});
+$('promptInput').addEventListener('keydown',function(e){
+ if(e.key==='Enter'){e.preventDefault();$('promptOk').click()}
+ else if(e.key==='Escape'){closePromptModal()}
+});
+
+/* ---------- Templates starting with "No template" ---------- */
 function applyTemplate(tplKey){
- if(!tplKey)return;
+ saveHist(false);
  var prev=snapshot();
  var sh=curSheet();
+ STATE.template=tplKey||'none';
+ if(!tplKey||tplKey==='none'){
+  sh.cells={};sh.styles={};
+  if(STATE.name&&/^(ميزانية ومصروفات|مبيعات وجرد مخزون|متابعة مهام وعمل|جدول حسابات وتقييم|Budget & Expenses|Sales & Inventory|Tasks & Operations|Calculations & Evaluation)$/i.test(STATE.name)){
+   STATE.name='';$('bookName').value='';
+  }
+  pushUndo(prev);saveDraft();renderAll();
+  $('status').textContent=TR('تم الرجوع إلى «بدون قالب» ✓','Switched to “No template” ✓');
+  return;
+ }
  sh.cells={};sh.styles={};
+ var d;
  if(tplKey==='budget'){
   STATE.name=TR('ميزانية ومصروفات','Budget & Expenses');
-  sh.name=TR('الميزانية','Budget');
-  var d=[
+  d=[
    ['البند','الميزانية','الفعلي','الفرق','الحالة'],
    ['السكن / الإيجار',600,600,'=B2-C2','=IF(D2>=0,"ضمن الحد","تجاوز")'],
    ['الخدمات والاتصالات',150,175,'=B3-C3','=IF(D3>=0,"ضمن الحد","تجاوز")'],
@@ -315,18 +431,16 @@ function applyTemplate(tplKey){
   ];
  }else if(tplKey==='sales'){
   STATE.name=TR('مبيعات ومخزون','Sales & Inventory');
-  sh.name=TR('المبيعات','Sales');
-  var d=[
+  d=[
    ['الصنف','الكمية','سعر الوحدة','الإجمالي','الخصم 10%','الصافي'],
-   ['منتج A',12,25,'=B2*C2','=D2*0.1','=D2-E2'],
-   ['منتج B',8,40,'=B3*C3','=D3*0.1','=D3-E3'],
-   ['منتج C',20,15,'=B4*C4','=D4*0.1','=D4-E4'],
+   ['منتج A',12,25,'=B2*C2','=D2*10%','=D2-E2'],
+   ['منتج B',8,40,'=B3*C3','=D3*10%','=D3-E3'],
+   ['منتج C',20,15,'=B4*C4','=D4*10%','=D4-E4'],
    ['الإجمالي','=SUM(B2:B4)','','=SUM(D2:D4)','=SUM(E2:E4)','=SUM(F2:F4)']
   ];
  }else if(tplKey==='tasks'){
   STATE.name=TR('متابعة مهام وعمل','Tasks & Operations');
-  sh.name=TR('المهام','Tasks');
-  var d=[
+  d=[
    ['المهمة','المسؤول','التاريخ','نسبة الإنجاز %','الحالة'],
    ['إعداد التقرير الشهري','فريق العمليات','=TODAY()',100,'=IF(D2>=100,"مكتمل","قيد التنفيذ")'],
    ['مراجعة الفواتير','المحاسبة','=TODAY()',80,'=IF(D3>=100,"مكتمل","قيد التنفيذ")'],
@@ -335,8 +449,7 @@ function applyTemplate(tplKey){
   ];
  }else{
   STATE.name=TR('جدول حسابات وتقييم','Calculations & Evaluation');
-  sh.name=TR('الحسابات','Calculations');
-  var d=[
+  d=[
    ['العنصر','القيمة 1','القيمة 2','المجموع','المتوسط','النتيجة'],
    ['بند 1',85,90,'=B2+C2','=AVERAGE(B2:C2)','=IF(E2>=50,"ناجح","مراجعة")'],
    ['بند 2',70,75,'=B3+C3','=AVERAGE(B3:C3)','=IF(E3>=50,"ناجح","مراجعة")'],
@@ -348,16 +461,115 @@ function applyTemplate(tplKey){
   for(var c=0;c<d[r].length;c++){
    if(d[r][c]!=='')sh.cells[cellRef(r,c)]=String(d[r][c]);
    if(r===0||r===d.length-1){
-    sh.styles[cellRef(r,c)]=Object.assign({},sh.styles[cellRef(r,c)],{bg:'#1e180e',fg:'#f1d77a'});
+    sh.styles[cellRef(r,c)]=Object.assign({},sh.styles[cellRef(r,c)],{bg:'#1e180e',fg:'#f1d77a',bold:true});
    }
   }
  }
+ STATE.freezeFirst=true;
  $('bookName').value=STATE.name;
  pushUndo(prev);saveDraft();saveHist(false);renderAll();
- $('status').textContent=TR('تم تحميل القالب الجاهز ✓','Loaded template ✓');
+ $('status').textContent=TR('تم تحميل القالب ✓ (يمكنك العودة لـ «بدون قالب» بأي وقت)','Loaded template ✓ (you can switch back to “No template” anytime)');
 }
 
-/* ---------- Formula evaluator ---------- */
+/* ---------- Smart Arrange according to user work ---------- */
+function smartArrange(){
+ var sh=curSheet();var prev=snapshot();
+ var rows=[];
+ for(var r=0;r<sh.rows;r++){
+  var arr=[];var nonEmpty=0;var numCount=0;
+  for(var c=0;c<sh.cols;c++){
+   var raw=sh.cells[cellRef(r,c)]||'';
+   var val=String(raw).trim();
+   if(val!==''){
+    nonEmpty++;
+    if(!isNaN(toNum(evalCell(sh,r,c,{}))))numCount++;
+   }
+   arr.push(raw);
+  }
+  rows.push({vals:arr,nonEmpty:nonEmpty,numCount:numCount});
+ }
+ var active=rows.filter(function(x){return x.nonEmpty>0});
+ if(!active.length){
+  $('status').textContent=TR('الورقة فارغة؛ أضف بيانات أولاً للترتيب الذكي.','Sheet is empty; add data first for smart arrangement.');
+  return;
+ }
+ var firstRow=active[0];
+ var isHeader=firstRow.nonEmpty>=2&&firstRow.numCount===0;
+ var bodyRows=isHeader?active.slice(1):active;
+ var newCells={};
+ var outRow=0;
+ if(isHeader){
+  for(var c=0;c<sh.cols;c++){
+   if(String(firstRow.vals[c]||'').trim()!==''){
+    var hRef=cellRef(outRow,c);
+    newCells[hRef]=firstRow.vals[c];
+    sh.styles[hRef]=Object.assign({},sh.styles[hRef],{bg:'#1b1712',fg:'#f1d77a',align:'center',bold:true});
+   }
+  }
+  STATE.freezeFirst=true;
+  outRow++;
+ }
+ bodyRows.forEach(function(rw){
+  for(var c=0;c<sh.cols;c++){
+   var rawVal=rw.vals[c];
+   if(String(rawVal||'').trim()!==''){
+    var ref=cellRef(outRow,c);
+    newCells[ref]=rawVal;
+   }
+  }
+  outRow++;
+ });
+ sh.cells=newCells;
+ sh.rows=Math.max(14,outRow+5);
+ pushUndo(prev);saveDraft();saveHist(false);renderGrid();
+ $('status').textContent=TR('تم الترتيب الذكي وتثبيت العناوين ✓','Smart arrangement & header freeze applied ✓');
+}
+
+/* ---------- Auto Formula insertion (Excel AutoSum style) ---------- */
+function insertAutoFn(fnName){
+ var sh=curSheet();var prev=snapshot();
+ if(ANCHOR){
+  var r1=Math.min(ANCHOR.r,SEL.r),r2=Math.max(ANCHOR.r,SEL.r);
+  var c1=Math.min(ANCHOR.c,SEL.c),c2=Math.max(ANCHOR.c,SEL.c);
+  var targetR=r2+1;
+  if(targetR>=sh.rows)sh.rows=targetR+2;
+  sh.cells[cellRef(targetR,c1)]='='+fnName+'('+cellRef(r1,c1)+':'+cellRef(r2,c2)+')';
+  sh.styles[cellRef(targetR,c1)]=Object.assign({},sh.styles[cellRef(targetR,c1)],{bold:true,fg:'#f1d77a'});
+  ANCHOR=null;SEL={r:targetR,c:c1};
+  pushUndo(prev);saveDraft();saveHist(false);renderGrid();
+  return;
+ }
+ var startR=SEL.r-1;
+ while(startR>=0){
+  var v=evalCell(sh,startR,SEL.c,{});
+  if(isNaN(toNum(v))||String(v).trim()==='')break;
+  startR--;
+ }
+ startR++;
+ if(startR<=SEL.r-1){
+  sh.cells[cellRef(SEL.r,SEL.c)]='='+fnName+'('+cellRef(startR,SEL.c)+':'+cellRef(SEL.r-1,SEL.c)+')';
+  sh.styles[cellRef(SEL.r,SEL.c)]=Object.assign({},sh.styles[cellRef(SEL.r,SEL.c)],{bold:true,fg:'#f1d77a'});
+  pushUndo(prev);saveDraft();saveHist(false);renderGrid();
+  return;
+ }
+ var startC=SEL.c-1;
+ while(startC>=0){
+  var hv=evalCell(sh,SEL.r,startC,{});
+  if(isNaN(toNum(hv))||String(hv).trim()==='')break;
+  startC--;
+ }
+ startC++;
+ if(startC<=SEL.c-1){
+  sh.cells[cellRef(SEL.r,SEL.c)]='='+fnName+'('+cellRef(SEL.r,startC)+':'+cellRef(SEL.r,SEL.c-1)+')';
+  sh.styles[cellRef(SEL.r,SEL.c)]=Object.assign({},sh.styles[cellRef(SEL.r,SEL.c)],{bold:true,fg:'#f1d77a'});
+  pushUndo(prev);saveDraft();saveHist(false);renderGrid();
+  return;
+ }
+ $('fxInput').value='='+fnName+'(';
+ $('fxInput').focus();
+}
+
+/* ---------- Formula evaluator (with % support & Excel functions) ---------- */
 function getRangeRefs(aRef,bRef){
  var p1=parseRef(aRef),p2=parseRef(bRef);
  if(!p1||!p2)return[];
@@ -368,9 +580,13 @@ function getRangeRefs(aRef,bRef){
  return out;
 }
 function toNum(v){
- if(typeof v==='number')return isFinite(v)?v:0;
+ if(typeof v==='number')return isFinite(v)?v:NaN;
  var s=String(v===undefined||v===null?'':v).trim().replace(/,/g,'');
  if(!s)return NaN;
+ if(/^[+-]?\d+(\.\d+)?%$/.test(s)){
+  var p=Number(s.slice(0,-1));
+  return isFinite(p)?(p/100):NaN;
+ }
  var n=Number(s);
  return isFinite(n)?n:NaN;
 }
@@ -440,8 +656,24 @@ function evalCell(sh,r,c,seen){
   var fn=fnMatch[1].toUpperCase();
   var args=splitArgs(fnMatch[2]);
 
-  if(fn==='TODAY'){
-   return new Date().toISOString().slice(0,10);
+  if(fn==='TODAY')return new Date().toISOString().slice(0,10);
+  if(fn==='IFERROR'&&args.length>=2){
+   var v1=evalExprToken(sh,args[0],seen);
+   if(String(v1).startsWith('#')||v1==='NaN'||v1==='Infinity')return evalExprToken(sh,args[1],seen);
+   return v1;
+  }
+  if(fn==='LEN'&&args.length>=1)return String(evalExprToken(sh,args[0],seen)||'').length;
+  if(fn==='UPPER'&&args.length>=1)return String(evalExprToken(sh,args[0],seen)||'').toUpperCase();
+  if(fn==='LOWER'&&args.length>=1)return String(evalExprToken(sh,args[0],seen)||'').toLowerCase();
+  if(fn==='LEFT'&&args.length>=1){
+   var ls=String(evalExprToken(sh,args[0],seen)||'');
+   var ln=args[1]?parseInt(evalExprToken(sh,args[1],seen),10)||1:1;
+   return ls.slice(0,ln);
+  }
+  if(fn==='RIGHT'&&args.length>=1){
+   var rs=String(evalExprToken(sh,args[0],seen)||'');
+   var rn0=args[1]?parseInt(evalExprToken(sh,args[1],seen),10)||1:1;
+   return rs.slice(-rn0);
   }
   if(fn==='CONCAT'){
    return args.map(function(a){
@@ -528,6 +760,21 @@ function evalCell(sh,r,c,seen){
    }
    return Math.round(tot*1000000)/1000000;
   }
+  if(fn==='AVERAGEIF'&&args.length>=2){
+   var aPts=args[0].split(':');
+   if(aPts.length!==2)return '#ERR';
+   var acRefs=getRangeRefs(aPts[0],aPts[1]);
+   var avgRefs=args[2]?getRangeRefs(args[2].split(':')[0],args[2].split(':')[1]||args[2].split(':')[0]):acRefs;
+   var aTot=0,aCnt=0;
+   for(var j=0;j<acRefs.length;j++){
+    var acv=evalCell(sh,acRefs[j].r,acRefs[j].c,Object.assign({},seen));
+    if(matchCrit(acv,args[1])){
+     var asv=avgRefs[j]?toNum(evalCell(sh,avgRefs[j].r,avgRefs[j].c,Object.assign({},seen))):NaN;
+     if(!isNaN(asv)){aTot+=asv;aCnt++}
+    }
+   }
+   return aCnt?Math.round((aTot/aCnt)*1000000)/1000000:0;
+  }
   if(fn==='ROUND'&&args.length>=1){
    var rn=toNum(evalExprToken(sh,args[0],seen));
    var dig=args[1]?parseInt(evalExprToken(sh,args[1],seen),10)||0:0;
@@ -538,6 +785,10 @@ function evalCell(sh,r,c,seen){
   if(fn==='ABS'&&args.length>=1){
    var an=toNum(evalExprToken(sh,args[0],seen));
    return isNaN(an)?'#ERR':Math.abs(an);
+  }
+  if(fn==='SQRT'&&args.length>=1){
+   var sn=toNum(evalExprToken(sh,args[0],seen));
+   return (isNaN(sn)||sn<0)?'#ERR':Math.round(Math.sqrt(sn)*1000000)/1000000;
   }
   if(fn==='POWER'&&args.length>=2){
    var b=toNum(evalExprToken(sh,args[0],seen));
@@ -570,7 +821,6 @@ function evalCell(sh,r,c,seen){
    return evalExprToken(sh,chosen,seen);
   }
  }
-
  return evalArith(sh,expr,seen);
 }
 function evalExprToken(sh,tok,seen){
@@ -578,18 +828,18 @@ function evalExprToken(sh,tok,seen){
  if(/^"(.*)"$/.test(t))return t.replace(/^"(.*)"$/,'$1');
  var ref=parseRef(t);
  if(ref)return evalCell(sh,ref.r,ref.c,seen);
- var n=Number(t);
- if(t!==''&&isFinite(n))return n;
+ var n=toNum(t);
+ if(t!==''&&!isNaN(n))return n;
  return evalArith(sh,t,seen);
 }
 function evalArith(sh,expr,seen){
- var replaced=expr.replace(/\b([A-Z]+\d+)\b/gi,function(m){
+ var replaced=expr.replace(/\$?([A-Z]+)\$?(\d+)\b/gi,function(m){
   var p=parseRef(m);
   if(!p)return '0';
   var v=evalCell(sh,p.r,p.c,seen);
   var n=toNum(v);
   return isNaN(n)?0:n;
- });
+ }).replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
  if(!/^[0-9+\-*/().\s]+$/.test(replaced))return '#ERR';
  try{
   var res=Function('"use strict";return ('+replaced+')')();
@@ -597,7 +847,18 @@ function evalArith(sh,expr,seen){
  }catch(e){return '#ERR'}
 }
 
-/* ---------- Grid rendering, quick stats & editing ---------- */
+function formatDisplay(val,fmt){
+ if(val===undefined||val===null||val==='')return '';
+ var n=toNum(val);
+ if(isNaN(n)||!fmt)return String(val);
+ if(fmt==='num')return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(fmt==='int')return Math.round(n).toLocaleString('en-US');
+ if(fmt==='pct')return (Math.round(n*10000)/100)+'%';
+ if(fmt==='cur')return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ return String(val);
+}
+
+/* ---------- Grid rendering, quick stats & mobile-friendly editing ---------- */
 function inSelection(r,c){
  if(!ANCHOR)return r===SEL.r&&c===SEL.c;
  var r1=Math.min(ANCHOR.r,SEL.r),r2=Math.max(ANCHOR.r,SEL.r);
@@ -623,11 +884,11 @@ function updateQuickStats(){
  }
  var sum=nums.reduce(function(a,b){return a+b},0);
  var avg=sum/nums.length;
- $('stSum').textContent=String(Math.round(sum*1000000)/1000000);
- $('stAvg').textContent=String(Math.round(avg*1000000)/1000000);
+ $('stSum').textContent=(Math.round(sum*1000000)/1000000).toLocaleString('en-US');
+ $('stAvg').textContent=(Math.round(avg*1000000)/1000000).toLocaleString('en-US');
  $('stCnt').textContent=String(nums.length);
- $('stMin').textContent=String(Math.min.apply(null,nums));
- $('stMax').textContent=String(Math.max.apply(null,nums));
+ $('stMin').textContent=Math.min.apply(null,nums).toLocaleString('en-US');
+ $('stMax').textContent=Math.max.apply(null,nums).toLocaleString('en-US');
 }
 function updateFxBar(){
  var sh=curSheet();
@@ -639,11 +900,16 @@ function updateFxBar(){
  $('cellBg').value=st.bg||'#0e0c0a';
  $('cellFg').value=st.fg||'#eadfc3';
  $('cellAlign').value=st.align||'';
+ $('numFmtSelect').value=st.fmt||'';
+ $('boldBtn').classList.toggle('active-pill',!!st.bold);
+ $('freezeBtn').classList.toggle('active-pill',!!STATE.freezeFirst);
  updateQuickStats();
 }
 function renderGrid(){
  var sh=curSheet();
  var tbl=$('gridTable');
+ tbl.style.setProperty('--zoom',String(STATE.zoom||1));
+ tbl.classList.toggle('freeze-first',!!STATE.freezeFirst);
  tbl.textContent='';
  var thead=document.createElement('thead');
  var htr=document.createElement('tr');
@@ -662,8 +928,10 @@ function renderGrid(){
   for(var c=0;c<sh.cols;c++){
    (function(rr,cc){
     var td=document.createElement('td');
+    td.dataset.r=String(rr);td.dataset.c=String(cc);
     var ref=cellRef(rr,cc);
-    if(rr===SEL.r&&cc===SEL.c)td.classList.add('sel');
+    var isSel=(rr===SEL.r&&cc===SEL.c);
+    if(isSel)td.classList.add('sel');
     else if(inSelection(rr,cc))td.classList.add('in-range');
 
     var st=sh.styles[ref];
@@ -674,11 +942,12 @@ function renderGrid(){
 
     var view=document.createElement('div');
     view.className='cview';
-    var disp=evalCell(sh,rr,cc,{});
-    var isNum=(typeof disp==='number'||(typeof disp==='string'&&disp.trim()!==''&&!isNaN(Number(disp))));
+    if(st&&st.bold)view.classList.add('bold-txt');
+    var rawEval=evalCell(sh,rr,cc,{});
+    var isNum=(typeof rawEval==='number'||(typeof rawEval==='string'&&rawEval.trim()!==''&&!isNaN(toNum(rawEval))));
     if(st&&st.align)view.classList.add('al-'+st.align);
     else if(isNum)view.classList.add('num');
-    view.textContent=disp===undefined?'':String(disp);
+    view.textContent=formatDisplay(rawEval,st&&st.fmt);
     td.appendChild(view);
 
     td.addEventListener('click',function(){
@@ -687,10 +956,15 @@ function renderGrid(){
       SEL={r:rr,c:cc};
       RANGE_MODE=false;
       $('status').textContent='';
-     }else{
-      ANCHOR=null;
-      SEL={r:rr,c:cc};
+      updateFxBar();renderGrid();
+      return;
      }
+     if(SEL.r===rr&&SEL.c===cc&&!ANCHOR){
+      startInlineEdit(td,rr,cc);
+      return;
+     }
+     ANCHOR=null;
+     SEL={r:rr,c:cc};
      updateFxBar();renderGrid();
     });
 
@@ -749,22 +1023,59 @@ function renderTabs(){
  ren.type='button';ren.className='alt sm';ren.textContent=TR('✎ تسمية','✎ Rename');
  ren.onclick=function(){
   var sh=curSheet();
-  var nn=prompt(TR('اسم الورقة الجديد:','New sheet name:'),sh.name);
-  if(!nn||!nn.trim())return;
-  var prev=snapshot();sh.name=nn.trim();
-  pushUndo(prev);saveDraft();renderTabs();
+  openPromptModal(TR('اسم الورقة الجديد:','New sheet name:'),sh.name,function(nn){
+   if(!nn||!nn.trim())return;
+   var prev=snapshot();sh.name=nn.trim();
+   pushUndo(prev);saveDraft();renderTabs();
+  });
+ };
+ var dup=document.createElement('button');
+ dup.type='button';dup.className='alt sm';dup.textContent=TR('⧉ تكرار','⧉ Duplicate');
+ dup.onclick=function(){
+  var prev=snapshot();
+  var sh=curSheet();
+  var copy=JSON.parse(JSON.stringify(sh));
+  copy.name=sh.name+' ('+(STATE.sheets.length+1)+')';
+  STATE.sheets.push(copy);
+  STATE.active=STATE.sheets.length-1;
+  ANCHOR=null;SEL={r:0,c:0};
+  pushUndo(prev);saveDraft();renderAll();
+  $('status').textContent=TR('تم تكرار الورقة ✓','Duplicated sheet ✓');
  };
  var add=document.createElement('button');
  add.type='button';add.className='alt sm';add.textContent=TR('+ ورقة','+ Sheet');
  add.onclick=function(){
   var prev=snapshot();
   var n=STATE.sheets.length+1;
-  STATE.sheets.push({name:'Sheet '+n,rows:18,cols:8,cells:{},styles:{}});
+  STATE.sheets.push({name:'Sheet '+n,rows:20,cols:8,cells:{},styles:{}});
   STATE.active=STATE.sheets.length-1;
   ANCHOR=null;SEL={r:0,c:0};
   pushUndo(prev);saveDraft();renderAll();
  };
- bar.appendChild(ren);bar.appendChild(add);
+ bar.appendChild(ren);bar.appendChild(dup);bar.appendChild(add);
+ if(STATE.sheets.length>1){
+  var delSh=document.createElement('button');
+  delSh.type='button';delSh.className='alt sm';
+  delSh.textContent=DEL_SHEET_ARMED?TR('تأكيد حذف الورقة؟','Confirm delete?'):TR('✕ حذف الورقة','✕ Delete sheet');
+  if(DEL_SHEET_ARMED){delSh.classList.remove('alt');delSh.classList.add('danger')}
+  delSh.onclick=function(){
+   if(!DEL_SHEET_ARMED){
+    DEL_SHEET_ARMED=true;renderTabs();
+    if(DEL_SHEET_TIMER)clearTimeout(DEL_SHEET_TIMER);
+    DEL_SHEET_TIMER=setTimeout(function(){DEL_SHEET_ARMED=false;renderTabs()},4000);
+    return;
+   }
+   DEL_SHEET_ARMED=false;
+   saveHist(false);
+   var prev=snapshot();
+   STATE.sheets.splice(STATE.active,1);
+   STATE.active=Math.max(0,STATE.active-1);
+   ANCHOR=null;SEL={r:0,c:0};
+   pushUndo(prev);saveDraft();renderAll();
+   $('status').textContent=TR('تم حذف الورقة ✓','Deleted sheet ✓');
+  };
+  bar.appendChild(delSh);
+ }
 }
 function renderAll(){
  renderTabs();
@@ -774,9 +1085,70 @@ function renderAll(){
 
 /* ---------- Actions ---------- */
 $('tplSelect').addEventListener('change',function(){
- var v=$('tplSelect').value;
- if(v){applyTemplate(v);$('tplSelect').value=''}
+ applyTemplate($('tplSelect').value);
 });
+$('editCellBtn').addEventListener('click',function(){
+ var td=$('gridTable').querySelector('td[data-r="'+SEL.r+'"][data-c="'+SEL.c+'"]');
+ if(td)startInlineEdit(td,SEL.r,SEL.c);
+});
+document.querySelectorAll('[data-autofn]').forEach(function(btn){
+ btn.addEventListener('click',function(){insertAutoFn(btn.getAttribute('data-autofn'))});
+});
+$('numFmtSelect').addEventListener('change',function(){
+ var sh=curSheet();var prev=snapshot();
+ var r1=ANCHOR?Math.min(ANCHOR.r,SEL.r):SEL.r;
+ var r2=ANCHOR?Math.max(ANCHOR.r,SEL.r):SEL.r;
+ var c1=ANCHOR?Math.min(ANCHOR.c,SEL.c):SEL.c;
+ var c2=ANCHOR?Math.max(ANCHOR.c,SEL.c):SEL.c;
+ for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){
+  var ref=cellRef(r,c);
+  sh.styles[ref]=Object.assign({},sh.styles[ref],{fmt:$('numFmtSelect').value});
+ }
+ pushUndo(prev);saveDraft();renderGrid();
+});
+$('boldBtn').addEventListener('click',function(){
+ var sh=curSheet();var prev=snapshot();
+ var curBold=!!(sh.styles[cellRef(SEL.r,SEL.c)]&&sh.styles[cellRef(SEL.r,SEL.c)].bold);
+ var r1=ANCHOR?Math.min(ANCHOR.r,SEL.r):SEL.r;
+ var r2=ANCHOR?Math.max(ANCHOR.r,SEL.r):SEL.r;
+ var c1=ANCHOR?Math.min(ANCHOR.c,SEL.c):SEL.c;
+ var c2=ANCHOR?Math.max(ANCHOR.c,SEL.c):SEL.c;
+ for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){
+  var ref=cellRef(r,c);
+  sh.styles[ref]=Object.assign({},sh.styles[ref],{bold:!curBold});
+ }
+ pushUndo(prev);saveDraft();renderGrid();
+});
+
+function resetClearAllBtn(){
+ CLEAR_ARMED=false;
+ if(CLEAR_TIMER){clearTimeout(CLEAR_TIMER);CLEAR_TIMER=null}
+ $('clearAllBtn').classList.remove('danger');
+ $('clearAllBtn').classList.add('alt');
+ $('clearAllBtn').textContent=TR('مسح كل شيء','Clear all');
+}
+$('clearAllBtn').addEventListener('click',function(){
+ if(!CLEAR_ARMED){
+  CLEAR_ARMED=true;
+  $('clearAllBtn').classList.remove('alt');
+  $('clearAllBtn').classList.add('danger');
+  $('clearAllBtn').textContent=TR('تأكيد مسح الكل؟ ✓','Confirm clear all? ✓');
+  $('status').textContent=TR('اضغط «تأكيد مسح الكل؟ ✓» مرة ثانية للمسح (تُحفظ نسخة بالسجل أولاً).','Tap “Confirm clear all? ✓” again to wipe (a snapshot saves to history first).');
+  if(CLEAR_TIMER)clearTimeout(CLEAR_TIMER);
+  CLEAR_TIMER=setTimeout(resetClearAllBtn,4500);
+  return;
+ }
+ saveHist(false);
+ var prev=snapshot();
+ resetClearAllBtn();
+ STATE.name='';STATE.active=0;STATE.template='none';STATE.freezeFirst=false;
+ STATE.sheets=[{name:'Sheet 1',rows:20,cols:8,cells:{},styles:{}}];
+ $('bookName').value='';$('tplSelect').value='none';
+ ANCHOR=null;SEL={r:0,c:0};
+ pushUndo(prev);saveDraft();renderAll();
+ $('status').textContent=TR('تم مسح كل شيء وحفظ نسخة احتياطية في السجل ✓','Cleared all and saved a backup in history ✓');
+});
+
 $('fxInput').addEventListener('change',function(){
  var sh=curSheet();var prev=snapshot();
  var ref=cellRef(SEL.r,SEL.c);
@@ -796,16 +1168,18 @@ $('undoBtn').addEventListener('click',function(){
  if(!UNDO.length)return;
  REDO.push(snapshot());
  var d=JSON.parse(UNDO.pop());
- STATE.name=d.name||'';STATE.active=d.active||0;STATE.sheets=d.sheets;
- $('bookName').value=STATE.name;
+ STATE.name=d.name||'';STATE.active=d.active||0;STATE.template=d.template||'none';
+ STATE.freezeFirst=!!d.freezeFirst;STATE.zoom=d.zoom||1;STATE.sheets=d.sheets;
+ $('bookName').value=STATE.name;$('tplSelect').value=STATE.template;
  saveDraft();updateUndoButtons();renderAll();
 });
 $('redoBtn').addEventListener('click',function(){
  if(!REDO.length)return;
  UNDO.push(snapshot());
  var d=JSON.parse(REDO.pop());
- STATE.name=d.name||'';STATE.active=d.active||0;STATE.sheets=d.sheets;
- $('bookName').value=STATE.name;
+ STATE.name=d.name||'';STATE.active=d.active||0;STATE.template=d.template||'none';
+ STATE.freezeFirst=!!d.freezeFirst;STATE.zoom=d.zoom||1;STATE.sheets=d.sheets;
+ $('bookName').value=STATE.name;$('tplSelect').value=STATE.template;
  saveDraft();updateUndoButtons();renderAll();
 });
 $('rangeBtn').addEventListener('click',function(){
@@ -862,6 +1236,20 @@ $('fillDownBtn').addEventListener('click',function(){
 });
 $('printSheetBtn').addEventListener('click',function(){window.print()});
 
+$('smartArrangeBtn').addEventListener('click',smartArrange);
+$('freezeBtn').addEventListener('click',function(){
+ STATE.freezeFirst=!STATE.freezeFirst;
+ saveDraft();renderGrid();
+ $('status').textContent=STATE.freezeFirst?TR('تم تجميد الصف الأول ✓','Froze top row ✓'):TR('تم إلغاء تجميد الصف الأول','Unfroze top row');
+});
+$('zoomInBtn').addEventListener('click',function(){
+ STATE.zoom=Math.min(1.4,Math.round(((STATE.zoom||1)+0.1)*10)/10);
+ saveDraft();renderGrid();
+});
+$('zoomOutBtn').addEventListener('click',function(){
+ STATE.zoom=Math.max(0.75,Math.round(((STATE.zoom||1)-0.1)*10)/10);
+ saveDraft();renderGrid();
+});
 $('addRowBtn').addEventListener('click',function(){
  var prev=snapshot();curSheet().rows++;
  pushUndo(prev);saveDraft();renderGrid();
@@ -959,7 +1347,7 @@ function sortByCol(desc){
 $('sortAscBtn').addEventListener('click',function(){sortByCol(false)});
 $('sortDescBtn').addEventListener('click',function(){sortByCol(true)});
 
-/* ---------- Export & Import (.csv / .xlsx / text) ---------- */
+/* ---------- Export & Import (.csv / .xlsx with live formulas) ---------- */
 function csvEscape(v){
  var s=String(v===undefined||v===null?'':v);
  if(/[",\n\r]/.test(s))return '"'+s.replace(/"/g,'""')+'"';
@@ -1006,7 +1394,6 @@ $('copyTextBtn').addEventListener('click',function(){
  }
 });
 
-/* Multi-sheet .xlsx generator */
 var CRC_T=(function(){
  var t=new Uint32Array(256);
  for(var i=0;i<256;i++){var c=i;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}
@@ -1047,7 +1434,13 @@ $('xlsxBtn').addEventListener('click',function(){
   var rowsXml=mat.map(function(row,ri){
    var cellsXml=row.map(function(val,ci){
     var ref=colLabel(ci)+(ri+1);
+    var rawSrc=String(sh.cells[ref]||'');
     var numVal=toNum(val);
+    if(rawSrc.startsWith('=')){
+     var fBody=xEsc(rawSrc.slice(1).replace(/(\d+(?:\.\d+)?)%/g,'($1/100)'));
+     if(!isNaN(numVal))return '<c r="'+ref+'"><f>'+fBody+'</f><v>'+numVal+'</v></c>';
+     return '<c r="'+ref+'" t="str"><f>'+fBody+'</f><v>'+xEsc(val)+'</v></c>';
+    }
     if(val!==''&&!isNaN(numVal)&&String(val).trim()!==''){
      return '<c r="'+ref+'"><v>'+numVal+'</v></c>';
     }
@@ -1069,8 +1462,27 @@ $('xlsxBtn').addEventListener('click',function(){
  ];
  var zip=makeZip(baseFiles.concat(entries));
  downloadFile(zip,(STATE.name||'workbook')+'.xlsx');
- $('status').textContent=TR('تم تنزيل ملف .xlsx بجميع الأوراق ✓','Downloaded .xlsx with all sheets ✓');
+ $('status').textContent=TR('تم تنزيل ملف .xlsx بجميع الأوراق والمعادلات ✓','Downloaded .xlsx with all sheets & formulas ✓');
 });
+
+function parseCsvLines(text){
+ var rows=[],row=[],cur='',inQ=false;
+ for(var i=0;i<text.length;i++){
+  var ch=text[i],nx=text[i+1];
+  if(inQ){
+   if(ch==='"'&&nx==='"'){cur+='"';i++}
+   else if(ch==='"'){inQ=false}
+   else cur+=ch;
+  }else{
+   if(ch==='"'){inQ=true}
+   else if(ch===','){row.push(cur);cur=''}
+   else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur=''}
+   else cur+=ch;
+  }
+ }
+ if(cur!==''||row.length){row.push(cur);rows.push(row)}
+ return rows.filter(function(r){return r.some(function(c){return String(c||'').trim()!==''})});
+}
 
 $('importCsv').addEventListener('change',function(e){
  var f=e.target.files[0];if(!f)return;
@@ -1078,14 +1490,13 @@ $('importCsv').addEventListener('change',function(e){
  r.onload=function(){
   var prev=snapshot();
   var text=String(r.result||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
-  var rows=text.split('\n').filter(function(l){return l.trim()!==''});
+  var rows=parseCsvLines(text);
   var sh=curSheet();sh.cells={};
   var maxC=sh.cols;
-  rows.forEach(function(line,ri){
-   var cols=line.split(',');
+  rows.forEach(function(cols,ri){
    if(cols.length>maxC)maxC=cols.length;
    cols.forEach(function(cell,ci){
-    var clean=cell.trim().replace(/^"(.*)"$/,'$1').replace(/""/g,'"');
+    var clean=String(cell||'').trim();
     if(clean!=='')sh.cells[cellRef(ri,ci)]=clean;
    });
   });
@@ -1099,7 +1510,12 @@ $('importCsv').addEventListener('change',function(e){
  e.target.value='';
 });
 
-/* ---------- History & Language ---------- */
+/* ---------- Help, History & Language ---------- */
+$('helpBtn').addEventListener('click',function(){$('helpModal').hidden=false});
+$('helpCloseBtn').addEventListener('click',function(){$('helpModal').hidden=true});
+$('helpModal').addEventListener('click',function(e){if(e.target===$('helpModal'))$('helpModal').hidden=true});
+$('promptModal').addEventListener('click',function(e){if(e.target===$('promptModal'))closePromptModal()});
+
 $('histToggleBtn').addEventListener('click',function(){
  renderHist();
  $('histPanel').hidden=!$('histPanel').hidden;
@@ -1123,7 +1539,7 @@ function applyLang(){
  $('histSaveBtn').textContent=TR('حفظ نسخة الآن','Save snapshot');
  $('histClearBtn').textContent=TR('تفريغ السجل','Clear history');
  $('bookName').placeholder=TR('اسم ملف الجداول','Spreadsheet file name');
- $('tplSelect').options[0].textContent=TR('قالب جاهز...','Quick template...');
+ $('tplSelect').options[0].textContent=TR('بدون قالب','No template');
  $('tplSelect').options[1].textContent=TR('ميزانية ومصروفات','Budget & Expenses');
  $('tplSelect').options[2].textContent=TR('مبيعات وجرد مخزون','Sales & Inventory');
  $('tplSelect').options[3].textContent=TR('متابعة مهام وعمل','Tasks & Operations');
@@ -1131,18 +1547,28 @@ function applyLang(){
  $('undoBtn').textContent=TR('↶ تراجع','↶ Undo');
  $('redoBtn').textContent=TR('↷ إعادة','↷ Redo');
  $('rangeBtn').textContent=TR('⊞ تحديد نطاق','⊞ Select range');
- $('copyRangeBtn').textContent=TR('نسخ النطاق','Copy range');
+ $('copyRangeBtn').textContent=TR('نسخ','Copy');
  $('pasteBtn').textContent=TR('لصق','Paste');
- $('copyTextBtn').textContent=TR('نسخ للنص','Copy text');
- $('fillDownBtn').textContent=TR('تعبئة للأسفل','Fill down');
+ $('fillDownBtn').textContent=TR('تعبئة ↓','Fill ↓');
+ if(!CLEAR_ARMED)$('clearAllBtn').textContent=TR('مسح كل شيء','Clear all');
+ $('autoFnLbl').textContent=TR('حساب تلقائي:','Auto calc:');
+ $('numFmtSelect').options[0].textContent=TR('تنسيق: تلقائي','Format: Auto');
+ $('numFmtSelect').options[1].textContent=TR('رقم (1,234.50)','Number (1,234.50)');
+ $('numFmtSelect').options[2].textContent=TR('عدد صحيح (1,235)','Integer (1,235)');
+ $('numFmtSelect').options[3].textContent=TR('نسبة مئوية (%)','Percentage (%)');
+ $('numFmtSelect').options[4].textContent=TR('عملة ($)','Currency ($)');
+ $('xlsxBtn').textContent=TR('↓ .xlsx (مع المعادلات)','↓ .xlsx (with formulas)');
  $('printSheetBtn').textContent=TR('🖨 طباعة','🖨 Print');
  $('importCsvLbl').textContent=TR('↑ استيراد CSV','↑ Import CSV');
+ $('exportTitle').textContent=TR('التصدير والطباعة','Export & Print');
  $('stSumLbl').textContent=TR('المجموع:','Sum:');
  $('stAvgLbl').textContent=TR('المتوسط:','Avg:');
  $('stCntLbl').textContent=TR('العدد:','Count:');
  $('stMinLbl').textContent=TR('الأدنى:','Min:');
  $('stMaxLbl').textContent=TR('الأعلى:','Max:');
- $('advSummary').textContent=TR('⚙ أدوات إضافية (صفوف/أعمدة، محاذاة، ألوان، فرز، بحث)','⚙ Extra tools (rows/cols, align, colors, sort, find)');
+ $('advSummary').textContent=TR('⚙ أدوات متقدمة (ترتيب ذكي، تجميد، تكبير، صفوف/أعمدة، ألوان، فرز، بحث)','⚙ Advanced tools (smart arrange, freeze, zoom, rows/cols, colors, sort, find)');
+ $('smartArrangeBtn').textContent=TR('✦ ترتيب ذكي','✦ Smart arrange');
+ $('freezeBtn').textContent=TR('📌 تجميد الصف الأول','📌 Freeze top row');
  $('addRowBtn').textContent=TR('+ صف','+ Row');
  $('delRowBtn').textContent=TR('− صف','− Row');
  $('addColBtn').textContent=TR('+ عمود','+ Col');
@@ -1154,13 +1580,17 @@ function applyLang(){
  $('cellAlign').options[1].textContent=TR('يمين','Right');
  $('cellAlign').options[2].textContent=TR('وسط','Center');
  $('cellAlign').options[3].textContent=TR('يسار','Left');
- $('bgLbl').textContent=TR('لون الخلية:','Cell bg:');
- $('fgLbl').textContent=TR('لون النص:','Text color:');
+ $('bgLbl').textContent=TR('الخلفية:','Bg:');
+ $('fgLbl').textContent=TR('النص:','Text:');
  $('findInput').placeholder=TR('بحث في الورقة...','Find in sheet...');
  $('findBtn').textContent=TR('بحث','Find');
+ $('helpTitle').textContent=TR('! دليل نظام الجداول والحسابات','! Sheets & Calc Guide');
+ $('helpCloseBtn').textContent=TR('فهمت','Got it');
+ $('promptCancel').textContent=TR('إلغاء','Cancel');
+ $('promptOk').textContent=TR('حفظ','Save');
  $('formulaHelp').textContent=TR(
-  'الصيغ المدعومة: =SUM(A1:A5)، =AVERAGE(A1:A5)، =MEDIAN(A1:A5)، =COUNT(A1:A5)، =COUNTA(A1:A5)، =MIN(A1:A5)، =MAX(A1:A5)، =SUMIF(A1:A5,">10",B1:B5)، =COUNTIF(A1:A5,">50")، =ROUND(A1,2)، =ABS(A1)، =POWER(A1,2)، =CONCAT(A1," ",B1)، =TODAY()، =IF(A1>=50,"ناجح","راسب")، أو حساب مباشر مثل =(A1+B1)*0.15',
-  'Supported formulas: =SUM(A1:A5), =AVERAGE(A1:A5), =MEDIAN(A1:A5), =COUNT(A1:A5), =COUNTA(A1:A5), =MIN(A1:A5), =MAX(A1:A5), =SUMIF(A1:A5,">10",B1:B5), =COUNTIF(A1:A5,">50"), =ROUND(A1,2), =ABS(A1), =POWER(A1,2), =CONCAT(A1," ",B1), =TODAY(), =IF(A1>=50,"Pass","Fail"), or direct math like =(A1+B1)*0.15'
+  'الصيغ المدعومة: =SUM(A1:A5)، =AVERAGE(A1:A5)، =MEDIAN(A1:A5)، =COUNT(A1:A5)، =COUNTA(A1:A5)، =MIN(A1:A5)، =MAX(A1:A5)، =SUMIF(A1:A5,">10",B1:B5)، =AVERAGEIF(A1:A5,">10",B1:B5)، =COUNTIF(A1:A5,">50")، =IFERROR(A1/B1,0)، =ROUND(A1,2)، =ABS(A1)، =POWER(A1,2)، =SQRT(A1)، =CONCAT(A1," ",B1)، =LEN(A1)، =TODAY()، =IF(A1>=50,"ناجح","راسب")، أو حساب مباشر مثل =(A1+B1)*15%',
+  'Supported formulas: =SUM(A1:A5), =AVERAGE(A1:A5), =MEDIAN(A1:A5), =COUNT(A1:A5), =COUNTA(A1:A5), =MIN(A1:A5), =MAX(A1:A5), =SUMIF(A1:A5,">10",B1:B5), =AVERAGEIF(A1:A5,">10",B1:B5), =COUNTIF(A1:A5,">50"), =IFERROR(A1/B1,0), =ROUND(A1,2), =ABS(A1), =POWER(A1,2), =SQRT(A1), =CONCAT(A1," ",B1), =LEN(A1), =TODAY(), =IF(A1>=50,"Pass","Fail"), or direct math like =(A1+B1)*15%'
  );
  renderTabs();
  renderHist();
@@ -1177,8 +1607,12 @@ try{
   if(parsed&&Array.isArray(parsed.sheets)&&parsed.sheets.length){
    STATE.name=parsed.name||'';
    STATE.active=parsed.active||0;
+   STATE.template=parsed.template||'none';
+   STATE.freezeFirst=!!parsed.freezeFirst;
+   STATE.zoom=parsed.zoom||1;
    STATE.sheets=parsed.sheets;
    $('bookName').value=STATE.name;
+   $('tplSelect').value=STATE.template;
   }
  }
 }catch(e){}
