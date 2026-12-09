@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{overscroll-behavior-y:contain}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
-#app{max-width:1080px;margin:0 auto;padding:12px}
+#app{max-width:1100px;margin:0 auto;padding:12px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 h1{font-size:1.18rem;margin:0;color:var(--gold)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
@@ -21,31 +21,35 @@ button{padding:7px 11px;border-radius:9px;border:1px solid var(--gold);backgroun
 button:disabled{opacity:.42;cursor:not-allowed}
 button.alt{background:transparent;color:var(--gold)}
 button.sm{padding:5px 9px;font-size:.76rem;border-radius:8px}
+button.toggled{background:rgba(212,175,55,.22);color:var(--gold2);border-color:var(--gold2)}
 button.confirm{background:linear-gradient(135deg,#e74c3c,#b02a1e);border-color:#ff7666;color:#fff}
 input[type=text],input[type=search],select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.82rem}
 input[type=text]:focus,input[type=search]:focus,select:focus{outline:1px solid var(--gold)}
 input[type=color]{width:34px;height:30px;padding:1px;border:1px solid var(--line);border-radius:7px;background:var(--panel);cursor:pointer}
 .fx-bar{display:grid;grid-template-columns:86px 1fr;gap:8px;margin-top:8px}
-.cell-ref{display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--gold2);font-weight:700;font-size:.82rem;padding:6px}
+.cell-ref{display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--gold2);font-weight:700;font-size:.82rem;padding:6px;direction:ltr}
+.fx-inp{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .sheet-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #262015}
 .stab{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:.76rem;cursor:pointer}
 .stab.active{border-color:var(--gold);background:rgba(212,175,55,.18);color:var(--gold2);font-weight:700}
-.grid-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-table.sheet{border-collapse:collapse;width:100%;min-width:660px;font-size:.86rem}
-table.sheet th,table.sheet td{border:1px solid #2c2517;padding:0;min-width:96px;height:36px;position:relative}
+.grid-wrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table.sheet{border-collapse:collapse;width:100%;min-width:680px;font-size:.86rem}
+table.sheet th,table.sheet td{border:1px solid #2c2517;padding:0;min-width:98px;height:36px;position:relative}
 table.sheet thead th{position:sticky;top:0;z-index:2;background:#191510;color:var(--gold2);font-weight:700;text-align:center;padding:5px 4px;user-select:none}
-table.sheet th.row-hd{position:sticky;left:0;z-index:1;background:#191510;color:var(--gold2);width:44px;min-width:44px;text-align:center;font-weight:700;user-select:none}
+table.sheet th.row-hd{position:sticky;right:0;z-index:1;background:#191510;color:var(--gold2);width:44px;min-width:44px;text-align:center;font-weight:700;user-select:none}
+html[dir="ltr"] table.sheet th.row-hd{right:auto;left:0}
 table.sheet thead th.row-hd{z-index:3}
 .cell-inp{width:100%;height:100%;min-height:34px;border:0;background:transparent;color:inherit;padding:5px 8px;font:inherit;font-size:.86rem;outline:none}
 .cell-inp.num{text-align:end;direction:ltr}
 .cell-inp.hdr-cell{font-weight:700;color:var(--gold2)}
-td.in-range{background:rgba(212,175,55,.07)}
-td.active-cell{outline:2px solid var(--gold);outline-offset:-2px;background:rgba(212,175,55,.16);z-index:1}
+td.in-range{background:rgba(212,175,55,.08)}
+td.active-cell{outline:2px solid var(--gold);outline-offset:-2px;background:rgba(212,175,55,.18);z-index:1}
 td.hit-cell{box-shadow:inset 0 0 0 2px #58d68d}
 .status-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:.8rem;color:var(--gold2);min-height:1.3em}
-.stats-pill{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.76rem;color:var(--fg)}
-.hint{font-size:.74rem;opacity:.72;margin-top:6px;line-height:1.55}
-.hint code{color:var(--gold2)}
+.stats-pill{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.76rem;color:var(--fg);direction:ltr}
+.hint{font-size:.74rem;opacity:.75;margin-top:6px;line-height:1.6}
+.hint code{color:var(--gold2);direction:ltr;unicode-bidi:embed}
+details summary{cursor:pointer;color:var(--gold2);font-size:.8rem;font-weight:600;user-select:none}
 </style>
 </head>
 <body>
@@ -60,51 +64,60 @@ td.hit-cell{box-shadow:inset 0 0 0 2px #58d68d}
 
   <div class="card">
     <div class="row">
-      <input type="text" id="bookName" placeholder="اسم ملف الجداول" style="max-width:190px">
-      <button type="button" id="undoBtn" class="alt sm" title="تراجع">↶ تراجع</button>
-      <button type="button" id="redoBtn" class="alt sm" title="إعادة">↷ إعادة</button>
-      <button type="button" id="addRowBtn" class="sm">+ صف</button>
-      <button type="button" id="addColBtn" class="sm">+ عمود</button>
-      <button type="button" id="insRowBtn" class="alt sm">إدراج صف هنا</button>
-      <button type="button" id="insColBtn" class="alt sm">إدراج عمود هنا</button>
-      <button type="button" id="delRowBtn" class="alt sm">- صف</button>
-      <button type="button" id="delColBtn" class="alt sm">- عمود</button>
-      <button type="button" id="hdrRowBtn" class="alt sm">تظليل الصف الأول</button>
-    </div>
-
-    <div class="row" style="margin-top:8px">
-      <span style="font-size:.76rem;color:var(--gold2)" id="fmtLbl">تنسيق الخلية:</span>
-      <input type="color" id="fgPick" value="#eadfc3" title="لون النص">
-      <button type="button" id="applyFgBtn" class="alt sm">لون نص</button>
-      <input type="color" id="bgPick" value="#2c2312" title="لون الخلفية">
-      <button type="button" id="applyBgBtn" class="alt sm">لون خلفية</button>
-      <button type="button" id="clearFmtBtn" class="alt sm">مسح تنسيق الخلية</button>
-      <button type="button" id="sortAscBtn" class="alt sm">فرز ↑</button>
-      <button type="button" id="sortDescBtn" class="alt sm">فرز ↓</button>
-      <input type="search" id="searchBox" placeholder="بحث في الخلايا..." style="max-width:165px">
-    </div>
-
-    <div class="row" style="margin-top:8px">
-      <button type="button" id="exportXlsxBtn" class="sm">⬇ تصدير .xlsx</button>
-      <button type="button" id="exportCsvBtn" class="alt sm">⬇ تصدير .csv</button>
-      <label class="alt sm" for="importCsvInput" style="cursor:pointer;display:inline-flex;align-items:center">⬆ استيراد .csv</label>
-      <input type="file" id="importCsvInput" accept=".csv,text/csv" hidden>
-      <button type="button" id="exportJsonBtn" class="alt sm">⬇ حفظ .json</button>
-      <label class="alt sm" for="importJsonInput" style="cursor:pointer;display:inline-flex;align-items:center">⬆ فتح .json</label>
-      <input type="file" id="importJsonInput" accept=".json,application/json" hidden>
+      <input type="text" id="bookName" placeholder="اسم ملف الجداول" style="max-width:185px">
+      <button type="button" id="undoBtn" class="alt sm">↶ تراجع</button>
+      <button type="button" id="redoBtn" class="alt sm">↷ إعادة</button>
+      <button type="button" id="rangeModeBtn" class="alt sm">◫ تحديد نطاق</button>
+      <button type="button" id="copyRangeBtn" class="alt sm">نسخ النطاق</button>
+      <button type="button" id="pasteRangeBtn" class="alt sm">لصق</button>
+      <button type="button" id="fillDownBtn" class="alt sm">تعبئة للأسفل</button>
+      <button type="button" id="exportXlsxBtn" class="sm">⬇ .xlsx</button>
+      <button type="button" id="exportCsvBtn" class="alt sm">⬇ .csv</button>
       <button type="button" id="copyMdBtn" class="alt sm">نسخ للنص</button>
-      <button type="button" id="resetBtn" class="alt sm">تفريغ الورقة</button>
     </div>
 
     <div class="fx-bar">
       <div class="cell-ref" id="activeRef">A1</div>
-      <input type="text" id="fxInput" placeholder="اكتب قيمة أو معادلة مثل: =SUM(A2:A6) أو =AVERAGE(B2:B6) أو =IF(A2>50,&quot;ناجح&quot;,&quot;مؤجل&quot;)">
+      <input type="text" id="fxInput" class="fx-inp" placeholder='=SUM(A2:A6) أو =AVERAGE(B2:B6) أو =IF(A2>50,"ناجح","مؤجل")'>
     </div>
 
     <div class="sheet-tabs" id="sheetTabs"></div>
 
+    <details style="margin-top:8px;padding-top:8px;border-top:1px solid #262015">
+      <summary id="moreToolsSum">⚙ أدوات إضافية (صفوف/أعمدة، ألوان، فرز، بحث، ملفات)</summary>
+      <div class="row" style="margin-top:8px">
+        <button type="button" id="addRowBtn" class="sm">+ صف</button>
+        <button type="button" id="addColBtn" class="sm">+ عمود</button>
+        <button type="button" id="insRowBtn" class="alt sm">إدراج صف هنا</button>
+        <button type="button" id="insColBtn" class="alt sm">إدراج عمود هنا</button>
+        <button type="button" id="delRowBtn" class="alt sm">- صف</button>
+        <button type="button" id="delColBtn" class="alt sm">- عمود</button>
+        <button type="button" id="hdrRowBtn" class="alt sm">تظليل الصف الأول</button>
+        <button type="button" id="dec2Btn" class="alt sm">تقريب 0.00</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span style="font-size:.76rem;color:var(--gold2)" id="fmtLbl">تنسيق:</span>
+        <input type="color" id="fgPick" value="#eadfc3" title="لون النص">
+        <button type="button" id="applyFgBtn" class="alt sm">لون نص</button>
+        <input type="color" id="bgPick" value="#2c2312" title="لون الخلفية">
+        <button type="button" id="applyBgBtn" class="alt sm">لون خلفية</button>
+        <button type="button" id="clearFmtBtn" class="alt sm">مسح التنسيق</button>
+        <button type="button" id="sortAscBtn" class="alt sm">فرز ↑</button>
+        <button type="button" id="sortDescBtn" class="alt sm">فرز ↓</button>
+        <input type="search" id="searchBox" placeholder="بحث في الخلايا..." style="max-width:155px">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="alt sm" for="importCsvInput" style="cursor:pointer;display:inline-flex;align-items:center">⬆ استيراد .csv</label>
+        <input type="file" id="importCsvInput" accept=".csv,text/csv" hidden>
+        <button type="button" id="exportJsonBtn" class="alt sm">⬇ حفظ .json</button>
+        <label class="alt sm" for="importJsonInput" style="cursor:pointer;display:inline-flex;align-items:center">⬆ فتح .json</label>
+        <input type="file" id="importJsonInput" accept=".json,application/json" hidden>
+        <button type="button" id="resetBtn" class="alt sm">تفريغ الورقة</button>
+      </div>
+    </details>
+
     <div class="hint" id="helpHint">
-      الصيغ: <code>=SUM(A1:A5)</code>، <code>=AVERAGE(A1:A5)</code>، <code>=COUNT(A1:A5)</code>، <code>=MIN(A1:A5)</code>، <code>=MAX(A1:A5)</code>، <code>=ROUND(A1,2)</code>، <code>=ABS(A1)</code>، <code>=IF(A1&gt;10,"نعم","لا")</code>، أو حساب مباشر مثل <code>=(A1+B1)*0.15</code>. اضغط <code>Shift</code> + نقرة لتحديد نطاق خلايا وحسابه فوراً.
+      الصيغ: <code>=SUM(A1:A5)</code>، <code>=AVERAGE(A1:A5)</code>، <code>=MEDIAN(A1:A5)</code>، <code>=COUNT(A1:A5)</code>، <code>=MIN(A1:A5)</code>، <code>=MAX(A1:A5)</code>، <code>=SUMIF(A1:A5,">10",B1:B5)</code>، <code>=COUNTIF(A1:A5,">50")</code>، <code>=ROUND(A1,2)</code>، <code>=ABS(A1)</code>، <code>=POWER(A1,2)</code>، <code>=IF(A1&gt;10,"نعم","لا")</code>، أو حساب مباشر مثل <code>=(A1+B1)*0.15</code>.
     </div>
   </div>
 
@@ -117,7 +130,7 @@ td.hit-cell{box-shadow:inset 0 0 0 2px #58d68d}
     </div>
     <div class="status-bar">
       <div id="status"></div>
-      <div class="stats-pill" id="rangeStats">المجموع: 0 | المتوسط: 0 | العدد: 0</div>
+      <div class="stats-pill" id="rangeStats">SUM: 0 | AVG: 0 | COUNT: 0</div>
     </div>
   </div>
 </div>
@@ -125,14 +138,14 @@ td.hit-cell{box-shadow:inset 0 0 0 2px #58d68d}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var SKEY='author_sheets_pro_v1';
+var SKEY='author_sheets_pro_v2';
 var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en';
 
 function makeBlankSheet(title){
  return{name:title||'Sheet',rows:15,cols:7,highlightFirstRow:true,data:{},styles:{}};
 }
 var bookState={name:'',activeIdx:0,sheets:[makeBlankSheet('Sheet 1')]};
-var active={r:0,c:0},anchor={r:0,c:0},undoStack=[],redoStack=[],resetArmed=false,resetTimer=null,searchTerm='';
+var active={r:0,c:0},anchor={r:0,c:0},rangeMode=false,clipBlock=null,undoStack=[],redoStack=[],resetArmed=false,resetTimer=null,searchTerm='';
 
 function TR(ar,en){return LANG==='ar'?ar:en}
 function curSheet(){
@@ -165,11 +178,10 @@ function normNum(v){
  return isFinite(n)?n:null;
 }
 
-/* Snapshot for Undo / Redo */
 function cloneSheets(){return JSON.parse(JSON.stringify(bookState.sheets))}
 function pushUndo(){
  undoStack.push(cloneSheets());
- if(undoStack.length>40)undoStack.shift();
+ if(undoStack.length>45)undoStack.shift();
  redoStack=[];
  syncUndoButtons();
 }
@@ -192,14 +204,20 @@ $('redoBtn').addEventListener('click',function(){
  $('status').textContent=TR('تمت الإعادة ✓','Redone ✓');
 });
 
-/* Formula engine */
+/* Formula Engine */
+function rangeBounds(aRef,bRef){
+ var p1=parseRef(aRef),p2=parseRef(bRef);
+ if(!p1||!p2)return null;
+ return{
+  rMin:Math.min(p1.r,p2.r),rMax:Math.max(p1.r,p2.r),
+  cMin:Math.min(p1.c,p2.c),cMax:Math.max(p1.c,p2.c)
+ };
+}
 function expandRange(sheet,aRef,bRef,visited){
- var p1=parseRef(aRef),p2=parseRef(bRef),vals=[];
- if(!p1||!p2)return vals;
- var rMin=Math.min(p1.r,p2.r),rMax=Math.max(p1.r,p2.r);
- var cMin=Math.min(p1.c,p2.c),cMax=Math.max(p1.c,p2.c);
- for(var r=rMin;r<=rMax;r++){
-  for(var c=cMin;c<=cMax;c++){
+ var b=rangeBounds(aRef,bRef),vals=[];
+ if(!b)return vals;
+ for(var r=b.rMin;r<=b.rMax;r++){
+  for(var c=b.cMin;c<=b.cMax;c++){
    var k=cellId(r,c);
    var raw=sheet.data[k]||'';
    var nextV=new Set(visited);nextV.add(k);
@@ -223,6 +241,24 @@ function splitArgs(argStr){
  }
  if(cur.trim()||args.length)args.push(cur.trim());
  return args;
+}
+function matchCrit(val,critStr){
+ var c=String(critStr||'').trim().replace(/^"(.*)"$/,'$1');
+ var m=c.match(/^(>=|<=|<>|!=|>|<|=)\s*(.+)$/);
+ var op=m?m[1]:'=';
+ var target=m?m[2].trim():c;
+ var vNum=normNum(val),tNum=normNum(target);
+ if(vNum!==null&&tNum!==null){
+  if(op==='>')return vNum>tNum;
+  if(op==='<')return vNum<tNum;
+  if(op==='>=')return vNum>=tNum;
+  if(op==='<=')return vNum<=tNum;
+  if(op==='<>'||op==='!=')return vNum!==tNum;
+  return vNum===tNum;
+ }
+ var a=String(val==null?'':val).trim().toLowerCase(),b=target.toLowerCase();
+ if(op==='<>'||op==='!=')return a!==b;
+ return a===b;
 }
 function evalScalar(sheet,expr,visited){
  var t=String(expr||'').trim();
@@ -263,6 +299,45 @@ function evalCell(sheet,raw,visited){
  if(s.charAt(0)!=='=')return s;
  var expr=s.slice(1).trim();
 
+ /* COUNTIF(range, crit) */
+ expr=expr.replace(/\bCOUNTIF\(\s*([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)\s*,\s*([^()]+)\s*\)/gi,function(_,a,b,crit){
+  var bd=rangeBounds(a,b);if(!bd)return '0';
+  var cnt=0;
+  for(var r=bd.rMin;r<=bd.rMax;r++){
+   for(var c=bd.cMin;c<=bd.cMax;c++){
+    var k=cellId(r,c);
+    var nextV=new Set(visited);nextV.add(k);
+    var v=evalCell(sheet,sheet.data[k]||'',nextV);
+    if(matchCrit(v,crit))cnt++;
+   }
+  }
+  return String(cnt);
+ });
+
+ /* SUMIF(range, crit, [sumRange]) */
+ expr=expr.replace(/\bSUMIF\(\s*([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)\s*,\s*([^,()]+)(?:\s*,\s*([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+))?\s*\)/gi,function(_,a,b,crit,sa,sb){
+  var bd=rangeBounds(a,b);if(!bd)return '0';
+  var sbd=sa&&sb?rangeBounds(sa,sb):bd;
+  var sum=0;
+  for(var r=bd.rMin;r<=bd.rMax;r++){
+   for(var c=bd.cMin;c<=bd.cMax;c++){
+    var k=cellId(r,c);
+    var nextV=new Set(visited);nextV.add(k);
+    var v=evalCell(sheet,sheet.data[k]||'',nextV);
+    if(matchCrit(v,crit)){
+     var sr=sbd.rMin+(r-bd.rMin),sc=sbd.cMin+(c-bd.cMin);
+     if(sr<=sbd.rMax&&sc<=sbd.cMax){
+      var sk=cellId(sr,sc);
+      var sNext=new Set(visited);sNext.add(sk);
+      var sn=normNum(evalCell(sheet,sheet.data[sk]||'',sNext));
+      if(sn!==null)sum+=sn;
+     }
+    }
+   }
+  }
+  return String(Math.round(sum*1000000)/1000000);
+ });
+
  /* IF(cond, trueVal, falseVal) */
  expr=expr.replace(/\bIF\(\s*([^()]+)\s*\)/gi,function(_,inner){
   var parts=splitArgs(inner);
@@ -274,20 +349,25 @@ function evalCell(sheet,raw,visited){
   return typeof outV==='string'?'"'+outV+'"':String(outV);
  });
 
- /* Range functions: SUM, AVERAGE, AVG, COUNT, MIN, MAX */
- expr=expr.replace(/\b(SUM|AVERAGE|AVG|COUNT|MIN|MAX)\(\s*([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)\s*\)/gi,function(_,fn,a,b){
+ /* Range stats: SUM, AVERAGE, AVG, MEDIAN, COUNT, MIN, MAX */
+ expr=expr.replace(/\b(SUM|AVERAGE|AVG|MEDIAN|COUNT|MIN|MAX)\(\s*([A-Za-z]+\d+)\s*:\s*([A-Za-z]+\d+)\s*\)/gi,function(_,fn,a,b){
   var nums=expandRange(sheet,a,b,visited);
   var u=fn.toUpperCase();
   if(u==='COUNT')return String(nums.length);
   if(!nums.length)return '0';
   if(u==='SUM')return String(nums.reduce(function(x,y){return x+y},0));
   if(u==='AVERAGE'||u==='AVG')return String(nums.reduce(function(x,y){return x+y},0)/nums.length);
+  if(u==='MEDIAN'){
+   var sArr=nums.slice().sort(function(x,y){return x-y});
+   var mid=Math.floor(sArr.length/2);
+   return String(sArr.length%2?sArr[mid]:(sArr[mid-1]+sArr[mid])/2);
+  }
   if(u==='MIN')return String(Math.min.apply(null,nums));
   if(u==='MAX')return String(Math.max.apply(null,nums));
   return '0';
  });
 
- /* ROUND(x, digits) & ABS(x) & POWER(x, y) */
+ /* ROUND, ABS, POWER, LEN */
  expr=expr.replace(/\bROUND\(\s*([^,()]+)\s*,\s*([^()]+)\s*\)/gi,function(_,a,d){
   var va=normNum(evalScalar(sheet,a,visited));
   var vd=parseInt(evalScalar(sheet,d,visited),10);
@@ -305,6 +385,10 @@ function evalCell(sheet,raw,visited){
   if(va===null||vb===null)return '0';
   return String(Math.pow(va,vb));
  });
+ expr=expr.replace(/\bLEN\(\s*([^()]+)\s*\)/gi,function(_,a){
+  var va=evalScalar(sheet,a,visited);
+  return String(String(va||'').length);
+ });
 
  var finalVal=evalScalar(sheet,expr,visited);
  return finalVal===true?'TRUE':(finalVal===false?'FALSE':String(finalVal));
@@ -317,7 +401,7 @@ function saveState(){
 }
 function loadState(){
  try{
-  var raw=localStorage.getItem(SKEY);
+  var raw=localStorage.getItem(SKEY)||localStorage.getItem('author_sheets_pro_v1');
   if(!raw)return;
   var p=JSON.parse(raw);
   if(p&&Array.isArray(p.sheets)&&p.sheets.length){
@@ -350,12 +434,17 @@ function renderTabs(){
    active={r:0,c:0};anchor={r:0,c:0};
    saveState();renderAll();
   };
-  btn.ondblclick=function(){
-   var nn=prompt(TR('اسم الورقة:','Sheet name:'),sh.name);
-   if(nn&&nn.trim()){pushUndo();sh.name=nn.trim().slice(0,30);saveState();renderTabs()}
-  };
   bar.appendChild(btn);
  });
+ var renTab=document.createElement('button');
+ renTab.type='button';renTab.className='alt sm';renTab.textContent='✎ '+(TR('تسمية','Rename'));
+ renTab.onclick=function(){
+  var sh=curSheet();
+  var nn=prompt(TR('اسم الورقة:','Sheet name:'),sh.name);
+  if(nn&&nn.trim()){pushUndo();sh.name=nn.trim().slice(0,30);saveState();renderTabs()}
+ };
+ bar.appendChild(renTab);
+
  var addTab=document.createElement('button');
  addTab.type='button';addTab.className='alt sm';addTab.textContent='+ '+(TR('ورقة','Sheet'));
  addTab.onclick=function(){
@@ -366,9 +455,10 @@ function renderTabs(){
   saveState();renderAll();
  };
  bar.appendChild(addTab);
+
  if(bookState.sheets.length>1){
   var delTab=document.createElement('button');
-  delTab.type='button';delTab.className='alt sm';delTab.textContent='✕ '+(TR('حذف الورقة','Delete Sheet'));
+  delTab.type='button';delTab.className='alt sm';delTab.textContent='✕ '+(TR('حذف','Delete'));
   delTab.onclick=function(){
    pushUndo();
    bookState.sheets.splice(bookState.activeIdx,1);
@@ -395,20 +485,86 @@ function updateRangeStats(){
  var sum=nums.reduce(function(a,b){return a+b},0);
  var avg=nums.length?(Math.round((sum/nums.length)*10000)/10000):0;
  var rSum=Math.round(sum*10000)/10000;
- $('rangeStats').textContent=TR(
-  'المجموع: '+rSum+' | المتوسط: '+avg+' | العدد: '+nums.length,
-  'Sum: '+rSum+' | Avg: '+avg+' | Count: '+nums.length
- );
+ $('rangeStats').textContent='SUM: '+rSum+' | AVG: '+avg+' | COUNT: '+nums.length;
 }
 
-function focusCell(r,c){
+function focusCell(r,c,extend){
  var sh=curSheet();
  active={r:Math.max(0,Math.min(sh.rows-1,r)),c:Math.max(0,Math.min(sh.cols-1,c))};
- anchor={r:active.r,c:active.c};
+ if(!extend&&!rangeMode)anchor={r:active.r,c:active.c};
  renderGrid();
  var inp=document.querySelector('#sheetBody input[data-key="'+cellId(active.r,active.c)+'"]');
  if(inp){inp.focus();inp.value=sh.data[cellId(active.r,active.c)]||''}
 }
+
+$('rangeModeBtn').addEventListener('click',function(){
+ rangeMode=!rangeMode;
+ $('rangeModeBtn').classList.toggle('toggled',rangeMode);
+ $('status').textContent=rangeMode
+  ?TR('وضع تحديد النطاق مفعّل: اضغط خلية النهاية من الخلية الحالية.','Range mode ON: tap target cell to extend selection.')
+  :TR('تم إيقاف وضع تحديد النطاق.','Range mode OFF.');
+});
+
+$('copyRangeBtn').addEventListener('click',function(){
+ var sh=curSheet();
+ var rMin=Math.min(active.r,anchor.r),rMax=Math.max(active.r,anchor.r);
+ var cMin=Math.min(active.c,anchor.c),cMax=Math.max(active.c,anchor.c);
+ var grid=[];
+ for(var r=rMin;r<=rMax;r++){
+  var row=[];
+  for(var c=cMin;c<=cMax;c++)row.push(sh.data[cellId(r,c)]||'');
+  grid.push(row);
+ }
+ clipBlock=grid;
+ $('status').textContent=TR('تم نسخ النطاق ('+(rMax-rMin+1)+'×'+(cMax-cMin+1)+') ✓','Copied range ('+(rMax-rMin+1)+'×'+(cMax-cMin+1)+') ✓');
+});
+
+$('pasteRangeBtn').addEventListener('click',function(){
+ if(!clipBlock||!clipBlock.length)return;
+ pushUndo();
+ var sh=curSheet();
+ sh.rows=Math.max(sh.rows,active.r+clipBlock.length);
+ clipBlock.forEach(function(row,ri){
+  sh.cols=Math.max(sh.cols,active.c+row.length);
+  row.forEach(function(val,ci){
+   sh.data[cellId(active.r+ri,active.c+ci)]=val;
+  });
+ });
+ saveState();renderGrid();
+ $('status').textContent=TR('تم لصق النطاق ✓','Pasted range ✓');
+});
+
+$('fillDownBtn').addEventListener('click',function(){
+ var sh=curSheet();
+ var rMin=Math.min(active.r,anchor.r),rMax=Math.max(active.r,anchor.r);
+ var cMin=Math.min(active.c,anchor.c),cMax=Math.max(active.c,anchor.c);
+ if(rMax<=rMin)return;
+ pushUndo();
+ for(var c=cMin;c<=cMax;c++){
+  var topVal=sh.data[cellId(rMin,c)]||'';
+  for(var r=rMin+1;r<=rMax;r++){
+   sh.data[cellId(r,c)]=topVal;
+  }
+ }
+ saveState();renderGrid();
+ $('status').textContent=TR('تمت التعبئة للأسفل ✓','Filled down ✓');
+});
+
+$('dec2Btn').addEventListener('click',function(){
+ var sh=curSheet();
+ var rMin=Math.min(active.r,anchor.r),rMax=Math.max(active.r,anchor.r);
+ var cMin=Math.min(active.c,anchor.c),cMax=Math.max(active.c,anchor.c);
+ pushUndo();
+ for(var r=rMin;r<=rMax;r++){
+  for(var c=cMin;c<=cMax;c++){
+   var k=cellId(r,c);
+   var n=normNum(evalCell(sh,sh.data[k]||'',new Set([k])));
+   if(n!==null)sh.data[k]=String(Math.round(n*100)/100);
+  }
+ }
+ saveState();renderGrid();
+ $('status').textContent=TR('تم التقريب إلى منزلتين عشريتين ✓','Rounded to 2 decimals ✓');
+});
 
 function renderGrid(){
  var sh=curSheet(),head=$('sheetHead'),body=$('sheetBody');
@@ -450,17 +606,23 @@ function renderGrid(){
     if(qLower&&(raw.toLowerCase().indexOf(qLower)!==-1||String(disp).toLowerCase().indexOf(qLower)!==-1))td.classList.add('hit-cell');
 
     inp.addEventListener('mousedown',function(ev){
-     if(ev.shiftKey){
+     if(ev.shiftKey||rangeMode){
       anchor={r:rr,c:cc};
       updateRangeStats();
       renderGrid();
      }
     });
     inp.addEventListener('focus',function(){
-     active={r:rr,c:cc};
-     if(!window.__shiftRange){anchor={r:rr,c:cc}}
-     $('activeRef').textContent=key;
-     $('fxInput').value=sh.data[key]||'';
+     if(rangeMode){
+      anchor={r:rr,c:cc};
+      rangeMode=false;
+      $('rangeModeBtn').classList.remove('toggled');
+     }else{
+      active={r:rr,c:cc};
+      anchor={r:rr,c:cc};
+     }
+     $('activeRef').textContent=cellId(active.r,active.c);
+     $('fxInput').value=sh.data[cellId(active.r,active.c)]||'';
      inp.value=sh.data[key]||'';
      inp.classList.remove('num');
      updateRangeStats();
@@ -481,15 +643,15 @@ function renderGrid(){
      if(ev.key==='Enter'){
       ev.preventDefault();
       if(sh.data[key]!==beforeVal){pushUndo();beforeVal=sh.data[key]}
-      saveState();focusCell(rr+1,cc);
+      saveState();focusCell(rr+1,cc,false);
      }else if(ev.key==='ArrowDown'&&!ev.altKey){
-      ev.preventDefault();saveState();focusCell(rr+1,cc);
+      ev.preventDefault();saveState();focusCell(rr+1,cc,ev.shiftKey);
      }else if(ev.key==='ArrowUp'&&!ev.altKey){
-      ev.preventDefault();saveState();focusCell(rr-1,cc);
+      ev.preventDefault();saveState();focusCell(rr-1,cc,ev.shiftKey);
      }else if(ev.key==='ArrowRight'&&!ev.altKey&&(inp.selectionStart===inp.value.length||!inp.value)){
-      ev.preventDefault();saveState();focusCell(rr,document.documentElement.dir==='rtl'?cc-1:cc+1);
+      ev.preventDefault();saveState();focusCell(rr,document.documentElement.dir==='rtl'?cc-1:cc+1,ev.shiftKey);
      }else if(ev.key==='ArrowLeft'&&!ev.altKey&&(inp.selectionStart===0||!inp.value)){
-      ev.preventDefault();saveState();focusCell(rr,document.documentElement.dir==='rtl'?cc+1:cc-1);
+      ev.preventDefault();saveState();focusCell(rr,document.documentElement.dir==='rtl'?cc+1:cc-1,ev.shiftKey);
      }
     });
     td.appendChild(inp);tr.appendChild(td);
@@ -504,7 +666,6 @@ function renderGrid(){
 }
 function renderAll(){renderTabs();renderGrid()}
 
-/* Formula bar */
 var fxBefore='';
 $('fxInput').addEventListener('focus',function(){fxBefore=curSheet().data[cellId(active.r,active.c)]||''});
 $('fxInput').addEventListener('input',function(){
@@ -525,7 +686,6 @@ $('fxInput').addEventListener('keydown',function(ev){
 $('bookName').addEventListener('input',saveState);
 $('searchBox').addEventListener('input',function(){searchTerm=$('searchBox').value;renderGrid()});
 
-/* Row & Column operations */
 function shiftDataRows(sh,fromRow,delta){
  var nextData={},nextStyles={};
  Object.keys(sh.data).forEach(function(k){
@@ -577,7 +737,6 @@ $('delColBtn').addEventListener('click',function(){
 });
 $('hdrRowBtn').addEventListener('click',function(){pushUndo();var s=curSheet();s.highlightFirstRow=!s.highlightFirstRow;saveState();renderGrid()});
 
-/* Cell styles */
 function applyStyleToRange(patch){
  pushUndo();
  var sh=curSheet();
@@ -596,7 +755,6 @@ $('applyFgBtn').addEventListener('click',function(){applyStyleToRange({fg:$('fgP
 $('applyBgBtn').addEventListener('click',function(){applyStyleToRange({bg:$('bgPick').value})});
 $('clearFmtBtn').addEventListener('click',function(){applyStyleToRange(null)});
 
-/* Column sort */
 function sortByActiveCol(asc){
  pushUndo();
  var sh=curSheet(),startR=sh.highlightFirstRow?1:0,colIdx=active.c;
@@ -639,7 +797,6 @@ function sortByActiveCol(asc){
 $('sortAscBtn').addEventListener('click',function(){sortByActiveCol(true)});
 $('sortDescBtn').addEventListener('click',function(){sortByActiveCol(false)});
 
-/* Matrix extraction */
 function getEvaluatedMatrix(sh){
  var out=[];
  for(var r=0;r<sh.rows;r++){
@@ -657,7 +814,6 @@ function getEvaluatedMatrix(sh){
  return out.map(function(r){return r.slice(0,maxC)});
 }
 
-/* CSV import/export */
 function csvEscape(v){
  var s=String(v==null?'':v);
  return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
@@ -710,7 +866,6 @@ $('importCsvInput').addEventListener('change',function(e){
  rd.readAsText(f,'utf-8');e.target.value='';
 });
 
-/* JSON backup & restore */
 $('exportJsonBtn').addEventListener('click',function(){
  saveState();
  var blob=new Blob([JSON.stringify(bookState,null,2)],{type:'application/json;charset=utf-8'});
@@ -740,7 +895,6 @@ $('importJsonInput').addEventListener('change',function(e){
  rd.readAsText(f,'utf-8');e.target.value='';
 });
 
-/* Multi-sheet XLSX ZIP builder */
 var CRC_TAB=(function(){
  var t=new Uint32Array(256);
  for(var i=0;i<256;i++){var c=i;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}
@@ -829,7 +983,6 @@ $('exportXlsxBtn').addEventListener('click',function(){
  $('status').textContent=TR('تم تصدير .xlsx ('+bookState.sheets.length+' ورقة) ✓','Exported .xlsx ('+bookState.sheets.length+' sheets) ✓');
 });
 
-/* Copy for Writing editor */
 $('copyMdBtn').addEventListener('click',function(){
  var m=getEvaluatedMatrix(curSheet());
  if(!m.length)return;
@@ -848,7 +1001,6 @@ $('copyMdBtn').addEventListener('click',function(){
  }
 });
 
-/* Reset current sheet with double-tap guard */
 function disarmReset(){
  resetArmed=false;
  if(resetTimer){clearTimeout(resetTimer);resetTimer=null}
@@ -880,6 +1032,14 @@ function applyUiLang(){
  $('bookName').placeholder=TR('اسم ملف الجداول','Workbook name');
  $('undoBtn').textContent=TR('↶ تراجع','↶ Undo');
  $('redoBtn').textContent=TR('↷ إعادة','↷ Redo');
+ $('rangeModeBtn').textContent=TR('◫ تحديد نطاق','◫ Select range');
+ $('copyRangeBtn').textContent=TR('نسخ النطاق','Copy range');
+ $('pasteRangeBtn').textContent=TR('لصق','Paste');
+ $('fillDownBtn').textContent=TR('تعبئة للأسفل','Fill down');
+ $('exportXlsxBtn').textContent='⬇ .xlsx';
+ $('exportCsvBtn').textContent='⬇ .csv';
+ $('copyMdBtn').textContent=TR('نسخ للنص','Copy for Text');
+ $('moreToolsSum').textContent=TR('⚙ أدوات إضافية (صفوف/أعمدة، ألوان، فرز، بحث، ملفات)','⚙ More tools (rows/cols, colors, sort, search, files)');
  $('addRowBtn').textContent=TR('+ صف','+ Row');
  $('addColBtn').textContent=TR('+ عمود','+ Col');
  $('insRowBtn').textContent=TR('إدراج صف هنا','Insert row');
@@ -887,24 +1047,22 @@ function applyUiLang(){
  $('delRowBtn').textContent=TR('- صف','- Row');
  $('delColBtn').textContent=TR('- عمود','- Col');
  $('hdrRowBtn').textContent=TR('تظليل الصف الأول','Shade 1st row');
- $('fmtLbl').textContent=TR('تنسيق الخلية:','Cell style:');
+ $('dec2Btn').textContent=TR('تقريب 0.00','Round 0.00');
+ $('fmtLbl').textContent=TR('تنسيق:','Style:');
  $('applyFgBtn').textContent=TR('لون نص','Text color');
  $('applyBgBtn').textContent=TR('لون خلفية','Fill color');
- $('clearFmtBtn').textContent=TR('مسح تنسيق الخلية','Clear style');
+ $('clearFmtBtn').textContent=TR('مسح التنسيق','Clear style');
  $('sortAscBtn').textContent=TR('فرز ↑','Sort ↑');
  $('sortDescBtn').textContent=TR('فرز ↓','Sort ↓');
  $('searchBox').placeholder=TR('بحث في الخلايا...','Search cells...');
- $('exportXlsxBtn').textContent=TR('⬇ تصدير .xlsx','⬇ Export .xlsx');
- $('exportCsvBtn').textContent=TR('⬇ تصدير .csv','⬇ Export .csv');
  $('importCsvInput').previousElementSibling.textContent=TR('⬆ استيراد .csv','⬆ Import .csv');
  $('exportJsonBtn').textContent=TR('⬇ حفظ .json','⬇ Save .json');
  $('importJsonInput').previousElementSibling.textContent=TR('⬆ فتح .json','⬆ Open .json');
- $('copyMdBtn').textContent=TR('نسخ للنص','Copy for Text');
  if(!resetArmed)$('resetBtn').textContent=TR('تفريغ الورقة','Clear sheet');
- $('fxInput').placeholder=TR('اكتب قيمة أو معادلة مثل: =SUM(A2:A6) أو =AVERAGE(B2:B6) أو =IF(A2>50,"ناجح","مؤجل")','Enter a value or formula like: =SUM(A2:A6), =AVERAGE(B2:B6), or =IF(A2>50,"Pass","Fail")');
+ $('fxInput').placeholder='=SUM(A2:A6), =AVERAGE(B2:B6), =IF(A2>50,"OK","NO")';
  $('helpHint').innerHTML=TR(
-  'الصيغ: <code>=SUM(A1:A5)</code>، <code>=AVERAGE(A1:A5)</code>، <code>=COUNT(A1:A5)</code>، <code>=MIN(A1:A5)</code>، <code>=MAX(A1:A5)</code>، <code>=ROUND(A1,2)</code>، <code>=ABS(A1)</code>، <code>=IF(A1&gt;10,"نعم","لا")</code>، أو حساب مباشر مثل <code>=(A1+B1)*0.15</code>. اضغط <code>Shift</code> + نقرة لتحديد نطاق خلايا وحسابه فوراً.',
-  'Formulas: <code>=SUM(A1:A5)</code>, <code>=AVERAGE(A1:A5)</code>, <code>=COUNT(A1:A5)</code>, <code>=MIN(A1:A5)</code>, <code>=MAX(A1:A5)</code>, <code>=ROUND(A1,2)</code>, <code>=ABS(A1)</code>, <code>=IF(A1&gt;10,"Yes","No")</code>, or direct math like <code>=(A1+B1)*0.15</code>. Hold <code>Shift</code> + click to select a range and calculate live.'
+  'الصيغ: <code>=SUM(A1:A5)</code>، <code>=AVERAGE(A1:A5)</code>، <code>=MEDIAN(A1:A5)</code>، <code>=COUNT(A1:A5)</code>، <code>=MIN(A1:A5)</code>، <code>=MAX(A1:A5)</code>، <code>=SUMIF(A1:A5,"&gt;10",B1:B5)</code>، <code>=COUNTIF(A1:A5,"&gt;50")</code>، <code>=ROUND(A1,2)</code>، <code>=ABS(A1)</code>، <code>=POWER(A1,2)</code>، <code>=IF(A1&gt;10,"نعم","لا")</code>، أو حساب مباشر مثل <code>=(A1+B1)*0.15</code>.',
+  'Formulas: <code>=SUM(A1:A5)</code>, <code>=AVERAGE(A1:A5)</code>, <code>=MEDIAN(A1:A5)</code>, <code>=COUNT(A1:A5)</code>, <code>=MIN(A1:A5)</code>, <code>=MAX(A1:A5)</code>, <code>=SUMIF(A1:A5,"&gt;10",B1:B5)</code>, <code>=COUNTIF(A1:A5,"&gt;50")</code>, <code>=ROUND(A1,2)</code>, <code>=ABS(A1)</code>, <code>=POWER(A1,2)</code>, <code>=IF(A1&gt;10,"Yes","No")</code>, or direct math like <code>=(A1+B1)*0.15</code>.'
  );
  syncUndoButtons();
  renderAll();
