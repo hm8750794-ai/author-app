@@ -43,19 +43,13 @@ button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
 #status{font-size:.85rem;margin-top:8px;min-height:1.2em;color:var(--gold2)}
 .hint{font-size:.75rem;opacity:.65;margin-top:6px;line-height:1.6}
 
-/* Home launcher screen + faint book open + cards emerging from center of book */
+/* Home launcher screen + cards emerging smoothly with golden glow */
 #homeScreen{position:relative;overflow:hidden;min-height:calc(100vh - 28px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);border-radius:18px;padding:18px 16px 22px;background:radial-gradient(circle at 50% 24%,rgba(212,175,55,.11),transparent 62%),linear-gradient(180deg,#110f0c 0%,#0a0a0a 100%)}
 #homeScreen[hidden]{display:none}
 .home-bg-layer{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:0}
 .home-bg-word{font-size:clamp(4.4rem,20vw,9.2rem);font-weight:800;letter-spacing:.04em;line-height:1;color:rgba(212,175,55,.045);user-select:none;text-align:center;white-space:nowrap}
 .home-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(212,175,55,.18)}
 .home-center{position:relative;z-index:1;margin:auto 0;padding:12px 0;display:flex;flex-direction:column;align-items:center}
-
-/* Faint book from icon (without app icon square/frame) opening smoothly */
-.book-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:14px}
-.book-faint-wrap{position:relative;width:112px;height:86px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;opacity:.42;mix-blend-mode:lighten;mask-image:radial-gradient(ellipse 76% 72% at 50% 50%,#000 58%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 76% 72% at 50% 50%,#000 58%,transparent 100%)}
-.book-faint-img{width:176px;height:176px;max-width:none;object-fit:contain;transform:scale(1.48) translateY(2px);filter:contrast(1.35) saturate(1.1) brightness(1.05)}
-.book-center-light{position:absolute;left:50%;top:50%;width:120px;height:70px;transform:translate(-50%,-50%) scale(.35);border-radius:999px;background:radial-gradient(circle,rgba(241,215,122,.45) 0%,rgba(212,175,55,.14) 55%,transparent 80%);opacity:0;pointer-events:none}
 
 .home-sub{text-align:center;font-size:.88rem;color:var(--gold2);opacity:.88;margin-bottom:16px}
 .mode-stack{position:relative;width:100%;max-width:440px;display:grid;grid-template-columns:1fr;gap:14px}
@@ -67,34 +61,21 @@ button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
 .mode-desc{font-size:.75rem;opacity:.76;line-height:1.45}
 .home-foot{position:relative;z-index:1;text-align:center;font-size:.74rem;opacity:.62;padding-top:10px}
 
-/* Book opens smoothly first, then cards emerge from book center to their exact current size */
-#homeScreen.anim-run .book-faint-wrap{animation:faintBookOpen .68s cubic-bezier(.22,1,.36,1) both}
-#homeScreen.anim-run .book-center-light{animation:centerGlowPulse .85s ease-out .14s both}
-#homeScreen.anim-run .home-sub{animation:subFadeUp .45s cubic-bezier(.22,1,.36,1) .24s both}
-#homeScreen.anim-run .mode-card.emerge-1{animation:cardOutFromBookTop .62s cubic-bezier(.22,1,.36,1) .28s both,cardGoldGlow .9s ease-out .3s both}
-#homeScreen.anim-run .mode-card.emerge-2{animation:cardOutFromBookBottom .62s cubic-bezier(.22,1,.36,1) .35s both,cardGoldGlow .9s ease-out .37s both}
+#homeScreen.anim-run .home-sub{animation:subFadeUp .45s cubic-bezier(.22,1,.36,1) .04s both}
+#homeScreen.anim-run .mode-card.emerge-1{animation:cardEmergeTop .62s cubic-bezier(.22,1,.36,1) .08s both,cardGoldGlow .9s ease-out .1s both}
+#homeScreen.anim-run .mode-card.emerge-2{animation:cardEmergeBottom .62s cubic-bezier(.22,1,.36,1) .15s both,cardGoldGlow .9s ease-out .17s both}
 
-@keyframes faintBookOpen{
- 0%{opacity:.08;transform:scaleX(.36) scaleY(.86)}
- 55%{opacity:.46;transform:scaleX(1.06) scaleY(1.03)}
- 100%{opacity:.42;transform:scaleX(1) scaleY(1)}
-}
-@keyframes centerGlowPulse{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}
- 45%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
- 100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}
-}
 @keyframes subFadeUp{
  0%{opacity:0;transform:translateY(8px)}
  100%{opacity:.88;transform:translateY(0)}
 }
-@keyframes cardOutFromBookTop{
- 0%{opacity:0;transform:translateY(92px) scale(.32)}
+@keyframes cardEmergeTop{
+ 0%{opacity:0;transform:translateY(48px) scale(.42)}
  65%{opacity:1}
  100%{opacity:1;transform:translateY(0) scale(1)}
 }
-@keyframes cardOutFromBookBottom{
- 0%{opacity:0;transform:translateY(-92px) scale(.32)}
+@keyframes cardEmergeBottom{
+ 0%{opacity:0;transform:translateY(-48px) scale(.42)}
  65%{opacity:1}
  100%{opacity:1;transform:translateY(0) scale(1)}
 }
@@ -105,8 +86,6 @@ button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
 }
 
 @media (prefers-reduced-motion:reduce){
- #homeScreen.anim-run .book-faint-wrap,
- #homeScreen.anim-run .book-center-light,
  #homeScreen.anim-run .home-sub,
  #homeScreen.anim-run .mode-card.emerge-1,
  #homeScreen.anim-run .mode-card.emerge-2{animation:none!important}
@@ -252,13 +231,6 @@ html,body{background:#fff!important;margin:0;padding:0}
   </div>
 
   <div class="home-center">
-    <div class="book-stage" aria-hidden="true">
-      <div class="book-faint-wrap">
-        <img src="icon.png" alt="" class="book-faint-img">
-      </div>
-      <div class="book-center-light"></div>
-    </div>
-
     <div class="home-sub" id="homeSub">اختر نوع العمل الذي تريد البدء به</div>
 
     <div class="mode-stack">
