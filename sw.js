@@ -24,10 +24,10 @@ self.addEventListener("activate", function (e) {
 
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
-
-  if (e.request.mode === "navigate") {
-    e.respondWith(
-      fetch(e.request).then(function (resp) {
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(function (r) {
+      if (r) return r;
+      return fetch(e.request).then(function (resp) {
         if (resp && resp.status === 200 && resp.type === "basic") {
           var copy = resp.clone();
           caches.open(C).then(function (c) { c.put(e.request, copy); });
@@ -39,20 +39,6 @@ self.addEventListener("fetch", function (e) {
           return caches.match("sheets.html") || caches.match("./sheets.html");
         }
         return caches.match("index.html") || caches.match("./index.html");
-      })
-    );
-    return;
-  }
-
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(function (r) {
-      if (r) return r;
-      return fetch(e.request).then(function (resp) {
-        if (resp && resp.status === 200 && resp.type === "basic") {
-          var copy = resp.clone();
-          caches.open(C).then(function (c) { c.put(e.request, copy); });
-        }
-        return resp;
       });
     })
   );
