@@ -505,7 +505,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok" type="button">تم ✓ تنزيل PDF</button><button id="edit" type="button" class="alt">تعديل</button><button id="prt" type="button" class="alt">طباعة (احتياط)</button></div>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=65").catch(function(){});</script>
+<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=67").catch(function(){});</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
@@ -640,7 +640,34 @@ function isNativeCap(){
  if(typeof cap.isNativePlatform==='function'){
   try{return !!cap.isNativePlatform()}catch(e){}
  }
- return !!(cap.Plugins&&(cap.Plugins.Filesystem||cap.Plugins.Share));
+ return !!(cap.Plugins&&(cap.Plugins.Filesystem||cap.Plugins.Share||cap.Plugins.App));
+}
+function initNativeChrome(){
+ if(!isNativeCap())return;
+ var sp=getCapPlugin('SplashScreen');
+ if(sp&&typeof sp.hide==='function'){
+  try{sp.hide()}catch(e){}
+ }
+ var st=getCapPlugin('StatusBar');
+ if(st){
+  try{if(typeof st.setBackgroundColor==='function')st.setBackgroundColor({color:'#0a0a0a'})}catch(e){}
+  try{if(typeof st.setStyle==='function')st.setStyle({style:'DARK'})}catch(e){}
+ }
+ var appPlugin=getCapPlugin('App');
+ if(appPlugin&&typeof appPlugin.addListener==='function'){
+  try{
+   appPlugin.addListener('backButton',function(ev){
+    if(!$('deck').hidden){closeSlides();return}
+    if(!$('tblModal').hidden){$('tblModal').hidden=true;return}
+    if(!$('inspBar').hidden){clearSel();return}
+    if(!$('histCard').hidden){$('histCard').hidden=true;return}
+    if(!$('editorScreen').hidden){setScreen('home');return}
+    if(ev&&ev.canGoBack===false&&typeof appPlugin.exitApp==='function'){
+     try{appPlugin.exitApp()}catch(e){}
+    }
+   });
+  }catch(e){}
+ }
 }
 function blobToBase64(blob){
  return new Promise(function(res,rej){
@@ -660,6 +687,16 @@ function triggerBrowserDownload(blob,filename){
  a.href=url;a.download=filename;
  document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);
+}
+function formatExportMessage(res,sizeMb,kindLabel){
+ var sz=sizeMb?(' ('+sizeMb+' '+TR('ميغا','MB')+')'):'';
+ if(res.mode==='shared'){
+  return TR('تم تجهيز ومشاركة '+kindLabel+' ✓','Prepared & shared '+kindLabel+' ✓')+sz+' — '+res.name;
+ }
+ if(res.mode==='saved'){
+  return TR('تم حفظ '+kindLabel+' في مجلد التطبيق الداخلي ✓','Saved '+kindLabel+' in internal app storage ✓')+sz+' — '+res.name;
+ }
+ return TR('تم تنزيل '+kindLabel+' ✓','Downloaded '+kindLabel+' ✓')+sz;
 }
 async function saveOrShareBlob(blob,filename,mimeType){
  var fs=getCapPlugin('Filesystem');
@@ -2003,8 +2040,9 @@ $('pptxBtn').addEventListener('click',async function(){
  SLIDES=makeSlides();
  var c=cfg(),blob=makePptxBlob(SLIDES,c);
  var fn=(c.title||'presentation')+'.pptx';
+ var sizeMb=(blob.size/1048576).toFixed(2);
  var res=await saveOrShareBlob(blob,fn,'application/vnd.openxmlformats-officedocument.presentationml.presentation');
- $('status').textContent=res.mode==='browser'?TR('تم تنزيل ملف .pptx ✓','Downloaded .pptx ✓'):TR('تم تجهيز ومشاركة ملف .pptx ✓','Prepared & shared .pptx ✓');
+ $('status').textContent=formatExportMessage(res,sizeMb,'.pptx');
 });
 document.addEventListener('keydown',function(e){
  if($('deck').hidden)return;
@@ -2035,8 +2073,9 @@ $('prt').addEventListener('click',async function(){
  $('bmsg').textContent=TR('جارٍ تجهيز PDF للمشاركة/الطباعة...','Preparing PDF for share/print...');
  try{
   var blob=await makePdf(c,function(i,N){$('bmsg').textContent=TR('جارٍ تجهيز PDF: صفحة ','Preparing PDF: page ')+i+TR(' من ',' of ')+N+'...'}) ;
-  await saveOrShareBlob(blob,(c.title||'book')+'.pdf','application/pdf');
-  $('bmsg').textContent=TR('تم تجهيز ملف PDF ومشاركته ✓','PDF ready & shared ✓');
+  var sizeMb=(blob.size/1048576).toFixed(1);
+  var res=await saveOrShareBlob(blob,(c.title||'book')+'.pdf','application/pdf');
+  $('bmsg').textContent=formatExportMessage(res,sizeMb,'PDF');
  }catch(e){
   try{window.print()}catch(e2){}
  }
@@ -2085,12 +2124,9 @@ $('ok').addEventListener('click',async function(){
  try{
   var blob=await makePdf(c,function(i,N){$('bmsg').textContent=TR('جارٍ تجهيز PDF: صفحة ',"Preparing PDF: page ")+i+TR(' من '," of ")+N+'...'});
   var fn=(c.title||'book')+'.pdf';
+  var sizeMb=(blob.size/1048576).toFixed(1);
   var res=await saveOrShareBlob(blob,fn,'application/pdf');
-  if(res.mode==='browser'){
-   $('bmsg').textContent=TR('تم التنزيل ✓ (',"Downloaded ✓ (")+(blob.size/1048576).toFixed(1)+TR(' ميغا). تلقاه بمجلد التنزيلات.'," MB). Find it in your Downloads folder.");
-  }else{
-   $('bmsg').textContent=TR('تم حفظ ومشاركة PDF ✓ (',"Saved & shared PDF ✓ (")+(blob.size/1048576).toFixed(1)+TR(' ميغا) — ', ' MB) — ')+res.name;
-  }
+  $('bmsg').textContent=formatExportMessage(res,sizeMb,'PDF');
  }catch(e){$('bmsg').textContent=TR('تعذر التنزيل المباشر (قد يمنع المتصفح استخراج الصور). استخدم زر «طباعة».',"Direct download failed (the browser may block image extraction). Use the “Print” button.")}
  b.disabled=false});
 $('clr').addEventListener('click',function(){
@@ -2240,6 +2276,7 @@ window.addEventListener('storage',function(e){
  }
 });
 
+initNativeChrome();
 var params=new URLSearchParams(location.search||'');
 setScreen(params.get('mode')==='editor'?'editor':'home');
 loadDraft();
