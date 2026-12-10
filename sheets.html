@@ -325,21 +325,21 @@ async function saveOrShareBlob(blob,filename,mimeType){
   var base64=await blobToBase64(blob);
   var safeName=String(filename||'sheet').replace(/[\\/:*?"<>|]+/g,'_');
   var dirs=['DOCUMENTS','CACHE','DATA'];
-  var written=null;
+  var written=null,usedDir='';
   for(var i=0;i<dirs.length;i++){
    try{
     written=await fs.writeFile({path:safeName,data:base64,directory:dirs[i],recursive:true});
-    if(written&&written.uri)break;
+    if(written&&written.uri){usedDir=dirs[i];break}
    }catch(e){written=null}
   }
   if(written&&written.uri){
    if(sh&&typeof sh.share==='function'){
     try{
      await sh.share({title:safeName,text:safeName,url:written.uri,dialogTitle:safeName});
-     return {mode:'shared',uri:written.uri,name:safeName};
+     return {mode:'shared',uri:written.uri,dir:usedDir,name:safeName};
     }catch(e){}
    }
-   return {mode:'saved',uri:written.uri,name:safeName};
+   return {mode:'saved',uri:written.uri,dir:usedDir,name:safeName};
   }
  }
  if(isNativeCap()&&navigator.share&&typeof File==='function'){
@@ -353,6 +353,28 @@ async function saveOrShareBlob(blob,filename,mimeType){
  }
  triggerBrowserDownload(blob,filename);
  return {mode:'browser',name:filename};
+}
+function formatSaveStatus(res,ext){
+ if(res.mode==='shared')return TR('تم تجهيز ومشاركة ملف '+ext+' ✓','Prepared & shared '+ext+' ✓');
+ if(res.mode==='saved'){
+  return res.dir==='DOCUMENTS'
+   ?TR('تم حفظ ملف '+ext+' في المستندات ✓','Saved '+ext+' to Documents ✓')
+   :TR('تم حفظ ملف '+ext+' في ذاكرة التطبيق ✓','Saved '+ext+' in app storage ✓');
+ }
+ return TR('تم تنزيل ملف '+ext+' ✓','Downloaded '+ext+' ✓');
+}
+
+function setupAndroidBackHandler(){
+ var appPlugin=getCapPlugin('App');
+ if(!appPlugin||typeof appPlugin.addListener!=='function')return;
+ try{
+  appPlugin.addListener('backButton',function(){
+   if(!$('promptModal').hidden){closePromptModal();return}
+   if(!$('helpModal').hidden){$('helpModal').hidden=true;return}
+   if(!$('histPanel').hidden){$('histPanel').hidden=true;return}
+   window.location.href='index.html?lang='+encodeURIComponent(LANG);
+  });
+ }catch(e){}
 }
 
 function openIdb(){
@@ -1366,7 +1388,13 @@ $('fillDownBtn').addEventListener('click',function(){
  pushUndo(prev);saveDraft();saveHist(false);renderGrid();
  $('status').textContent=TR('تمت التعبئة للأسفل ✓','Filled down ✓');
 });
-$('printSheetBtn').addEventListener('click',function(){window.print()});
+$('printSheetBtn').addEventListener('click',async function(){
+ if(isNativeCap()||typeof window.print!=='function'){
+  await exportWorkbookXlsx(true);
+  return;
+ }
+ window.print();
+});
 
 $('smartArrangeBtn').addEventListener('click',smartArrange);
 $('freezeBtn').addEventListener('click',function(){
@@ -1507,7 +1535,7 @@ $('csvBtn').addEventListener('click',async function(){
  var blob=new Blob(['\uFEFF'+lines],{type:'text/csv;charset=utf-8'});
  var fname=(STATE.name||curSheet().name||'sheet')+'.csv';
  var res=await saveOrShareBlob(blob,fname,'text/csv;charset=utf-8');
- $('status').textContent=res.mode==='browser'?TR('تم تنزيل ملف .csv ✓','Downloaded .csv ✓'):TR('تم حفظ ومشاركة ملف .csv ✓','Saved & shared .csv ✓');
+ $('status').textContent=formatSaveStatus(res,'.csv');
 });
 $('copyTextBtn').addEventListener('click',function(){
  var mat=getSheetMatrix(curSheet());
@@ -1550,7 +1578,7 @@ function makeZip(files){
  return new Blob(parts.concat(cd,[eocd]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 function xEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-$('xlsxBtn').addEventListener('click',async function(){
+async function exportWorkbookXlsx(forPrint){
  var entries=[];
  var sheetTags=[],wbRels=[],ctSheets=[];
  STATE.sheets.forEach(function(sh,si){
@@ -1588,8 +1616,13 @@ $('xlsxBtn').addEventListener('click',async function(){
  var zip=makeZip(baseFiles.concat(entries));
  var fname=(STATE.name||'workbook')+'.xlsx';
  var res=await saveOrShareBlob(zip,fname,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
- $('status').textContent=res.mode==='browser'?TR('تم تنزيل ملف .xlsx بجميع الأوراق والمعادلات ✓','Downloaded .xlsx with all sheets & formulas ✓'):TR('تم حفظ ومشاركة ملف .xlsx ✓','Saved & shared .xlsx ✓');
-});
+ if(forPrint){
+  $('status').textContent=TR('تم تجهيز الجدول للمشاركة والطباعة (.xlsx) ✓','Prepared sheet to share & print (.xlsx) ✓');
+ }else{
+  $('status').textContent=formatSaveStatus(res,'.xlsx');
+ }
+}
+$('xlsxBtn').addEventListener('click',function(){exportWorkbookXlsx(false)});
 
 function parseCsvLines(text){
  var rows=[],row=[],cur='',inQ=false;
@@ -1798,6 +1831,7 @@ var loadedFromLs=false;
 try{loadedFromLs=applyParsedState(localStorage.getItem(DKEY))}catch(e){}
 applyLang();
 renderAll();
+setupAndroidBackHandler();
 idbGet(DKEY).then(function(dbRaw){
  if(dbRaw&&!loadedFromLs&&applyParsedState(dbRaw)){
   applyLang();
