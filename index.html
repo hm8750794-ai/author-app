@@ -469,7 +469,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok" type="button">تم ✓ تنزيل PDF</button><button id="edit" type="button" class="alt">تعديل</button><button id="prt" type="button" class="alt">طباعة (احتياط)</button></div>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=59").catch(function(){});</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
@@ -1283,7 +1283,7 @@ function makePptxBlob(slides,c){
       else if(b.bType==='break')pLines.push(b.deco);
      });
      var pXml=pLines.map(function(ln){return '<a:p><a:pPr algn="'+align+'" rtl="'+(rtl?1:0)+'"/><a:r><a:rPr lang="'+(rtl?'ar-IQ':'en-US')+'" sz="2000"><a:solidFill><a:srgbClr val="EADFC3"/></a:solidFill></a:rPr><a:t>'+xmlEsc(ln)+'</a:t></a:r></a:p>'}).join('')||'<a:p/>';
-     bodyXml+='<p:sp><p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="700000" y="1450000"/><a:ext cx="10792800" cy="4800000"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>'+pXml+'</a:txBody></p:sp>';
+     bodyXml+='<p:sp><p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="700000" y="1450000"/><a:ext cx="10792800" cy="4800000"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>'+pXml+'</p:txBody></p:sp>';
     }
    }else{
     var txtVal=sl.cap||sl.text||'';
