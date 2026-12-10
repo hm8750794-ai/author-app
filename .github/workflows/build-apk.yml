@@ -40,6 +40,22 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Set app display name to Author
+        run: |
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          strings_path = Path("android/app/src/main/res/values/strings.xml")
+          if strings_path.exists():
+              tree = ET.parse(strings_path)
+              root = tree.getroot()
+              for elem in root.findall("string"):
+                  if elem.attrib.get("name") == "app_name":
+                      elem.text = "Author"
+              tree.write(strings_path, encoding="utf-8", xml_declaration=True)
+          EOF
+
       - name: Generate crisp mipmap icons from icon.png
         run: |
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
