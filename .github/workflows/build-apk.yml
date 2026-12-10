@@ -40,8 +40,10 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Copy icon.png to mipmap folders
+      - name: Apply icon.png without resource conflicts
         run: |
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           for d in android/app/src/main/res/mipmap-*; do
             cp icon.png "$d/ic_launcher.png"
             cp icon.png "$d/ic_launcher_round.png"
