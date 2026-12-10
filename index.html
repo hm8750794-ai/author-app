@@ -238,7 +238,7 @@ html,body{background:#fff!important;margin:0;padding:0}
         <div class="mode-ico">✎</div>
         <div class="mode-title" id="modeWritingTitle">تحرير نصوص</div>
         <div class="mode-en">Writing Studio</div>
-        <div class="mode-desc" id="modeWritingDesc">ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض الشرائح</div>
+        <div class="mode-desc" id="modeWritingDesc">ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض تقديمية / شرائح</div>
       </button>
 
       <a href="sheets.html" id="openSheetsLink" style="text-decoration:none;display:flex">
@@ -360,7 +360,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div id="wclist" class="row"></div>
 <div id="ilist" class="row"></div>
 <div class="hint">اضغط على علامة التعديل الصغيرة (✎) بجانب أي صورة أو جدول لتفعيل سحبه وتغيير حجمه وموضعه بدون أن يتحرك بالخطأ أثناء التصفح، أو انقر مرتين على أي فقرة لتعديلها داخل الورقة.</div>
-<div class="hint">ضع المؤشر بالنص ثم اختر الصورة أو «+ جدول» أو «+ صفحة جديدة». كل صفحة تُبنى في المعاينة تتحول مباشرة إلى شريحة مستقلة في وضع PowerPoint / Slides.</div>
+<div class="hint">ضع المؤشر بالنص ثم اختر الصورة أو «+ جدول» أو «+ صفحة جديدة». كل صفحة تُبنى في المعاينة تتحول مباشرة إلى شريحة مستقلة في وضع عروض تقديمية / شرائح.</div>
 <div class="hint">حدد كلمة ثم اضغط «ثبّت لون الكلمة» فتتلون بكل مكان تظهر فيه تلقائياً.</div>
 <div class="hint">صيغ الكتابة: ## عنوان فرعي ، ### عنوان أصغر ، • نقطة ، 1. بند مرقم ، | خانة | خانة | للجدول ، [page] أو === لفتح صفحة جديدة ، [[^نص الهامش]] لهامش سفلي ، [[img:1|وصف الصورة]] لوصف الصورة.</div>
 <div class="hint">أو افتح ملفاً نصياً: <label class="fbtn" for="file">اختيار ملف</label><input type="file" id="file" accept=".txt,.md,text/plain" hidden><span class="fname" id="fname">لم يتم اختيار ملف</span></div>
@@ -408,7 +408,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 <label class="chk"><input type="checkbox" id="endorn"> زخرفة ختامية بنهاية كل فصل</label>
 <div class="row">
 <button id="go" type="button">ترتيب النصوص ومعاينتها</button>
-<button id="slidesBtn" type="button" class="alt">PowerPoint / Slides</button>
+<button id="slidesBtn" type="button" class="alt">عروض تقديمية / شرائح</button>
 <button id="pdf" type="button" class="alt">حفظ كـ PDF</button>
 <button id="clr" type="button" class="alt">مسح كل شي</button>
 </div>
@@ -469,7 +469,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok" type="button">تم ✓ تنزيل PDF</button><button id="edit" type="button" class="alt">تعديل</button><button id="prt" type="button" class="alt">طباعة (احتياط)</button></div>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=59").catch(function(){});</script>
+<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=60").catch(function(){});</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
@@ -499,7 +499,7 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "هوامش كتاب (الكعب بالجهة الداخلية)":"Book margins (gutter on the inside)",
 "كل فصل يبدأ بصفحة يمنى فقط (معيار الطباعة الفاخرة)":"Every chapter starts on a right-hand page (premium print standard)",
 "تجاهل الأسطر الفارغة المتكررة":"Ignore repeated blank lines","ترتيب النصوص ومعاينتها":"Arrange & preview texts",
-"PowerPoint / Slides":"PowerPoint / Slides","حفظ كـ PDF":"Save as PDF","مسح كل شي":"Clear everything","تأكيد المسح؟ ✓":"Confirm clear? ✓",
+"عروض تقديمية / شرائح":"Slides / Presentation","حفظ كـ PDF":"Save as PDF","مسح كل شي":"Clear everything","تأكيد المسح؟ ✓":"Confirm clear? ✓",
 "اضغط «حفظ كـ PDF» لإظهار المعاينة أدناه، ثم راجعها؛ وإذا كانت مناسبة اضغط «تم» ليُنزَّل الملف مباشرة بمقاس الصفحة الدقيق. يُعدّ زر «طباعة» خياراً احتياطياً إذا منع المتصفح التنزيل.":"Tap “Save as PDF” to show the preview below, review it, and if all is well tap “Done” to download the file at the exact page size. “Print” is a fallback if your browser blocks the download.",
 "راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.":"Review the book above. If all is well, tap “Done” to download the PDF.",
 "تم ✓ تنزيل PDF":"Done ✓ Download PDF","تعديل":"Edit","طباعة (احتياط)":"Print (fallback)","♜ Author | مؤلف":"♜ Author",
@@ -507,7 +507,7 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "صفحة وحدها":"Own page","لوّن المحدد":"Color selection","إطار الصفحة":"Page frame","بدون":"None","خط بسيط":"Simple line",
 "خط مزدوج":"Double line","حواف مدورة":"Rounded","زوايا":"Corner marks","زخرفة ماسية":"Diamond ornament",
 "لون زخرفة الصفحة":"Page frame color","تظليل عناوين الجداول":"Table header shading","+ جدول":"+ Table","+ صفحة جديدة":"+ New page",
-"ضع المؤشر بالنص ثم اختر الصورة أو «+ جدول» أو «+ صفحة جديدة». كل صفحة تُبنى في المعاينة تتحول مباشرة إلى شريحة مستقلة في وضع PowerPoint / Slides.":"Place the cursor in the text, then pick an image, “+ Table”, or “+ New page”. Every built preview page maps directly to one slide in PowerPoint / Slides mode.",
+"ضع المؤشر بالنص ثم اختر الصورة أو «+ جدول» أو «+ صفحة جديدة». كل صفحة تُبنى في المعاينة تتحول مباشرة إلى شريحة مستقلة في وضع عروض تقديمية / شرائح.":"Place the cursor in the text, then pick an image, “+ Table”, or “+ New page”. Every built preview page maps directly to one slide in Slides / Presentation mode.",
 "اضغط على علامة التعديل الصغيرة (✎) بجانب أي صورة أو جدول لتفعيل سحبه وتغيير حجمه وموضعه بدون أن يتحرك بالخطأ أثناء التصفح، أو انقر مرتين على أي فقرة لتعديلها داخل الورقة.":"Tap the small edit icon (✎) on any image or table to enable dragging, resizing, and positioning without accidental movement while scrolling, or double-click any paragraph to edit it on the page.",
 "الخط (عربي)":"Font (Arabic)","الخط (للكلمات الإنجليزية)":"Font (English words)","لون الورق":"Paper color","أبيض":"White",
 "كريمي":"Cream","عاجي":"Ivory","رملي":"Sand","رمادي فاتح":"Light gray","أسود":"Black","رأس الصفحة":"Page header",
@@ -525,7 +525,7 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "إدراج جدول":"Insert Table","عدد الأعمدة":"Columns","عدد الصفوف":"Rows","إلغاء":"Cancel","إدراج الجدول":"Insert Table",
 "اختر نوع العمل الذي تريد البدء به":"Choose the workspace you want to open",
 "تحرير نصوص":"Writing Studio","جداول وحسابات":"Sheets & Calc",
-"ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض الشرائح":"Arrange chapters & pages, preview books, export PDF & slides",
+"ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض تقديمية / شرائح":"Arrange chapters & pages, preview books, export PDF & Slides / Presentation",
 "شبكة خلايا، معادلات وصيغ تلقائية، وتصدير .xlsx و .csv":"Cell grid, formulas & calculations, export .xlsx & csv",
 "⌂ البداية":"⌂ Home","⊞ جداول وحسابات":"⊞ Sheets & Calc"
 };
@@ -551,7 +551,7 @@ function updateLauncherTexts(){
  $('homeBgWord').textContent=LANG==='ar'?'مؤلف':'AUTHOR';
  $('homeSub').textContent=TR('اختر نوع العمل الذي تريد البدء به','Choose the workspace you want to open');
  $('modeWritingTitle').textContent=TR('تحرير نصوص','Writing Studio');
- $('modeWritingDesc').textContent=TR('ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض الشرائح','Arrange chapters & pages, preview books, export PDF & slides');
+ $('modeWritingDesc').textContent=TR('ترتيب الفصول والصفحات، معاينة الكتاب، تصدير PDF وعروض تقديمية / شرائح','Arrange chapters & pages, preview books, export PDF & Slides / Presentation');
  $('modeSheetsTitle').textContent=TR('جداول وحسابات','Sheets & Calc');
  $('modeSheetsDesc').textContent=TR('شبكة خلايا، معادلات وصيغ تلقائية، وتصدير .xlsx و .csv','Cell grid, formulas & calculations, export .xlsx & csv');
  $('homeLang').textContent=LANG==='ar'?'EN':'ع';
