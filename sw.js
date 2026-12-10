@@ -1,4 +1,4 @@
-var C = "author-v66";
+var C = "author-v67";
 var F = ["./", "./index.html", "index.html", "./sheets.html", "sheets.html", "manifest.json", "icon.png"];
 
 self.addEventListener("install", function (e) {
