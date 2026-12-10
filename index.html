@@ -39,6 +39,7 @@ button{padding:10px 14px;border-radius:10px;border:1px solid var(--gold);backgro
 button.alt{background:transparent;color:var(--gold)}
 button.confirm-armed{background:linear-gradient(135deg,#e74c3c,#b02a1e);border-color:#ff7666;color:#fff}
 button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
+select.sm{width:auto;padding:5px 8px;font-size:.78rem;border-radius:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #status{font-size:.85rem;margin-top:8px;min-height:1.2em;color:var(--gold2)}
 .hint{font-size:.75rem;opacity:.65;margin-top:6px;line-height:1.6}
@@ -460,7 +461,8 @@ html,body{background:#fff!important;margin:0;padding:0}
   <div class="dtop">
     <div class="dmeta" id="sinfo">شريحة 1 / 1</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-      <label class="fbtn" for="slideMediaInp" style="margin:0;padding:5px 10px;font-size:.78rem">♪/▶ وسائط الشريحة</label>
+      <select id="slideTargetSel" class="sm" title="الشريحة المستهدفة للوسائط"></select>
+      <label class="fbtn" for="slideMediaInp" style="margin:0;padding:5px 10px;font-size:.78rem">♪/▶ وسائط</label>
       <input type="file" id="slideMediaInp" accept="audio/*,video/*" hidden>
       <button id="clearSlideMediaBtn" type="button" class="alt sm">✕ وسائط</button>
       <button id="toggleNotesBtn" type="button" class="alt sm">✎ ملاحظات</button>
@@ -482,7 +484,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok" type="button">تم ✓ تنزيل PDF</button><button id="edit" type="button" class="alt">تعديل</button><button id="prt" type="button" class="alt">طباعة (احتياط)</button></div>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=61").catch(function(){});</script>
+<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=62").catch(function(){});</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
@@ -523,7 +525,7 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "لون زخرفة الصفحة":"Page frame color","تظليل عناوين الجداول":"Table header shading","+ جدول":"+ Table","+ صفحة جديدة":"+ New page",
 "> اقتباس":"> Quote","⌕ بحث واستبدال":"⌕ Find & Replace","بحث عن":"Find","استبدال بـ":"Replace with",
 "التالي":"Next","استبدال":"Replace","استبدال الكل":"Replace all",
-"♪/▶ وسائط الشريحة":"♪/▶ Slide media","✕ وسائط":"✕ Media","✎ ملاحظات":"✎ Notes",
+"♪/▶ وسائط":"♪/▶ Media","✕ وسائط":"✕ Media","✎ ملاحظات":"✎ Notes",
 "ملاحظات المقدّم لهذه الشريحة (تُحفظ تلقائياً)...":"Speaker notes for this slide (auto-saved)...",
 "ضع المؤشر بالنص ثم اختر الصورة أو «+ جدول» أو «+ صفحة جديدة». كل صفحة تُبنى في المعاينة تتحول مباشرة إلى شريحة مستقلة في وضع عروض تقديمية / شرائح.":"Place the cursor in the text, then pick an image, “+ Table”, or “+ New page”. Every built preview page maps directly to one slide in Slides / Presentation mode.",
 "اضغط على علامة التعديل الصغيرة (✎) بجانب أي صورة أو جدول لتفعيل سحبه وتغيير حجمه وموضعه بدون أن يتحرك بالخطأ أثناء التصفح، أو انقر مرتين على أي فقرة لتعديلها داخل الورقة.":"Tap the small edit icon (✎) on any image or table to enable dragging, resizing, and positioning without accidental movement while scrolling, or double-click any paragraph to edit it on the page.",
@@ -673,6 +675,7 @@ function applyLang(){
  $('snext').textContent=LANG==='ar'?'التالي ←':'Next →';
  $('sclose').textContent=LANG==='ar'?'✕ خروج':'✕ Exit';
  $('pptxBtn').textContent=LANG==='ar'?'⬇ تنزيل .pptx':'⬇ Download .pptx';
+ if(SLIDES.length)syncSlideTargetSelect();
  if(!$('bar').hidden)$('bmsg').textContent=TR('راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.',"Review the book above. If all is well, tap “Done” to download the PDF.");
  if(book.children.length&&$('text').value.trim())build()}
 
@@ -1087,6 +1090,20 @@ function releaseActiveMedia(){
   ACTIVE_MEDIA_URL=null;
  }
 }
+function syncSlideTargetSelect(){
+ var sel=$('slideTargetSel');if(!sel)return;
+ sel.textContent='';
+ SLIDES.forEach(function(sl,i){
+  var op=document.createElement('option');
+  var hasMed=SLIDE_MEDIA[i]&&SLIDE_MEDIA[i].file;
+  var mark=hasMed?(SLIDE_MEDIA[i].isVideo?' [▶]':' [♪]'):'';
+  var lbl=(sl.title||'').trim();
+  op.value=String(i);
+  op.textContent=TR('شريحة ','Slide ')+(i+1)+(lbl?' — '+lbl.slice(0,22):'')+mark;
+  sel.appendChild(op);
+ });
+ sel.value=String(sIdx);
+}
 function makeSlides(){
  var c=cfg();
  if(!book.children.length&&$('text').value.trim())build();
@@ -1170,6 +1187,7 @@ function makeSlides(){
 }
 function renderSlide(){
  releaseActiveMedia();
+ syncSlideTargetSelect();
  var sv=$('sview');sv.textContent='';sv.className='slide';
  var sl=SLIDES[sIdx];if(!sl)return;
  var isLtr=cfg().dir==='ltr';
@@ -1251,14 +1269,27 @@ function closeSlides(){
  $('deck').hidden=true;
 }
 
+$('slideTargetSel').addEventListener('change',function(){
+ var target=parseInt($('slideTargetSel').value,10);
+ if(!isNaN(target)&&target>=0&&target<SLIDES.length){
+  sIdx=target;
+  renderSlide();
+ }
+});
 $('slideMediaInp').addEventListener('change',function(e){
  var f=e.target.files[0];if(!f)return;
- SLIDE_MEDIA[sIdx]={file:f,isVideo:/^video\//i.test(f.type)||/\.(mp4|webm|mov)$/i.test(f.name)};
+ var chosen=parseInt($('slideTargetSel').value,10);
+ var targetIdx=(!isNaN(chosen)&&chosen>=0&&chosen<SLIDES.length)?chosen:sIdx;
+ SLIDE_MEDIA[targetIdx]={file:f,isVideo:/^video\//i.test(f.type)||/\.(mp4|webm|mov)$/i.test(f.name)};
+ sIdx=targetIdx;
  renderSlide();
  e.target.value='';
 });
 $('clearSlideMediaBtn').addEventListener('click',function(){
- delete SLIDE_MEDIA[sIdx];
+ var chosen=parseInt($('slideTargetSel').value,10);
+ var targetIdx=(!isNaN(chosen)&&chosen>=0&&chosen<SLIDES.length)?chosen:sIdx;
+ delete SLIDE_MEDIA[targetIdx];
+ sIdx=targetIdx;
  renderSlide();
 });
 $('toggleNotesBtn').addEventListener('click',function(){
