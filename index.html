@@ -175,7 +175,7 @@ sup{font-size:.7em;line-height:0}
 #deck[hidden]{display:none}
 .dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#110f0d;flex-wrap:wrap}
 .dmeta{font-size:.85rem;color:var(--gold2);font-weight:600}
-.dstage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.dstage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;position:relative}
 .slide{width:min(92vw,860px);min-height:min(70vh,540px);background:#141210;border:1px solid var(--gold);border-radius:16px;padding:32px 36px;box-shadow:0 12px 36px rgba(0,0,0,.75);display:flex;flex-direction:column;justify-content:center;gap:14px}
 .slide.cover-slide{align-items:center;text-align:center}
 .slide h2{margin:0;color:var(--gold2);font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.35}
@@ -187,9 +187,12 @@ sup{font-size:.7em;line-height:0}
 .slide table{width:100%;border-collapse:collapse;font-size:clamp(.9rem,1.7vw,1.15rem)}
 .slide th,.slide td{border:1px solid var(--gold);padding:8px 10px;text-align:start}
 .slide th{background:var(--thbg,rgba(212,175,55,.22));color:var(--gold2)}
-.slide img.simg,.slide video.svid{max-height:280px;max-width:100%;object-fit:contain;border-radius:10px;margin:0 auto}
-.slide audio.saud{width:100%;max-width:460px;margin:6px auto 0}
+.slide-media-box{position:relative;display:flex;flex-direction:column;align-items:center;margin:6px auto 0;max-width:100%;border-radius:10px}
+.slide img.simg,.slide video.svid{width:100%;max-height:280px;object-fit:contain;border-radius:10px;display:block}
+.slide audio.saud{width:100%;display:block}
 .slide .sb-deco{text-align:center;color:var(--gold);font-size:1.5rem;letter-spacing:.5em;margin:10px 0}
+#slideMediaBar{background:#16130e;border-top:1px solid var(--gold);padding:10px 14px;z-index:55;box-shadow:0 -8px 24px rgba(0,0,0,.75)}
+#slideMediaBar[hidden]{display:none}
 .dnotes{padding:8px 14px;border-top:1px solid var(--line);background:#100e0b}
 .dnotes textarea{min-height:54px;font-size:.82rem;background:#090807}
 .dbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#110f0d;flex-wrap:wrap}
@@ -464,6 +467,7 @@ html,body{background:#fff!important;margin:0;padding:0}
       <select id="slideTargetSel" class="sm" title="الشريحة المستهدفة للوسائط"></select>
       <label class="fbtn" for="slideMediaInp" style="margin:0;padding:5px 10px;font-size:.78rem">♪/▶ وسائط</label>
       <input type="file" id="slideMediaInp" accept="audio/*,video/*" hidden>
+      <button id="editSlideMediaBtn" type="button" class="alt sm">✎ تعديل الوسائط</button>
       <button id="clearSlideMediaBtn" type="button" class="alt sm">✕ وسائط</button>
       <button id="toggleNotesBtn" type="button" class="alt sm">✎ ملاحظات</button>
       <button id="pptxBtn" type="button" class="sm">⬇ تنزيل .pptx</button>
@@ -472,6 +476,23 @@ html,body{background:#fff!important;margin:0;padding:0}
   </div>
   <div class="dstage">
     <div id="sview" class="slide"></div>
+  </div>
+  <div id="slideMediaBar" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <strong id="smediaInspTitle" style="color:var(--gold2);font-size:.85rem">تعديل وسائط الشريحة (اسحبها أو عدّل القيم وثبّت الترتيب)</strong>
+      <button id="smediaInspClose" type="button" class="alt sm">✕ إغلاق</button>
+    </div>
+    <div class="insp-row">
+      <label id="smediaSizeLbl">الحجم %:</label>
+      <input type="range" id="smediaSizeRange" min="25" max="100" step="5" value="100">
+      <input type="number" id="smediaSizeNum" min="25" max="100" step="5" value="100" style="width:62px">
+      <label id="smediaXLbl">إزاحة أفقية (px):</label>
+      <input type="number" id="smediaX" min="-300" max="300" step="5" value="0" style="width:68px">
+      <label id="smediaYLbl">إزاحة عمودية (px):</label>
+      <input type="number" id="smediaY" min="-300" max="300" step="5" value="0" style="width:68px">
+      <button id="smediaLockBtn" type="button" class="sm">تثبيت الترتيب ✓</button>
+      <button id="smediaResetBtn" type="button" class="alt sm">إعادة ضبط</button>
+    </div>
   </div>
   <div id="notesBox" class="dnotes" hidden>
     <textarea id="slideNoteInput" placeholder="ملاحظات المقدّم لهذه الشريحة (تُحفظ تلقائياً)..."></textarea>
@@ -484,11 +505,11 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok" type="button">تم ✓ تنزيل PDF</button><button id="edit" type="button" class="alt">تعديل</button><button id="prt" type="button" class="alt">طباعة (احتياط)</button></div>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=63").catch(function(){});</script>
+<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=65").catch(function(){});</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
-var SLIDE_MEDIA={},SLIDE_NOTES={},ACTIVE_MEDIA_URL=null,FIND_POS=0;
+var SLIDE_MEDIA={},SLIDE_NOTES={},SLIDE_MEDIA_STYLE={},ACTIVE_MEDIA_URL=null,FIND_POS=0;
 var SEL_TARGET=null,SEL_DOM=null,CLR_ARMED=false,CLR_TIMER=null,LAST_PAGE_IDX=0,BUILD_DEBOUNCE=null;
 var HKEY='author_history_v2',DKEY='author_draft_v2',HMAX=15,HMAX_CHARS=400000;
 var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
@@ -525,7 +546,9 @@ var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en',D={
 "لون زخرفة الصفحة":"Page frame color","تظليل عناوين الجداول":"Table header shading","+ جدول":"+ Table","+ صفحة جديدة":"+ New page",
 "> اقتباس":"> Quote","⌕ بحث واستبدال":"⌕ Find & Replace","بحث عن":"Find","استبدال بـ":"Replace with",
 "التالي":"Next","استبدال":"Replace","استبدال الكل":"Replace all",
-"♪/▶ وسائط":"♪/▶ Media","✕ وسائط":"✕ Media","✎ ملاحظات":"✎ Notes",
+"♪/▶ وسائط":"♪/▶ Media","✎ تعديل الوسائط":"✎ Edit Media","✕ وسائط":"✕ Media","✎ ملاحظات":"✎ Notes",
+"تعديل وسائط الشريحة (اسحبها أو عدّل القيم وثبّت الترتيب)":"Edit slide media (drag or adjust values and lock layout)",
+"تثبيت الترتيب ✓":"Lock layout ✓","إعادة ضبط":"Reset",
 "ملاحظات المقدّم لهذه الشريحة (تُحفظ تلقائياً)...":"Speaker notes for this slide (auto-saved)...",
 "ضع المؤشر بالنص ثم اختر الصورة أو «+ جدول» أو «+ صفحة جديدة». كل صفحة تُبنى في المعاينة تتحول مباشرة إلى شريحة مستقلة في وضع عروض تقديمية / شرائح.":"Place the cursor in the text, then pick an image, “+ Table”, or “+ New page”. Every built preview page maps directly to one slide in Slides / Presentation mode.",
 "اضغط على علامة التعديل الصغيرة (✎) بجانب أي صورة أو جدول لتفعيل سحبه وتغيير حجمه وموضعه بدون أن يتحرك بالخطأ أثناء التصفح، أو انقر مرتين على أي فقرة لتعديلها داخل الورقة.":"Tap the small edit icon (✎) on any image or table to enable dragging, resizing, and positioning without accidental movement while scrolling, or double-click any paragraph to edit it on the page.",
@@ -676,6 +699,7 @@ function applyLang(){
  $('sclose').textContent=LANG==='ar'?'✕ خروج':'✕ Exit';
  $('pptxBtn').textContent=LANG==='ar'?'⬇ تنزيل .pptx':'⬇ Download .pptx';
  if(SLIDES.length)syncSlideTargetSelect();
+ if(!$('deck').hidden)renderSlide();
  if(!$('bar').hidden)$('bmsg').textContent=TR('راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.',"Review the book above. If all is well, tap “Done” to download the PDF.");
  if(book.children.length&&$('text').value.trim())build()}
 
@@ -688,6 +712,7 @@ function saveDraft(){
   cover:cover,
   tblStyle:TBL_STYLE,
   slideNotes:SLIDE_NOTES,
+  slideMediaStyle:SLIDE_MEDIA_STYLE,
   wc:WC,
   fontA:$('fontA').value,
   fontL:$('fontL').value,
@@ -721,6 +746,7 @@ function loadDraft(){
   if(d.cover){cover=d.cover;$('cname').textContent=TR('غلاف محفوظ','Saved cover')}
   if(d.tblStyle&&typeof d.tblStyle==='object')TBL_STYLE=d.tblStyle;
   if(d.slideNotes&&typeof d.slideNotes==='object')SLIDE_NOTES=d.slideNotes;
+  if(d.slideMediaStyle&&typeof d.slideMediaStyle==='object')SLIDE_MEDIA_STYLE=d.slideMediaStyle;
   if(d.wc&&typeof d.wc==='object'){WC=d.wc;renderWC()}
   if(d.fontA!==undefined)$('fontA').value=d.fontA;
   if(d.fontL!==undefined)$('fontL').value=d.fontL;
@@ -753,7 +779,7 @@ function saveHist(auto){
  if(auto&&arr.length&&arr[0].sig===sig)return;
  arr=arr.filter(function(x){return x.sig!==sig});
  var savedImgs=imgs.slice(0,8);
- arr.unshift({id:Date.now()+'_'+Math.random().toString(36).slice(2,6),sig:sig,title:ti||TR('بدون عنوان','Untitled'),author:au,text:$('text').value,imgs:savedImgs,tblStyle:TBL_STYLE,slideNotes:SLIDE_NOTES,topicPage:$('topicPage').checked,psz:$('psz').value,paper:$('paper').value,theme:$('theme').value,fontA:$('fontA').value,fontL:$('fontL').value,fs:$('fs').value,lh:$('lh').value,para:$('para').value,tp:$('tp').checked,toc:$('toc').checked,pn:$('pn').checked,time:new Date().toLocaleString(LANG==='ar'?'ar-IQ':'en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})});
+ arr.unshift({id:Date.now()+'_'+Math.random().toString(36).slice(2,6),sig:sig,title:ti||TR('بدون عنوان','Untitled'),author:au,text:$('text').value,imgs:savedImgs,tblStyle:TBL_STYLE,slideNotes:SLIDE_NOTES,slideMediaStyle:SLIDE_MEDIA_STYLE,topicPage:$('topicPage').checked,psz:$('psz').value,paper:$('paper').value,theme:$('theme').value,fontA:$('fontA').value,fontL:$('fontL').value,fs:$('fs').value,lh:$('lh').value,para:$('para').value,tp:$('tp').checked,toc:$('toc').checked,pn:$('pn').checked,time:new Date().toLocaleString(LANG==='ar'?'ar-IQ':'en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})});
  writeHist(arr);renderHist();
  if(!auto)$('status').textContent=TR('تم حفظ النسخة في السجل.','Saved to history.')}
 function renderHist(){
@@ -775,6 +801,7 @@ function renderHist(){
    imgs=Array.isArray(it.imgs)?it.imgs.slice():[];renderImgs();
    TBL_STYLE=(it.tblStyle&&typeof it.tblStyle==='object')?it.tblStyle:{};
    SLIDE_NOTES=(it.slideNotes&&typeof it.slideNotes==='object')?it.slideNotes:{};
+   SLIDE_MEDIA_STYLE=(it.slideMediaStyle&&typeof it.slideMediaStyle==='object')?it.slideMediaStyle:{};
    if(it.topicPage!==undefined)$('topicPage').checked=it.topicPage;
    if(it.psz)$('psz').value=it.psz;if(it.paper!==undefined)$('paper').value=it.paper;
    if(it.theme!==undefined)$('theme').value=it.theme;if(it.fontA!==undefined)$('fontA').value=it.fontA;
@@ -1083,7 +1110,38 @@ $('inspApply').addEventListener('click',function(){
 });
 
 /* ---------- Slides mode + media + notes + PPTX ---------- */
-var SLIDES=[],sIdx=0;
+var SLIDES=[],sIdx=0,SMEDIA_EDIT_ON=false;
+function getSlideMediaStyle(idx){
+ var st=SLIDE_MEDIA_STYLE[idx];
+ if(!st||typeof st!=='object')return{sc:100,x:0,y:0};
+ return{
+  sc:Math.max(25,Math.min(100,parseFloat(st.sc)||100)),
+  x:Math.max(-300,Math.min(300,parseFloat(st.x)||0)),
+  y:Math.max(-300,Math.min(300,parseFloat(st.y)||0))
+ };
+}
+function syncSlideMediaBar(){
+ var st=getSlideMediaStyle(sIdx);
+ $('smediaInspTitle').textContent=TR('تعديل وسائط الشريحة '+(sIdx+1)+' (اسحبها أو عدّل القيم وثبّت الترتيب)','Edit Slide '+(sIdx+1)+' media (drag or adjust values and lock layout)');
+ $('smediaSizeLbl').textContent=TR('الحجم %:','Size %:');
+ $('smediaXLbl').textContent=TR('إزاحة أفقية (px):','X offset (px):');
+ $('smediaYLbl').textContent=TR('إزاحة عمودية (px):','Y offset (px):');
+ $('smediaLockBtn').textContent=TR('تثبيت الترتيب ✓','Lock layout ✓');
+ $('smediaResetBtn').textContent=TR('إعادة ضبط','Reset');
+ $('smediaSizeRange').value=st.sc;
+ $('smediaSizeNum').value=st.sc;
+ $('smediaX').value=st.x;
+ $('smediaY').value=st.y;
+}
+function applySlideMediaStyleToBox(box,idx,isEdit){
+ if(!box)return;
+ var st=getSlideMediaStyle(idx);
+ box.style.width=st.sc+'%';
+ box.style.position='relative';
+ box.style.left=st.x+'px';
+ box.style.top=st.y+'px';
+ box.classList.toggle('sel-item',!!isEdit);
+}
 function releaseActiveMedia(){
  if(ACTIVE_MEDIA_URL){
   try{URL.revokeObjectURL(ACTIVE_MEDIA_URL)}catch(e){}
@@ -1240,31 +1298,80 @@ function renderSlide(){
  var med=SLIDE_MEDIA[sIdx];
  if(med&&med.file){
   ACTIVE_MEDIA_URL=URL.createObjectURL(med.file);
+  var mBox=document.createElement('div');
+  mBox.className='slide-media-box';
+  mBox.id='slideMediaBox';
   if(med.isVideo){
    var vid=document.createElement('video');
-   vid.className='svid';vid.src=ACTIVE_MEDIA_URL;vid.controls=true;vid.playsInline=true;
-   sv.appendChild(vid);
+   vid.className='svid';vid.src=ACTIVE_MEDIA_URL;vid.controls=!SMEDIA_EDIT_ON;vid.playsInline=true;
+   mBox.appendChild(vid);
   }else{
    var aud=document.createElement('audio');
-   aud.className='saud';aud.src=ACTIVE_MEDIA_URL;aud.controls=true;
-   sv.appendChild(aud);
+   aud.className='saud';aud.src=ACTIVE_MEDIA_URL;aud.controls=!SMEDIA_EDIT_ON;
+   mBox.appendChild(aud);
   }
+  applySlideMediaStyleToBox(mBox,sIdx,SMEDIA_EDIT_ON);
+  attachSlideMediaDrag(mBox,sIdx);
+  sv.appendChild(mBox);
   $('smediaName').textContent=(med.isVideo?'▶ ':'♪ ')+med.file.name;
  }else{
   $('smediaName').textContent='';
  }
 
+ if(!$('slideMediaBar').hidden)syncSlideMediaBar();
  $('slideNoteInput').value=SLIDE_NOTES[sIdx]||'';
  $('sinfo').textContent=TR('شريحة ','Slide ')+(sIdx+1)+' / '+SLIDES.length;
  $('sprev').disabled=sIdx<=0;
  $('snext').disabled=sIdx>=SLIDES.length-1;
 }
+function attachSlideMediaDrag(box,idx){
+ var startX=0,startY=0,baseX=0,baseY=0,moved=false,active=false;
+ box.addEventListener('pointerdown',function(ev){
+  if(!SMEDIA_EDIT_ON)return;
+  if(ev.button!==undefined&&ev.button!==0)return;
+  ev.stopPropagation();
+  active=true;moved=false;
+  startX=ev.clientX;startY=ev.clientY;
+  var curSt=getSlideMediaStyle(idx);
+  baseX=curSt.x;baseY=curSt.y;
+  try{box.setPointerCapture(ev.pointerId)}catch(e){}
+ });
+ box.addEventListener('pointermove',function(ev){
+  if(!active||!SMEDIA_EDIT_ON)return;
+  var dx=ev.clientX-startX,dy=ev.clientY-startY;
+  if(!moved&&(Math.abs(dx)>4||Math.abs(dy)>4))moved=true;
+  if(!moved)return;
+  var nx=Math.max(-300,Math.min(300,Math.round(baseX+dx)));
+  var ny=Math.max(-300,Math.min(300,Math.round(baseY+dy)));
+  box.style.left=nx+'px';
+  box.style.top=ny+'px';
+  $('smediaX').value=nx;
+  $('smediaY').value=ny;
+ });
+ function finishSlideDrag(ev){
+  if(!active)return;
+  active=false;
+  try{box.releasePointerCapture(ev.pointerId)}catch(e){}
+  if(!moved)return;
+  var nx=Math.max(-300,Math.min(300,Math.round(baseX+(ev.clientX-startX))));
+  var ny=Math.max(-300,Math.min(300,Math.round(baseY+(ev.clientY-startY))));
+  var prev=getSlideMediaStyle(idx);
+  SLIDE_MEDIA_STYLE[idx]={sc:prev.sc,x:nx,y:ny};
+  $('smediaX').value=nx;
+  $('smediaY').value=ny;
+  saveDraft();
+ }
+ box.addEventListener('pointerup',finishSlideDrag);
+ box.addEventListener('pointercancel',finishSlideDrag);
+}
 function openSlides(){
  if(!$('text').value.trim()){$('status').textContent=TR('الصق النص أولاً.',"Paste your text first.");return}
- SLIDES=makeSlides();sIdx=0;renderSlide();$('deck').hidden=false;
+ SLIDES=makeSlides();sIdx=0;SMEDIA_EDIT_ON=false;$('slideMediaBar').hidden=true;renderSlide();$('deck').hidden=false;
 }
 function closeSlides(){
  releaseActiveMedia();
+ SMEDIA_EDIT_ON=false;
+ $('slideMediaBar').hidden=true;
  $('notesBox').hidden=true;
  $('deck').hidden=true;
 }
@@ -1281,14 +1388,70 @@ $('slideMediaInp').addEventListener('change',function(e){
  var chosen=parseInt($('slideTargetSel').value,10);
  var targetIdx=(!isNaN(chosen)&&chosen>=0&&chosen<SLIDES.length)?chosen:sIdx;
  SLIDE_MEDIA[targetIdx]={file:f,isVideo:/^video\//i.test(f.type)||/\.(mp4|webm|mov)$/i.test(f.name)};
+ if(!SLIDE_MEDIA_STYLE[targetIdx])SLIDE_MEDIA_STYLE[targetIdx]={sc:100,x:0,y:0};
  sIdx=targetIdx;
  renderSlide();
  e.target.value='';
+});
+$('editSlideMediaBtn').addEventListener('click',function(){
+ if(!SLIDE_MEDIA[sIdx]||!SLIDE_MEDIA[sIdx].file){
+  $('smediaName').textContent=TR('أضف وسائط لهذه الشريحة أولاً من «♪/▶ وسائط».','Add media to this slide first via “♪/▶ Media”.');
+  return;
+ }
+ var nextOpen=$('slideMediaBar').hidden;
+ $('slideMediaBar').hidden=!nextOpen;
+ SMEDIA_EDIT_ON=nextOpen;
+ if(nextOpen)syncSlideMediaBar();
+ renderSlide();
+});
+$('smediaInspClose').addEventListener('click',function(){
+ SMEDIA_EDIT_ON=false;
+ $('slideMediaBar').hidden=true;
+ renderSlide();
+});
+$('smediaSizeRange').addEventListener('input',function(){
+ $('smediaSizeNum').value=$('smediaSizeRange').value;
+ var mb=$('slideMediaBox');
+ if(mb)mb.style.width=(parseFloat($('smediaSizeRange').value)||100)+'%';
+});
+$('smediaSizeNum').addEventListener('input',function(){
+ var v=Math.max(25,Math.min(100,parseFloat($('smediaSizeNum').value)||100));
+ $('smediaSizeRange').value=v;
+ var mb=$('slideMediaBox');
+ if(mb)mb.style.width=v+'%';
+});
+$('smediaX').addEventListener('input',function(){
+ var mb=$('slideMediaBox');
+ if(mb)mb.style.left=(parseFloat($('smediaX').value)||0)+'px';
+});
+$('smediaY').addEventListener('input',function(){
+ var mb=$('slideMediaBox');
+ if(mb)mb.style.top=(parseFloat($('smediaY').value)||0)+'px';
+});
+$('smediaLockBtn').addEventListener('click',function(){
+ var sz=Math.max(25,Math.min(100,parseFloat($('smediaSizeNum').value)||100));
+ var xOff=Math.max(-300,Math.min(300,parseFloat($('smediaX').value)||0));
+ var yOff=Math.max(-300,Math.min(300,parseFloat($('smediaY').value)||0));
+ SLIDE_MEDIA_STYLE[sIdx]={sc:sz,x:xOff,y:yOff};
+ saveDraft();
+ SMEDIA_EDIT_ON=false;
+ $('slideMediaBar').hidden=true;
+ renderSlide();
+ $('smediaName').textContent=TR('تم تثبيت ترتيب وسائط الشريحة '+(sIdx+1)+' ✓','Slide '+(sIdx+1)+' media layout locked ✓');
+});
+$('smediaResetBtn').addEventListener('click',function(){
+ delete SLIDE_MEDIA_STYLE[sIdx];
+ saveDraft();
+ syncSlideMediaBar();
+ renderSlide();
 });
 $('clearSlideMediaBtn').addEventListener('click',function(){
  var chosen=parseInt($('slideTargetSel').value,10);
  var targetIdx=(!isNaN(chosen)&&chosen>=0&&chosen<SLIDES.length)?chosen:sIdx;
  delete SLIDE_MEDIA[targetIdx];
+ delete SLIDE_MEDIA_STYLE[targetIdx];
+ if(targetIdx===sIdx){SMEDIA_EDIT_ON=false;$('slideMediaBar').hidden=true}
+ saveDraft();
  sIdx=targetIdx;
  renderSlide();
 });
@@ -1755,7 +1918,7 @@ $('clr').addEventListener('click',function(){
  if(!CLR_ARMED){
   CLR_ARMED=true;
   $('clr').classList.remove('alt');$('clr').classList.add('confirm-armed');
-  $('clr').textContent=TR('تأكيد المسح؟ ✓','Confirm clear? ✓');
+  $('clr').textContent=LANG==='en'?D['تأكيد المسح؟ ✓']:'تأكيد المسح؟ ✓';
   $('status').textContent=TR('اضغط «تأكيد المسح؟ ✓» مرة أخرى لتنفيذ المسح النهائي.','Tap “Confirm clear? ✓” again to clear everything.');
   if(CLR_TIMER)clearTimeout(CLR_TIMER);
   CLR_TIMER=setTimeout(resetClearBtn,4500);
@@ -1764,7 +1927,7 @@ $('clr').addEventListener('click',function(){
  resetClearBtn();
  clearSel();
  releaseActiveMedia();
- SLIDE_MEDIA={};SLIDE_NOTES={};
+ SLIDE_MEDIA={};SLIDE_NOTES={};SLIDE_MEDIA_STYLE={};SMEDIA_EDIT_ON=false;$('slideMediaBar').hidden=true;
  $('text').value='';$('title').value='';$('author').value='';cover=null;$('cover').value='';$('cname').textContent=TR('لم يتم اختيار ملف','No file chosen');$('fname').textContent=TR('لم يتم اختيار ملف','No file chosen');
  $('cinfo').textContent=TR('أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.',"Best cover size: 5:8 ratio, e.g. 1500 × 2400 px or larger.");
  imgs=[];WC={};TBL_STYLE={};renderImgs();renderWC();book.textContent='';$('bar').hidden=true;$('status').textContent=TR('تم المسح.',"Cleared.");
