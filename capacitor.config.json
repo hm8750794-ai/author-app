@@ -1,6 +1,6 @@
 {
   "appId": "com.author.app",
-  "appName": "Author App",
+  "appName": "Author",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
