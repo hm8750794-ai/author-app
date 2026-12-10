@@ -40,15 +40,30 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Apply icon.png without resource conflicts
+      - name: Generate crisp mipmap icons from icon.png
         run: |
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-          for d in android/app/src/main/res/mipmap-*; do
-            cp icon.png "$d/ic_launcher.png"
-            cp icon.png "$d/ic_launcher_round.png"
-            cp icon.png "$d/ic_launcher_foreground.png"
-          done
+          python3 - <<'EOF'
+          from PIL import Image
+          import os, glob
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          src = Image.open("icon.png").convert("RGBA")
+          for folder, px in sizes.items():
+              out_dir = f"android/app/src/main/res/{folder}"
+              os.makedirs(out_dir, exist_ok=True)
+              resized = src.resize((px, px), Image.Resampling.LANCZOS)
+              for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  resized.save(os.path.join(out_dir, name), format="PNG")
+          EOF
 
       - name: Build Debug APK
         run: |
