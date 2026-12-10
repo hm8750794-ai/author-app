@@ -56,13 +56,13 @@ jobs:
               tree.write(strings_path, encoding="utf-8", xml_declaration=True)
           EOF
 
-      - name: Generate crisp mipmap icons from icon.png
+      - name: Generate full-bleed mipmap icons from icon.png
         run: |
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           pip install Pillow
           python3 - <<'EOF'
-          from PIL import Image
+          from PIL import Image, ImageOps
           import os
 
           sizes = {
@@ -74,10 +74,16 @@ jobs:
           }
 
           src = Image.open("icon.png").convert("RGBA")
+          w, h = src.size
+          pad_x = int(w * 0.04)
+          pad_y = int(h * 0.04)
+          cropped = src.crop((pad_x, pad_y, w - pad_x, h - pad_y))
+          squared = ImageOps.fit(cropped, (max(cropped.size), max(cropped.size)), method=Image.Resampling.LANCZOS)
+
           for folder, px in sizes.items():
               out_dir = f"android/app/src/main/res/{folder}"
               os.makedirs(out_dir, exist_ok=True)
-              resized = src.resize((px, px), Image.Resampling.LANCZOS)
+              resized = squared.resize((px, px), Image.Resampling.LANCZOS)
               for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
                   resized.save(os.path.join(out_dir, name), format="PNG")
           EOF
