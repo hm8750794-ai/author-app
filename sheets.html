@@ -241,8 +241,26 @@ table.sheet td.in-range{background:rgba(212,175,55,.14)}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-var LANG=/^ar/i.test(navigator.language||'ar')?'ar':'en';
+var LKEY='author_lang_v1';
 var DKEY='author_sheets_draft_v4',HKEY='author_sheets_hist_v4',HMAX=15;
+var IDB_NAME='AuthorSheetsDB',IDB_STORE='sheets',IDB_READY=null;
+
+function readStoredLang(){
+ try{
+  var q=new URLSearchParams(location.search||'').get('lang');
+  if(q==='ar'||q==='en')return q;
+ }catch(e){}
+ try{
+  var s=localStorage.getItem(LKEY);
+  if(s==='ar'||s==='en')return s;
+ }catch(e){}
+ return /^ar/i.test(navigator.language||'ar')?'ar':'en';
+}
+function writeStoredLang(l){
+ try{localStorage.setItem(LKEY,l)}catch(e){}
+}
+
+var LANG=readStoredLang();
 
 var STATE={
  name:'',
@@ -258,6 +276,124 @@ var CLEAR_ARMED=false,CLEAR_TIMER=null,DEL_SHEET_ARMED=false,DEL_SHEET_TIMER=nul
 var PROMPT_CB=null;
 
 function TR(a,e){return LANG==='ar'?a:e}
+function syncNavLinks(){
+ var encLang=encodeURIComponent(LANG);
+ var ed=$('toEditorLink');if(ed)ed.setAttribute('href','index.html?mode=editor&lang='+encLang);
+ var hm=$('toHomeLink');if(hm)hm.setAttribute('href','index.html?lang='+encLang);
+}
+
+function getCapPlugin(name){
+ var cap=window.Capacitor;
+ if(!cap)return null;
+ if(cap.Plugins&&cap.Plugins[name])return cap.Plugins[name];
+ if(typeof cap.registerPlugin==='function'){
+  try{return cap.registerPlugin(name)}catch(e){}
+ }
+ return null;
+}
+function isNativeCap(){
+ var cap=window.Capacitor;
+ if(!cap)return false;
+ if(typeof cap.isNativePlatform==='function'){
+  try{return !!cap.isNativePlatform()}catch(e){}
+ }
+ return !!(cap.Plugins&&(cap.Plugins.Filesystem||cap.Plugins.Share));
+}
+function blobToBase64(blob){
+ return new Promise(function(res,rej){
+  var fr=new FileReader();
+  fr.onload=function(){
+   var s=String(fr.result||'');
+   var idx=s.indexOf(',');
+   res(idx>=0?s.slice(idx+1):s);
+  };
+  fr.onerror=function(){rej(fr.error||new Error('read'))};
+  fr.readAsDataURL(blob);
+ });
+}
+function triggerBrowserDownload(blob,filename){
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download=filename;
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},3500);
+}
+async function saveOrShareBlob(blob,filename,mimeType){
+ var fs=getCapPlugin('Filesystem');
+ var sh=getCapPlugin('Share');
+ if(isNativeCap()&&fs){
+  var base64=await blobToBase64(blob);
+  var safeName=String(filename||'sheet').replace(/[\\/:*?"<>|]+/g,'_');
+  var dirs=['DOCUMENTS','CACHE','DATA'];
+  var written=null;
+  for(var i=0;i<dirs.length;i++){
+   try{
+    written=await fs.writeFile({path:safeName,data:base64,directory:dirs[i],recursive:true});
+    if(written&&written.uri)break;
+   }catch(e){written=null}
+  }
+  if(written&&written.uri){
+   if(sh&&typeof sh.share==='function'){
+    try{
+     await sh.share({title:safeName,text:safeName,url:written.uri,dialogTitle:safeName});
+     return {mode:'shared',uri:written.uri,name:safeName};
+    }catch(e){}
+   }
+   return {mode:'saved',uri:written.uri,name:safeName};
+  }
+ }
+ if(isNativeCap()&&navigator.share&&typeof File==='function'){
+  try{
+   var fObj=new File([blob],filename,{type:mimeType||'application/octet-stream'});
+   if(!navigator.canShare||navigator.canShare({files:[fObj]})){
+    await navigator.share({files:[fObj],title:filename});
+    return {mode:'shared',name:filename};
+   }
+  }catch(e){}
+ }
+ triggerBrowserDownload(blob,filename);
+ return {mode:'browser',name:filename};
+}
+
+function openIdb(){
+ if(IDB_READY)return IDB_READY;
+ IDB_READY=new Promise(function(res){
+  if(!window.indexedDB){res(null);return}
+  try{
+   var req=indexedDB.open(IDB_NAME,1);
+   req.onupgradeneeded=function(){
+    var db=req.result;
+    if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE);
+   };
+   req.onsuccess=function(){res(req.result)};
+   req.onerror=function(){res(null)};
+  }catch(e){res(null)}
+ });
+ return IDB_READY;
+}
+async function idbSet(key,val){
+ var db=await openIdb();if(!db)return false;
+ return new Promise(function(res){
+  try{
+   var tx=db.transaction(IDB_STORE,'readwrite');
+   tx.objectStore(IDB_STORE).put(val,key);
+   tx.oncomplete=function(){res(true)};
+   tx.onerror=function(){res(false)};
+  }catch(e){res(false)}
+ });
+}
+async function idbGet(key){
+ var db=await openIdb();if(!db)return null;
+ return new Promise(function(res){
+  try{
+   var tx=db.transaction(IDB_STORE,'readonly');
+   var req=tx.objectStore(IDB_STORE).get(key);
+   req.onsuccess=function(){res(req.result!==undefined?req.result:null)};
+   req.onerror=function(){res(null)};
+  }catch(e){res(null)}
+ });
+}
+
 function colLabel(c){
  var s='';c++;
  while(c>0){var m=(c-1)%26;s=String.fromCharCode(65+m)+s;c=Math.floor((c-1)/26)}
@@ -295,7 +431,9 @@ function updateUndoButtons(){
 }
 
 function saveDraft(){
- try{localStorage.setItem(DKEY,snapshot())}catch(e){}
+ var snap=snapshot();
+ idbSet(DKEY,snap);
+ try{localStorage.setItem(DKEY,snap)}catch(e){}
 }
 function saveHist(manual){
  saveDraft();
@@ -1363,20 +1501,13 @@ function getSheetMatrix(sh){
  }
  return out;
 }
-function downloadFile(blob,filename){
- var a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download=filename;
- document.body.appendChild(a);a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},3500);
-}
-$('csvBtn').addEventListener('click',function(){
+$('csvBtn').addEventListener('click',async function(){
  var mat=getSheetMatrix(curSheet());
  var lines=mat.map(function(r){return r.map(csvEscape).join(',')}).join('\r\n');
  var blob=new Blob(['\uFEFF'+lines],{type:'text/csv;charset=utf-8'});
  var fname=(STATE.name||curSheet().name||'sheet')+'.csv';
- downloadFile(blob,fname);
- $('status').textContent=TR('تم تنزيل ملف .csv ✓','Downloaded .csv ✓');
+ var res=await saveOrShareBlob(blob,fname,'text/csv;charset=utf-8');
+ $('status').textContent=res.mode==='browser'?TR('تم تنزيل ملف .csv ✓','Downloaded .csv ✓'):TR('تم حفظ ومشاركة ملف .csv ✓','Saved & shared .csv ✓');
 });
 $('copyTextBtn').addEventListener('click',function(){
  var mat=getSheetMatrix(curSheet());
@@ -1419,7 +1550,7 @@ function makeZip(files){
  return new Blob(parts.concat(cd,[eocd]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 function xEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-$('xlsxBtn').addEventListener('click',function(){
+$('xlsxBtn').addEventListener('click',async function(){
  var entries=[];
  var sheetTags=[],wbRels=[],ctSheets=[];
  STATE.sheets.forEach(function(sh,si){
@@ -1455,8 +1586,9 @@ $('xlsxBtn').addEventListener('click',function(){
   {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+wbRels.join('')+'</Relationships>'}
  ];
  var zip=makeZip(baseFiles.concat(entries));
- downloadFile(zip,(STATE.name||'workbook')+'.xlsx');
- $('status').textContent=TR('تم تنزيل ملف .xlsx بجميع الأوراق والمعادلات ✓','Downloaded .xlsx with all sheets & formulas ✓');
+ var fname=(STATE.name||'workbook')+'.xlsx';
+ var res=await saveOrShareBlob(zip,fname,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+ $('status').textContent=res.mode==='browser'?TR('تم تنزيل ملف .xlsx بجميع الأوراق والمعادلات ✓','Downloaded .xlsx with all sheets & formulas ✓'):TR('تم حفظ ومشاركة ملف .xlsx ✓','Saved & shared .xlsx ✓');
 });
 
 function parseCsvLines(text){
@@ -1540,6 +1672,8 @@ function renderHelpList(){
 }
 
 function applyLang(){
+ writeStoredLang(LANG);
+ syncNavLinks();
  document.documentElement.lang=LANG;
  document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
  $('langBtn').textContent=LANG==='ar'?'EN':'ع';
@@ -1630,11 +1764,21 @@ $('langBtn').addEventListener('click',function(){
  LANG=LANG==='ar'?'en':'ar';
  applyLang();
 });
+window.addEventListener('pageshow',function(){
+ var latest=readStoredLang();
+ if(latest!==LANG){LANG=latest;applyLang()}
+ else syncNavLinks();
+});
+window.addEventListener('storage',function(e){
+ if(e.key===LKEY&&(e.newValue==='ar'||e.newValue==='en')&&e.newValue!==LANG){
+  LANG=e.newValue;applyLang();
+ }
+});
 
-try{
- var raw=localStorage.getItem(DKEY);
- if(raw){
-  var parsed=JSON.parse(raw);
+function applyParsedState(rawStr){
+ if(!rawStr)return false;
+ try{
+  var parsed=JSON.parse(rawStr);
   if(parsed&&Array.isArray(parsed.sheets)&&parsed.sheets.length){
    STATE.name=parsed.name||'';
    STATE.active=parsed.active||0;
@@ -1644,11 +1788,22 @@ try{
    STATE.sheets=parsed.sheets;
    $('bookName').value=STATE.name;
    $('tplSelect').value=STATE.template;
+   return true;
   }
- }
-}catch(e){}
+ }catch(e){}
+ return false;
+}
+
+var loadedFromLs=false;
+try{loadedFromLs=applyParsedState(localStorage.getItem(DKEY))}catch(e){}
 applyLang();
 renderAll();
+idbGet(DKEY).then(function(dbRaw){
+ if(dbRaw&&!loadedFromLs&&applyParsedState(dbRaw)){
+  applyLang();
+  renderAll();
+ }
+}).catch(function(){});
 })();
 </script>
 </body>
