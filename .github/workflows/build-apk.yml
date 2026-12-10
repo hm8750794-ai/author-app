@@ -44,9 +44,10 @@ jobs:
         run: |
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          pip install Pillow
           python3 - <<'EOF'
           from PIL import Image
-          import os, glob
+          import os
 
           sizes = {
               "mipmap-mdpi": 48,
