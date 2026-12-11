@@ -20,8 +20,8 @@ html,body{overscroll-behavior-y:contain}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
 #app{max-width:760px;margin:0 auto;padding:14px}
 h1{font-size:1.25rem;margin:6px 0 2px;color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+.rook-ico{color:var(--gold2);font-size:1.32rem;line-height:1;display:inline-block}
 .ui-ico{width:1.05em;height:1.05em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.18em;flex:none}
-.brand-ico{width:1.28em;height:1.28em;color:var(--gold2)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
 label{display:block;font-size:.8rem;margin:0 0 4px;color:var(--gold2);opacity:.9}
 input[type=text],input[type=number],select,textarea{width:100%;max-width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit}
@@ -30,6 +30,26 @@ textarea{min-height:260px;resize:vertical;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .grid > *,.grid3 > *{min-width:0}
+
+/* Custom App-Styled Select Picker */
+.native-sel-hidden{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.cselect-btn{width:100%;min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit;font-size:.86rem;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:start;transition:border-color .15s ease,background .15s ease}
+.cselect-btn:hover,.cselect-btn:focus-visible{border-color:var(--gold);background:#15120e;outline:none}
+.cselect-btn.sm{width:auto;min-height:32px;padding:5px 9px;font-size:.78rem;border-radius:8px}
+.cselect-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.cselect-arr{color:var(--gold);font-size:.75rem;flex:none;opacity:.9}
+
+#cselectBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(2px);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+#cselectBackdrop[hidden]{display:none}
+.cselect-modal{width:min(94vw,420px);max-height:76vh;background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 16px 42px rgba(0,0,0,.88);display:flex;flex-direction:column;overflow:hidden}
+.cselect-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:#100e0b}
+.cselect-title{color:var(--gold2);font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cselect-list{overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:4px}
+.cselect-opt{width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--fg);font:inherit;font-size:.88rem;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:start;transition:background .14s ease,border-color .14s ease}
+.cselect-opt:hover{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.32)}
+.cselect-opt.active{background:rgba(212,175,55,.16);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.cselect-check{color:var(--gold2);font-weight:700;flex:none}
+
 .font-box{margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#100e0c}
 .font-box-head{font-size:.78rem;color:var(--gold2);margin-bottom:7px;font-weight:600}
 .font-sample{margin-top:5px;padding:5px 8px;border:1px dashed rgba(212,175,55,.55);border-radius:7px;background:#090807;color:var(--gold2);font-size:1.05rem;min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:6px;overflow:hidden}
@@ -41,7 +61,6 @@ button{padding:10px 14px;border-radius:10px;border:1px solid var(--gold);backgro
 button.alt{background:transparent;color:var(--gold)}
 button.confirm-armed{background:linear-gradient(135deg,#e74c3c,#b02a1e);border-color:#ff7666;color:#fff}
 button.sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
-select.sm{width:auto;padding:5px 8px;font-size:.78rem;border-radius:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #status{font-size:.85rem;margin-top:8px;min-height:1.2em;color:var(--gold2)}
 .hint{font-size:.75rem;opacity:.65;margin-top:6px;line-height:1.6}
@@ -209,7 +228,7 @@ sup{font-size:.7em;line-height:0}
 .dnotes textarea{min-height:54px;font-size:.82rem;background:#090807}
 .dbot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:#110f0d;flex-wrap:wrap}
 @media print{
-#bar,#deck,#inspBar,#tblModal,.item-edit-btn,#homeScreen{display:none!important}
+#bar,#deck,#inspBar,#tblModal,#cselectBackdrop,.item-edit-btn,#homeScreen{display:none!important}
 #bookwrap{padding:0}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#fff!important;margin:0;padding:0}
@@ -225,9 +244,6 @@ html,body{background:#fff!important;margin:0;padding:0}
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="ic-crest" viewBox="0 0 24 24">
-    <path d="M5 20h14M6 17h12l-1-9H7l-1 9zM6 8V4h3v2h2V4h2v2h2V4h3v4H6z"/>
-  </symbol>
   <symbol id="ic-pen" viewBox="0 0 24 24">
     <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
   </symbol>
@@ -242,9 +258,6 @@ html,body{background:#fff!important;margin:0;padding:0}
   </symbol>
   <symbol id="ic-img" viewBox="0 0 24 24">
     <rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/>
-  </symbol>
-  <symbol id="ic-plus" viewBox="0 0 24 24">
-    <path d="M12 5v14M5 12h14"/>
   </symbol>
   <symbol id="ic-page" viewBox="0 0 24 24">
     <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M12 11v6M9 14h6"/>
@@ -280,7 +293,7 @@ html,body{background:#fff!important;margin:0;padding:0}
   </div>
 
   <div class="home-top">
-    <h1 style="margin:0"><svg class="ui-ico brand-ico"><use href="#ic-crest"/></svg><span>Author | مؤلف</span></h1>
+    <h1 style="margin:0"><span class="rook-ico" aria-hidden="true">♜</span><span>Author | مؤلف</span></h1>
     <button id="homeLang" type="button" class="alt" style="padding:4px 12px">EN</button>
   </div>
 
@@ -306,12 +319,12 @@ html,body{background:#fff!important;margin:0;padding:0}
     </div>
   </div>
 
-  <div class="home-foot" id="homeFoot"><svg class="ui-ico"><use href="#ic-crest"/></svg><span>مؤلف • Author</span></div>
+  <div class="home-foot" id="homeFoot"><span class="rook-ico" style="font-size:.95rem" aria-hidden="true">♜</span><span>مؤلف • Author</span></div>
 </div>
 
 <div id="editorScreen" hidden>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
-  <h1><svg class="ui-ico brand-ico"><use href="#ic-crest"/></svg><span>Author | مؤلف</span></h1>
+  <h1><span class="rook-ico" aria-hidden="true">♜</span><span>Author | مؤلف</span></h1>
   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
     <button id="toHomeBtn" type="button" class="alt sm"><svg class="ui-ico"><use href="#ic-home"/></svg><span>البداية</span></button>
     <a href="sheets.html" id="toSheetsBtn" style="text-decoration:none"><button type="button" class="alt sm"><svg class="ui-ico"><use href="#ic-grid"/></svg><span>جداول وحسابات</span></button></a>
@@ -490,6 +503,16 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 </div>
 
+<div id="cselectBackdrop" hidden>
+  <div class="cselect-modal" role="dialog" aria-modal="true" aria-labelledby="cselectTitle">
+    <div class="cselect-head">
+      <div id="cselectTitle" class="cselect-title">اختر</div>
+      <button id="cselectClose" type="button" class="alt sm" aria-label="إغلاق"><svg class="ui-ico"><use href="#ic-close"/></svg></button>
+    </div>
+    <div id="cselectList" class="cselect-list"></div>
+  </div>
+</div>
+
 <div id="tblModal" hidden>
   <div class="tbox">
     <h3 id="tblModalTitle">إدراج جدول</h3>
@@ -532,7 +555,7 @@ html,body{background:#fff!important;margin:0;padding:0}
   <div class="dtop">
     <div class="dmeta" id="sinfo">شريحة 1 / 1</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-      <select id="slideTargetSel" class="sm" title="الشريحة المستهدفة للوسائط"></select>
+      <select id="slideTargetSel" title="الشريحة المستهدفة للوسائط"></select>
       <label class="fbtn" for="slideMediaInp" style="margin:0;padding:5px 10px;font-size:.78rem"><svg class="ui-ico"><use href="#ic-media"/></svg><span>وسائط</span></label>
       <input type="file" id="slideMediaInp" accept="audio/*,video/*" hidden>
       <button id="editSlideMediaBtn" type="button" class="alt sm"><svg class="ui-ico"><use href="#ic-pen"/></svg><span>تعديل الوسائط</span></button>
@@ -573,7 +596,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 </div>
 
 <div id="bar" hidden><span id="bmsg">راجع الكتاب بالأعلى. إذا كل شي سليم اضغط «تم» وينزل PDF للجهاز.</span><button id="ok" type="button"><svg class="ui-ico"><use href="#ic-check"/></svg><span>تم • تنزيل PDF</span></button><button id="edit" type="button" class="alt">تعديل</button><button id="prt" type="button" class="alt">طباعة (احتياط)</button></div>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=68").catch(function(){});</script>
+<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js?v=69").catch(function(){});</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},book=$('book'),PX=96,cover=null,curW=5,imgs=[],WC={},NOTES=[],TBL_STYLE={};
@@ -598,6 +621,101 @@ function setBtnContent(btn,iconId,label){
  if(iconId)btn.appendChild(svgIcon(iconId));
  if(label){var sp=document.createElement('span');sp.textContent=label;btn.appendChild(sp)}
 }
+
+/* ---------- Custom App-Styled Select Controls ---------- */
+var ACTIVE_CSELECT=null;
+function getSelectLabelText(sel){
+ if(!sel)return '';
+ var lbl=sel.id?document.querySelector('label[for="'+sel.id+'"]'):null;
+ if(lbl)return (lbl.textContent||'').trim();
+ return (sel.getAttribute('title')||sel.getAttribute('aria-label')||'').trim()||TR('اختر','Choose');
+}
+function refreshCustomSelectBtn(sel){
+ if(!sel||!sel._cbtn)return;
+ var opt=sel.options[sel.selectedIndex]||sel.options[0];
+ sel._cbtn.querySelector('.cselect-val').textContent=opt?opt.textContent:'';
+}
+function enhanceSelect(sel,opts){
+ if(!sel)return;
+ opts=opts||{};
+ if(!sel._cbtn){
+  sel.classList.add('native-sel-hidden');
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='cselect-btn'+(opts.compact?' sm':'');
+  var span=document.createElement('span');
+  span.className='cselect-val';
+  var arr=document.createElement('span');
+  arr.className='cselect-arr';
+  arr.setAttribute('aria-hidden','true');
+  arr.textContent='▾';
+  btn.appendChild(span);
+  btn.appendChild(arr);
+  sel.parentNode.insertBefore(btn,sel.nextSibling);
+  sel._cbtn=btn;
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   openCustomSelectModal(sel);
+  });
+ }
+ refreshCustomSelectBtn(sel);
+}
+function openCustomSelectModal(sel){
+ if(!sel||!sel.options||!sel.options.length)return;
+ ACTIVE_CSELECT=sel;
+ $('cselectTitle').textContent=getSelectLabelText(sel);
+ var list=$('cselectList');
+ list.textContent='';
+ Array.from(sel.options).forEach(function(op){
+  var item=document.createElement('button');
+  item.type='button';
+  var isSel=(op.value===sel.value&&sel.selectedIndex>=0&&sel.options[sel.selectedIndex]===op)||(!sel.value&&op===sel.options[sel.selectedIndex]);
+  item.className='cselect-opt'+(isSel?' active':'');
+  var tx=document.createElement('span');
+  tx.textContent=op.textContent;
+  item.appendChild(tx);
+  if(isSel){
+   var ck=document.createElement('span');
+   ck.className='cselect-check';
+   ck.textContent='✓';
+   item.appendChild(ck);
+  }
+  item.addEventListener('click',function(){
+   sel.value=op.value;
+   refreshCustomSelectBtn(sel);
+   closeCustomSelectModal();
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  list.appendChild(item);
+ });
+ $('cselectBackdrop').hidden=false;
+ var act=list.querySelector('.cselect-opt.active');
+ if(act)act.scrollIntoView({block:'nearest'});
+}
+function closeCustomSelectModal(){
+ ACTIVE_CSELECT=null;
+ $('cselectBackdrop').hidden=true;
+}
+$('cselectClose').addEventListener('click',closeCustomSelectModal);
+$('cselectBackdrop').addEventListener('click',function(ev){
+ if(ev.target===$('cselectBackdrop'))closeCustomSelectModal();
+});
+document.addEventListener('keydown',function(ev){
+ if(ev.key==='Escape'&&!$('cselectBackdrop').hidden){
+  ev.preventDefault();
+  closeCustomSelectModal();
+ }
+});
+function refreshAllCustomSelects(){
+ document.querySelectorAll('select').forEach(function(s){
+  if(s._cbtn)refreshCustomSelectBtn(s);
+ });
+}
+['cfit','fontA','fontL','imode','psz','paper','hdr','pnst','pdig','sbs','dir','theme','para','frame'].forEach(function(id){
+ var el=$(id);
+ if(el)enhanceSelect(el,{compact:id==='imode'});
+});
+enhanceSelect($('slideTargetSel'),{compact:true});
 
 function readStoredLang(){
  try{
@@ -744,6 +862,7 @@ function initNativeChrome(){
  if(appPlugin&&typeof appPlugin.addListener==='function'){
   try{
    appPlugin.addListener('backButton',function(ev){
+    if(!$('cselectBackdrop').hidden){closeCustomSelectModal();return}
     if(!$('deck').hidden){closeSlides();return}
     if(!$('tblModal').hidden){$('tblModal').hidden=true;return}
     if(!$('inspBar').hidden){clearSel();return}
@@ -963,7 +1082,7 @@ function applyLang(){
  L.forEach(function(n){if(n.__o===undefined)n.__o=n.nodeValue;var k=n.__o.trim();if(D[k]!==undefined)n.nodeValue=LANG==='en'?n.__o.replace(k,function(){return D[k]}):n.__o});
  document.querySelectorAll('[placeholder]').forEach(function(el){if(el.__p===undefined)el.__p=el.getAttribute('placeholder');el.setAttribute('placeholder',LANG==='en'&&D[el.__p]!==undefined?D[el.__p]:el.__p)});
  updateLauncherTexts();
- renderImgs();renderWC();renderHist();updateFontSamples();$('lang').textContent=LANG==='ar'?'EN':'ع';
+ renderImgs();renderWC();renderHist();updateFontSamples();refreshAllCustomSelects();$('lang').textContent=LANG==='ar'?'EN':'ع';
  if(CLR_ARMED)$('clr').textContent=LANG==='en'?D['تأكيد المسح؟']:'تأكيد المسح؟';
  $('sprev').textContent=LANG==='ar'?'→ السابق':'← Prev';
  $('snext').textContent=LANG==='ar'?'التالي ←':'Next →';
@@ -1016,6 +1135,7 @@ function applyDraftData(d){
  if(d.tp!==undefined)$('tp').checked=d.tp;
  if(d.toc!==undefined)$('toc').checked=d.toc;
  if(d.pn!==undefined)$('pn').checked=d.pn;
+ refreshAllCustomSelects();
  updateFontSamples();
  if($('text').value.trim())setTimeout(function(){build()},40);
 }
@@ -1092,6 +1212,7 @@ function renderHist(){
    if(it.fs!==undefined)$('fs').value=it.fs;if(it.lh!==undefined)$('lh').value=it.lh;
    if(it.para)$('para').value=it.para;
    if(it.tp!==undefined)$('tp').checked=it.tp;if(it.toc!==undefined)$('toc').checked=it.toc;if(it.pn!==undefined)$('pn').checked=it.pn;
+   refreshAllCustomSelects();
    updateFontSamples();saveDraft();
    $('histCard').hidden=true;
    if($('text').value.trim())build();
@@ -1502,6 +1623,7 @@ function syncSlideTargetSelect(){
   sel.appendChild(op);
  });
  sel.value=String(sIdx);
+ enhanceSelect(sel,{compact:true});
 }
 function makeSlides(){
  var c=cfg();
@@ -1922,7 +2044,7 @@ function makePptxBlob(slides,c){
       else if(b.bType==='break')pLines.push(b.deco);
      });
      var pXml=pLines.map(function(ln){return '<a:p><a:pPr algn="'+align+'" rtl="'+(rtl?1:0)+'"/><a:r><a:rPr lang="'+langCode+'" sz="2000"><a:solidFill><a:srgbClr val="EADFC3"/></a:solidFill></a:rPr><a:t>'+xmlEsc(ln)+'</a:t></a:r></a:p>'}).join('')||'<a:p/>';
-     bodyXml+='<p:sp><p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="700000" y="'+topY+'"/><a:ext cx="10792800" cy="'+bodyH+'"/></a:xfrm></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>'+pXml+'</p:txBody></p:sp>';
+     bodyXml+='<p:sp><p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="700000" y="'+topY+'"/><a:ext cx="10792800" cy="'+bodyH+'"/></a:xfrm></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>'+pXml+'</a:txBody></p:sp>';
     }
    }else{
     var txtVal=sl.cap||sl.text||'';
@@ -2211,6 +2333,7 @@ $('pptxBtn').addEventListener('click',async function(){
  $('status').textContent=formatExportMessage(res,sizeMb,'.pptx');
 });
 document.addEventListener('keydown',function(e){
+ if(!$('cselectBackdrop').hidden)return;
  if($('deck').hidden)return;
  if(document.activeElement&&document.activeElement.tagName==='TEXTAREA')return;
  var isLtr=cfg().dir==='ltr';
@@ -2395,16 +2518,18 @@ function renderImgs(){var L=$('ilist');L.textContent='';
  imgs.forEach(function(I,n){if(!I)return;
   var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:6px';
   var t=document.createElement('img');t.src=I.s;t.style.cssText='width:40px;height:40px;object-fit:cover;border-radius:4px';
-  var sl=document.createElement('select');sl.style.cssText='width:auto;padding:4px';
+  var sl=document.createElement('select');sl.setAttribute('aria-label',TR('موضع الصورة #','Image mode #')+(n+1));
   [['in',TR('ضمن النص','Inside text')],['page',TR('صفحة وحدها','Own page')]].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sl.appendChild(op)});
-  sl.value=I.m;sl.onchange=function(){I.m=sl.value;saveDraft();if(book.children.length)build()};
-  var scSel=document.createElement('select');scSel.style.cssText='width:auto;padding:4px';
+  sl.value=I.m;sl.onchange=function(){refreshCustomSelectBtn(sl);I.m=sl.value;saveDraft();if(book.children.length)build()};
+  var scSel=document.createElement('select');scSel.setAttribute('aria-label',TR('حجم الصورة #','Image size #')+(n+1));
   [['100',TR('حجم: 100%','Size: 100%')],['80','80%'],['60','60%'],['40','40%'],['25','25%']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];scSel.appendChild(op)});
-  scSel.value=I.sc||'100';scSel.onchange=function(){I.sc=scSel.value;saveDraft();if(book.children.length)build()};
+  scSel.value=I.sc||'100';scSel.onchange=function(){refreshCustomSelectBtn(scSel);I.sc=scSel.value;saveDraft();if(book.children.length)build()};
   var ci=document.createElement('input');ci.type='text';ci.placeholder=TR('وصف الصورة','Caption');ci.value=I.cap||'';ci.style.cssText='width:110px;padding:4px';ci.onchange=function(){I.cap=ci.value;saveDraft();if(book.children.length)build()};
   var x=document.createElement('button');x.type='button';x.className='alt';x.style.padding='4px 10px';x.appendChild(svgIcon('ic-close'));
   x.onclick=function(){imgs[n]=null;var ta=$('text');ta.value=ta.value.replace(new RegExp('\\[\\[img:'+(n+1)+'(?:\\|[^\\]]*)?\\]\\]','g'),'').split('\n').filter(function(l){return l.trim()!==''}).join('\n');saveDraft();renderImgs();if(book.children.length)build()};
-  d.appendChild(t);d.appendChild(document.createTextNode('#'+(n+1)));d.appendChild(sl);d.appendChild(scSel);d.appendChild(ci);d.appendChild(x);L.appendChild(d)})}
+  d.appendChild(t);d.appendChild(document.createTextNode('#'+(n+1)));d.appendChild(sl);d.appendChild(scSel);d.appendChild(ci);d.appendChild(x);L.appendChild(d);
+  enhanceSelect(sl,{compact:true});enhanceSelect(scSel,{compact:true});
+ })}
 
 function isCursorInsideTableCell(v,p){
  var lineStart=v.lastIndexOf('\n',Math.max(0,p-1))+1;
