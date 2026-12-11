@@ -26,15 +26,15 @@ h1{font-size:1.25rem;margin:6px 0 2px;color:var(--gold);display:inline-flex;alig
 label{display:block;font-size:.8rem;margin:0 0 4px;color:var(--gold2);opacity:.9}
 input[type=text],input[type=number],select,textarea{width:100%;max-width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit}
 input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+input[type=color]{width:100%;height:38px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+input[type=color]:hover,input[type=color]:focus,input[type=color]:focus-visible{border-color:var(--gold);background:#15120e;outline:none}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:1px solid rgba(241,215,122,.25);border-radius:5px}
+input[type=color]::-moz-color-swatch{border:1px solid rgba(241,215,122,.25);border-radius:5px}
 textarea{min-height:260px;resize:vertical;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .grid > *,.grid3 > *{min-width:0}
-
-/* Theme Color Swatches */
-.theme-swatches{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
-.tswatch{width:22px;height:22px;padding:0;border-radius:6px;border:1.5px solid rgba(241,215,122,.45);cursor:pointer;position:relative;flex:none}
-.tswatch.active{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(241,215,122,.35)}
 
 /* Custom App-Styled Select Picker */
 .native-sel-hidden{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important}
@@ -362,7 +362,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 <label class="fbtn" for="cover"><svg class="ui-ico"><use href="#ic-img"/></svg><span>اختيار ملف</span></label><input type="file" id="cover" accept="image/*" hidden><span class="fname" id="cname">لم يتم اختيار ملف</span>
 <div class="grid" style="margin-top:8px">
 <div><label for="cfit">ملاءمة الغلاف</label><select id="cfit"><option value="fill">تعبئة كاملة (قص الزائد)</option><option value="fit">كاملة بدون قص</option></select></div>
-<div><label for="cbg">لون الإطار</label><input type="color" id="cbg" value="#0a0a0a" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"><div class="theme-swatches" data-target="cbg"></div></div>
+<div><label for="cbg">لون الإطار</label><input type="color" id="cbg" value="#0a0a0a"></div>
 </div>
 <div class="hint" id="cinfo">أفضل مقاس للغلاف: نسبة 5:8، مثل 1500 × 2400 بكسل أو أكبر.</div>
 
@@ -430,10 +430,9 @@ html,body{background:#fff!important;margin:0;padding:0}
   <button id="pgbrkBtn" type="button" class="alt sm"><svg class="ui-ico"><use href="#ic-page"/></svg><span>صفحة جديدة</span></button>
   <button id="quoteBtn" type="button" class="alt sm"><svg class="ui-ico"><use href="#ic-quote"/></svg><span>اقتباس</span></button>
   <button id="findToggleBtn" type="button" class="alt sm"><svg class="ui-ico"><use href="#ic-search"/></svg><span>بحث واستبدال</span></button>
-  <input type="color" id="tcol" value="#d4af37" style="width:44px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a">
+  <input type="color" id="tcol" value="#d4af37" style="width:44px">
   <button id="tapply" type="button" class="alt">لوّن المحدد</button>
   <button id="wcadd" type="button" class="alt">ثبّت لون الكلمة</button>
-  <div class="theme-swatches" data-target="tcol" style="margin-top:0"></div>
 </div>
 
 <div id="findPanel" class="tool-panel" hidden>
@@ -471,8 +470,8 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div><label for="ftx">نص التذييل</label><input type="text" id="ftx"></div>
 <div><label for="pnst">شكل الترقيم</label><select id="pnst"><option value="plain">عادي</option><option value="dash">شرطتان</option><option value="brk">أقواس « »</option><option value="dia">ماسات</option><option value="circ">دائرة</option><option value="line">خطوط</option></select></div>
 <div><label for="pdig">أرقام الصفحات</label><select id="pdig"><option value="en">إنجليزية 123</option><option value="ar">عربية ١٢٣</option></select></div>
-<div><label for="ncol">لون الترقيم</label><input type="color" id="ncol" value="#d4af37" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"><div class="theme-swatches" data-target="ncol"></div></div>
-<div><label for="thbg">تظليل عناوين الجداول</label><input type="color" id="thbg" value="#3b3220" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"><div class="theme-swatches" data-target="thbg"></div></div>
+<div><label for="ncol">لون الترقيم</label><input type="color" id="ncol" value="#d4af37"></div>
+<div><label for="thbg">تظليل عناوين الجداول</label><input type="color" id="thbg" value="#3b3220"></div>
 <div><label for="sbs">فاصل المشاهد</label><select id="sbs"><option value="stars">نجوم</option><option value="dia">ماسة</option><option value="line">خط</option><option value="dots">نقاط</option></select></div>
 <div><label for="fs">حجم الخط (pt)</label><input type="number" id="fs" value="" placeholder="تلقائي" min="7" max="30" step="0.5"></div>
 <div><label for="lh">تباعد الأسطر</label><input type="number" id="lh" value="" placeholder="تلقائي" min="1" max="3" step="0.1"></div>
@@ -484,7 +483,7 @@ html,body{background:#fff!important;margin:0;padding:0}
 <div><label for="theme">ثيم الصفحات</label><select id="theme"><option value="">كلاسيك (أبيض للطباعة)</option><option value="dk">أسود وذهبي</option></select></div>
 <div><label for="para">بين الفقرات</label><select id="para"><option value="indent">إزاحة أول سطر (روايات)</option><option value="space">سطر فاصل صغير</option></select></div>
 <div><label for="frame">إطار الصفحة</label><select id="frame"><option value="">بدون</option><option value="line">خط بسيط</option><option value="double">خط مزدوج</option><option value="round">حواف مدورة</option><option value="corners">زوايا</option><option value="diamond">زخرفة ماسية</option></select></div>
-<div><label for="fcol">لون زخرفة الصفحة</label><input type="color" id="fcol" value="#d4af37" style="width:100%;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a"><div class="theme-swatches" data-target="fcol"></div></div>
+<div><label for="fcol">لون زخرفة الصفحة</label><input type="color" id="fcol" value="#d4af37"></div>
 </div>
 </details>
 <label class="chk"><input type="checkbox" id="topicPage"> كل موضوع / عنوان فرعي يبدأ في صفحة جديدة</label>
@@ -613,7 +612,6 @@ var SLIDE_MEDIA={},SLIDE_NOTES={},SLIDE_MEDIA_STYLE={},ACTIVE_MEDIA_URL=null,FIN
 var SEL_TARGET=null,SEL_DOM=null,CLR_ARMED=false,CLR_TIMER=null,LAST_PAGE_IDX=0,BUILD_DEBOUNCE=null;
 var HKEY='author_history_v2',DKEY='author_draft_v2',LKEY='author_lang_v1',HMAX=15,HMAX_CHARS=400000;
 var IDB_NAME='AuthorStoreDB',IDB_STORE='drafts',IDB_READY=null;
-var APP_PALETTE=['#0a0a0a','#141210','#3b3220','#8a6d1f','#d4af37','#f1d77a','#eadfc3','#ffffff'];
 
 function svgIcon(id,cls){
  var ns='http://www.w3.org/2000/svg';
@@ -632,42 +630,7 @@ function setBtnContent(btn,iconId,label){
  if(label){var sp=document.createElement('span');sp.textContent=label;btn.appendChild(sp)}
 }
 
-/* ---------- App Theme Color Swatches ---------- */
-function syncSwatchSelection(inp){
- if(!inp||!inp.id)return;
- var val=String(inp.value||'').toLowerCase();
- document.querySelectorAll('.theme-swatches[data-target="'+inp.id+'"] .tswatch').forEach(function(sw){
-  sw.classList.toggle('active',sw.dataset.col===val);
- });
-}
-function initThemeSwatches(){
- document.querySelectorAll('.theme-swatches[data-target]').forEach(function(box){
-  var targetId=box.getAttribute('data-target');
-  var inp=$(targetId);
-  if(!inp)return;
-  box.textContent='';
-  APP_PALETTE.forEach(function(hex){
-   var b=document.createElement('button');
-   b.type='button';
-   b.className='tswatch';
-   b.dataset.col=hex.toLowerCase();
-   b.style.background=hex;
-   b.title=hex;
-   b.setAttribute('aria-label',hex);
-   b.addEventListener('click',function(){
-    inp.value=hex;
-    syncSwatchSelection(inp);
-    inp.dispatchEvent(new Event('change',{bubbles:true}));
-   });
-   box.appendChild(b);
-  });
-  inp.addEventListener('input',function(){syncSwatchSelection(inp)});
-  inp.addEventListener('change',function(){syncSwatchSelection(inp)});
-  syncSwatchSelection(inp);
- });
-}
-
-/* ---------- Custom App-Styled Select Controls ---------- */
+/* ---------- Custom App-Styled Select Picker ---------- */
 var ACTIVE_CSELECT=null;
 function getSelectLabelText(sel){
  if(!sel)return '';
@@ -2653,7 +2616,6 @@ window.addEventListener('storage',function(e){
 });
 
 initNativeChrome();
-initThemeSwatches();
 var params=new URLSearchParams(location.search||'');
 setScreen(params.get('mode')==='editor'?'editor':'home');
 loadDraft();
