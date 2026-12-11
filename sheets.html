@@ -48,6 +48,30 @@ button:disabled{opacity:.42;cursor:not-allowed}
 .cselect-opt.active{background:rgba(212,175,55,.16);border-color:var(--gold);color:var(--gold2);font-weight:700}
 .cselect-check{color:var(--gold2);font-weight:700;flex:none}
 
+/* Custom App-Styled Color Picker */
+.native-color-hidden{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.color-chip-btn{min-height:29px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:#0d0c0a;color:var(--fg);font:inherit;font-size:.75rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.color-chip-btn:hover,.color-chip-btn:focus-visible{border-color:var(--gold);background:#15120e;outline:none}
+.color-swatch{width:15px;height:15px;border-radius:4px;border:1px solid rgba(212,175,55,.65);flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.color-hex-txt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;color:var(--gold2)}
+
+#cpickerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(2px);z-index:92;display:flex;align-items:center;justify-content:center;padding:16px}
+#cpickerBackdrop[hidden]{display:none}
+.cpicker-modal{width:min(94vw,390px);background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 16px 42px rgba(0,0,0,.9);overflow:hidden}
+.cpicker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:#100e0b}
+.cpicker-title{color:var(--gold2);font-size:.9rem;font-weight:700}
+.cpicker-body{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.cpicker-swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cpicker-swatch{height:34px;border-radius:9px;border:1px solid rgba(212,175,55,.35);cursor:pointer;padding:0;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .12s ease,border-color .14s ease,box-shadow .14s ease}
+.cpicker-swatch:hover{transform:scale(1.04);border-color:var(--gold2)}
+.cpicker-swatch.active{border:2px solid var(--gold2);box-shadow:0 0 0 2px rgba(0,0,0,.75),0 0 12px rgba(212,175,55,.35)}
+.cpicker-swatch-check{font-size:.82rem;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.cpicker-custom-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:10px;background:#0d0c0a;border:1px solid var(--line)}
+.cpicker-custom-lbl{font-size:.78rem;color:var(--gold2);font-weight:600;display:flex;align-items:center;gap:8px}
+.cpicker-native-trigger{padding:5px 10px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cpicker-native-trigger:hover{background:rgba(212,175,55,.14)}
+.cpicker-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:2px}
+
 .ico{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
 .ico-lg{width:18px;height:18px}
 .info-ico{width:28px;height:28px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.86rem}
@@ -117,7 +141,7 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
 .bc-preview-wrap{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:10px 0}
 .bc-preview-wrap svg{max-width:100%;height:110px}
 @media print{
- .top,.card,.export-dock,#status,.modal-bg,#cselectBackdrop{display:none!important}
+ .top,.card,.export-dock,#status,.modal-bg,#cselectBackdrop,#cpickerBackdrop{display:none!important}
  body,#wrap,.grid-scroll{background:#fff!important;color:#111!important;max-width:none;overflow:visible;max-height:none;border:none;padding:0}
  table.sheet th,table.sheet td{border:1px solid #444!important;background:#fff!important;color:#111!important;position:static!important}
  table.sheet th{background:#eee!important;color:#111!important}
@@ -299,10 +323,10 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
             <option value="center">وسط</option>
             <option value="left">يسار</option>
           </select>
-          <label style="font-size:.78rem;color:var(--gold2)" id="bgLbl">الخلفية:</label>
-          <input type="color" id="cellBg" value="#0e0c0a" style="width:38px;height:28px;padding:1px;border:1px solid var(--line);border-radius:6px;background:#0d0c0a">
-          <label style="font-size:.78rem;color:var(--gold2)" id="fgLbl">النص:</label>
-          <input type="color" id="cellFg" value="#eadfc3" style="width:38px;height:28px;padding:1px;border:1px solid var(--line);border-radius:6px;background:#0d0c0a">
+          <label for="cellBg" style="font-size:.78rem;color:var(--gold2)" id="bgLbl">الخلفية:</label>
+          <input type="color" id="cellBg" value="#0e0c0a">
+          <label for="cellFg" style="font-size:.78rem;color:var(--gold2)" id="fgLbl">النص:</label>
+          <input type="color" id="cellFg" value="#eadfc3">
         </div>
         <div class="formula-help" id="formulaHelp">
           الصيغ المدعومة: =SUM(A1:A5)، =AVERAGE(A1:A5)، =MEDIAN(A1:A5)، =COUNT(A1:A5)، =COUNTA(A1:A5)، =MIN(A1:A5)، =MAX(A1:A5)، =SUMIF(A1:A5,"&gt;10",B1:B5)، =AVERAGEIF(A1:A5,"&gt;10",B1:B5)، =COUNTIF(A1:A5,"&gt;50")، =VLOOKUP("أحمد",A2:D10,3)، =IFERROR(A1/B1,0)، =ROUND(A1,2)، =BARCODE(B2)، =IF(A1&gt;=50,"ناجح","راسب")، أو حساب مباشر مثل =(A1+B1)*15%
@@ -358,6 +382,35 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
       </button>
     </div>
     <div id="cselectList" class="cselect-list"></div>
+  </div>
+</div>
+
+<!-- Custom App-Styled Color Picker Modal -->
+<div id="cpickerBackdrop" hidden>
+  <div class="cpicker-modal" role="dialog" aria-modal="true" aria-labelledby="cpickerTitle">
+    <div class="cpicker-head">
+      <div id="cpickerTitle" class="cpicker-title">اختيار اللون</div>
+      <button id="cpickerClose" type="button" class="alt sm" aria-label="إغلاق">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cpicker-body">
+      <div id="cpickerSwatches" class="cpicker-swatches"></div>
+      <div class="cpicker-custom-row">
+        <span class="cpicker-custom-lbl">
+          <span id="cpickerPreviewDot" class="color-swatch"></span>
+          <span id="cpickerHexLabel">#0e0c0a</span>
+        </span>
+        <button type="button" class="cpicker-native-trigger" id="cpickerNativeBtn">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span id="cpickerCustomTxt">لون مخصص</span>
+        </button>
+      </div>
+      <div class="cpicker-foot">
+        <button type="button" class="alt sm" id="cpickerResetBtn">الافتراضي</button>
+        <button type="button" class="sm" id="cpickerDoneBtn">تطبيق</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -473,7 +526,7 @@ function syncNavLinks(){
  var hm=$('toHomeLink');if(hm)hm.setAttribute('href','index.html?lang='+encLang);
 }
 
-/* ---------- Custom App-Styled Select Controls ---------- */
+/* ---------- Custom App-Styled Select Picker ---------- */
 var ACTIVE_CSELECT=null;
 function getSelectLabelText(sel){
  if(!sel)return '';
@@ -551,12 +604,6 @@ $('cselectClose').addEventListener('click',closeCustomSelectModal);
 $('cselectBackdrop').addEventListener('click',function(ev){
  if(ev.target===$('cselectBackdrop'))closeCustomSelectModal();
 });
-document.addEventListener('keydown',function(ev){
- if(ev.key==='Escape'&&!$('cselectBackdrop').hidden){
-  ev.preventDefault();
-  closeCustomSelectModal();
- }
-});
 function refreshAllCustomSelects(){
  document.querySelectorAll('select').forEach(function(s){
   if(s._cbtn)refreshCustomSelectBtn(s);
@@ -570,6 +617,164 @@ enhanceSelect($('bcDstCol'),{compact:true});
 enhanceSelect($('bcTypeSel'),{compact:true});
 enhanceSelect($('cellAlign'),{compact:true});
 enhanceSelect($('lookupColFilter'),{compact:true});
+
+/* ---------- Custom App-Styled Color Picker ---------- */
+var ACTIVE_CPICKER=null;
+var COLOR_SWATCHES=[
+ '#0e0c0a','#0a0a0a','#141210','#1b1712','#1e180e','#2b2112',
+ '#d4af37','#f1d77a','#eadfc3','#ffffff','#111111','#3b3220',
+ '#1b3b28','#3b1916','#16293d','#3b2e12','#2b1a38','#2a3424'
+];
+function normalizeHex(hex,fallback){
+ var s=String(hex||'').trim();
+ if(/^#[0-9a-fA-F]{6}$/.test(s))return s.toLowerCase();
+ if(/^#[0-9a-fA-F]{3}$/.test(s)){
+  return ('#'+s[1]+s[1]+s[2]+s[2]+s[3]+s[3]).toLowerCase();
+ }
+ return (fallback||'#0e0c0a').toLowerCase();
+}
+function isLightHex(hex){
+ var h=normalizeHex(hex,'#000000').slice(1);
+ var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+ return ((r*299)+(g*587)+(b*114))/1000 > 145;
+}
+function refreshColorChipBtn(inp){
+ if(!inp||!inp._cbtn)return;
+ var col=normalizeHex(inp.value,inp._defaultColor||'#0e0c0a');
+ inp.value=col;
+ inp._cbtn.querySelector('.color-swatch').style.background=col;
+ inp._cbtn.querySelector('.color-hex-txt').textContent=col.toUpperCase();
+}
+function renderColorPickerSwatches(selectedHex){
+ var box=$('cpickerSwatches');
+ box.textContent='';
+ var cur=normalizeHex(selectedHex,'');
+ COLOR_SWATCHES.forEach(function(sw){
+  var norm=sw.toLowerCase();
+  var b=document.createElement('button');
+  b.type='button';
+  b.className='cpicker-swatch'+(cur===norm?' active':'');
+  b.style.background=norm;
+  b.title=norm.toUpperCase();
+  b.setAttribute('aria-label',norm.toUpperCase());
+  if(cur===norm){
+   var ck=document.createElement('span');
+   ck.className='cpicker-swatch-check';
+   ck.style.color=isLightHex(norm)?'#111111':'#f1d77a';
+   ck.textContent='✓';
+   b.appendChild(ck);
+  }
+  b.addEventListener('click',function(){
+   if(!ACTIVE_CPICKER)return;
+   ACTIVE_CPICKER._draftColor=norm;
+   $('cpickerPreviewDot').style.background=norm;
+   $('cpickerHexLabel').textContent=norm.toUpperCase();
+   renderColorPickerSwatches(norm);
+  });
+  box.appendChild(b);
+ });
+}
+function openColorPickerModal(inp){
+ if(!inp)return;
+ ACTIVE_CPICKER=inp;
+ var lbl=document.querySelector('label[for="'+inp.id+'"]');
+ var baseTitle=lbl?(lbl.textContent||'').replace(/[:：]\s*$/,'').trim():TR('اختيار اللون','Pick Color');
+ $('cpickerTitle').textContent=baseTitle;
+ var col=normalizeHex(inp.value,inp._defaultColor||'#0e0c0a');
+ inp._draftColor=col;
+ $('cpickerPreviewDot').style.background=col;
+ $('cpickerHexLabel').textContent=col.toUpperCase();
+ renderColorPickerSwatches(col);
+ $('cpickerBackdrop').hidden=false;
+}
+function closeColorPickerModal(){
+ ACTIVE_CPICKER=null;
+ $('cpickerBackdrop').hidden=true;
+}
+function commitColorValue(inp,hexVal){
+ if(!inp)return;
+ var col=normalizeHex(hexVal,inp._defaultColor||'#0e0c0a');
+ inp.value=col;
+ refreshColorChipBtn(inp);
+ inp.dispatchEvent(new Event('change',{bubbles:true}));
+}
+function enhanceColorInput(inp,defaultHex){
+ if(!inp)return;
+ inp._defaultColor=normalizeHex(defaultHex||inp.value||'#0e0c0a','#0e0c0a');
+ inp.classList.add('native-color-hidden');
+ if(!inp._cbtn){
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='color-chip-btn';
+  var sw=document.createElement('span');
+  sw.className='color-swatch';
+  var tx=document.createElement('span');
+  tx.className='color-hex-txt';
+  btn.appendChild(sw);
+  btn.appendChild(tx);
+  inp.parentNode.insertBefore(btn,inp.nextSibling);
+  inp._cbtn=btn;
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   openColorPickerModal(inp);
+  });
+ }
+ refreshColorChipBtn(inp);
+}
+
+$('cpickerClose').addEventListener('click',closeColorPickerModal);
+$('cpickerBackdrop').addEventListener('click',function(ev){
+ if(ev.target===$('cpickerBackdrop'))closeColorPickerModal();
+});
+$('cpickerResetBtn').addEventListener('click',function(){
+ if(!ACTIVE_CPICKER)return;
+ var def=ACTIVE_CPICKER._defaultColor||'#0e0c0a';
+ ACTIVE_CPICKER._draftColor=def;
+ $('cpickerPreviewDot').style.background=def;
+ $('cpickerHexLabel').textContent=def.toUpperCase();
+ renderColorPickerSwatches(def);
+});
+$('cpickerDoneBtn').addEventListener('click',function(){
+ if(!ACTIVE_CPICKER)return;
+ var target=ACTIVE_CPICKER;
+ var chosen=target._draftColor||target.value;
+ closeColorPickerModal();
+ commitColorValue(target,chosen);
+});
+$('cpickerNativeBtn').addEventListener('click',function(){
+ if(!ACTIVE_CPICKER)return;
+ var target=ACTIVE_CPICKER;
+ var cur=normalizeHex(target._draftColor||target.value,'#0e0c0a');
+ target.value=cur;
+ var onNativePick=function(){
+  var picked=normalizeHex(target.value,cur);
+  target._draftColor=picked;
+  $('cpickerPreviewDot').style.background=picked;
+  $('cpickerHexLabel').textContent=picked.toUpperCase();
+  renderColorPickerSwatches(picked);
+  refreshColorChipBtn(target);
+ };
+ target.addEventListener('input',onNativePick);
+ target.addEventListener('change',function onNativeDone(){
+  onNativePick();
+  target.removeEventListener('input',onNativePick);
+  target.removeEventListener('change',onNativeDone);
+  closeColorPickerModal();
+  commitColorValue(target,pickedValOrTarget(target));
+ });
+ function pickedValOrTarget(el){return el.value}
+ try{target.click()}catch(e){}
+});
+
+enhanceColorInput($('cellBg'),'#0e0c0a');
+enhanceColorInput($('cellFg'),'#eadfc3');
+
+document.addEventListener('keydown',function(ev){
+ if(ev.key==='Escape'){
+  if(!$('cpickerBackdrop').hidden){ev.preventDefault();closeColorPickerModal();return}
+  if(!$('cselectBackdrop').hidden){ev.preventDefault();closeCustomSelectModal()}
+ }
+});
 
 function getCapPlugin(name){
  var cap=window.Capacitor;
@@ -658,6 +863,7 @@ function setupAndroidShell(){
  if(appPlugin&&typeof appPlugin.addListener==='function'){
   try{
    appPlugin.addListener('backButton',function(){
+    if(!$('cpickerBackdrop').hidden){closeColorPickerModal();return}
     if(!$('cselectBackdrop').hidden){closeCustomSelectModal();return}
     if(!$('promptModal').hidden){closePromptModal();return}
     if(!$('bcModal').hidden){$('bcModal').hidden=true;return}
@@ -1785,8 +1991,10 @@ function updateFxBar(){
  var raw=sh.cells[ref];
  $('fxInput').value=raw!==undefined?raw:'';
  var st=sh.styles[ref]||{};
- $('cellBg').value=st.bg||'#0e0c0a';
- $('cellFg').value=st.fg||'#eadfc3';
+ $('cellBg').value=normalizeHex(st.bg,'#0e0c0a');
+ $('cellFg').value=normalizeHex(st.fg,'#eadfc3');
+ refreshColorChipBtn($('cellBg'));
+ refreshColorChipBtn($('cellFg'));
  $('cellAlign').value=st.align||'';
  $('numFmtSelect').value=st.fmt||'';
  refreshCustomSelectBtn($('cellAlign'));
@@ -1998,6 +2206,8 @@ function renderAll(){
  renderGrid();
  renderHist();
  refreshAllCustomSelects();
+ refreshColorChipBtn($('cellBg'));
+ refreshColorChipBtn($('cellFg'));
 }
 
 /* ---------- Actions ---------- */
@@ -2210,14 +2420,30 @@ $('cellAlign').addEventListener('change',function(){
 });
 $('cellBg').addEventListener('change',function(){
  var sh=curSheet();var prev=snapshot();
- var ref=cellRef(SEL.r,SEL.c);
- sh.styles[ref]=Object.assign({},sh.styles[ref],{bg:$('cellBg').value});
+ var col=normalizeHex($('cellBg').value,'#0e0c0a');
+ refreshColorChipBtn($('cellBg'));
+ var r1=ANCHOR?Math.min(ANCHOR.r,SEL.r):SEL.r;
+ var r2=ANCHOR?Math.max(ANCHOR.r,SEL.r):SEL.r;
+ var c1=ANCHOR?Math.min(ANCHOR.c,SEL.c):SEL.c;
+ var c2=ANCHOR?Math.max(ANCHOR.c,SEL.c):SEL.c;
+ for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){
+  var ref=cellRef(r,c);
+  sh.styles[ref]=Object.assign({},sh.styles[ref],{bg:col});
+ }
  pushUndo(prev);saveDraft();renderGrid();
 });
 $('cellFg').addEventListener('change',function(){
  var sh=curSheet();var prev=snapshot();
- var ref=cellRef(SEL.r,SEL.c);
- sh.styles[ref]=Object.assign({},sh.styles[ref],{fg:$('cellFg').value});
+ var col=normalizeHex($('cellFg').value,'#eadfc3');
+ refreshColorChipBtn($('cellFg'));
+ var r1=ANCHOR?Math.min(ANCHOR.r,SEL.r):SEL.r;
+ var r2=ANCHOR?Math.max(ANCHOR.r,SEL.r):SEL.r;
+ var c1=ANCHOR?Math.min(ANCHOR.c,SEL.c):SEL.c;
+ var c2=ANCHOR?Math.max(ANCHOR.c,SEL.c):SEL.c;
+ for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){
+  var ref=cellRef(r,c);
+  sh.styles[ref]=Object.assign({},sh.styles[ref],{fg:col});
+ }
  pushUndo(prev);saveDraft();renderGrid();
 });
 function sortByCol(desc){
@@ -2541,6 +2767,9 @@ function applyLang(){
  $('cellAlign').options[3].textContent=TR('يسار','Left');
  $('bgLbl').textContent=TR('الخلفية:','Bg:');
  $('fgLbl').textContent=TR('النص:','Text:');
+ $('cpickerCustomTxt').textContent=TR('لون مخصص','Custom color');
+ $('cpickerResetBtn').textContent=TR('الافتراضي','Default');
+ $('cpickerDoneBtn').textContent=TR('تطبيق','Apply');
  $('lookupTitleTxt').textContent=TR('بحث فوري وتعديل مباشر للسجل','Instant Record Lookup & Direct Edit');
  $('lookupInput').placeholder=TR('اكتب اسم الطالب، المنتج، الكود، أو أي معلومة...','Type student name, product, code, or any value...');
  $('lookupColFilter').title=TR('تصفية حسب العمود','Filter by column');
@@ -2558,6 +2787,8 @@ function applyLang(){
  renderTabs();
  renderHist();
  refreshAllCustomSelects();
+ refreshColorChipBtn($('cellBg'));
+ refreshColorChipBtn($('cellFg'));
 }
 $('langBtn').addEventListener('click',function(){
  LANG=LANG==='ar'?'en':'ar';
