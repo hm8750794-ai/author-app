@@ -15,6 +15,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe 
 #wrap{max-width:1100px;margin:0 auto;padding:12px 14px 72px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 h1{font-size:1.12rem;margin:0;color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+.rook-ico{color:var(--gold2);font-size:1.25rem;line-height:1;display:inline-block}
 .tacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px}
 .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
@@ -27,6 +28,26 @@ button.danger{background:linear-gradient(135deg,#c0392b,#8e2419);border-color:#e
 button.sm,.btn-lbl.sm{padding:5px 9px;font-size:.75rem;border-radius:7px}
 button.active-pill{background:rgba(212,175,55,.22);color:var(--gold2);border-color:var(--gold2)}
 button:disabled{opacity:.42;cursor:not-allowed}
+
+/* Custom App-Styled Select Picker */
+.native-sel-hidden{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.cselect-btn{min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0d0c0a;color:var(--fg);font:inherit;font-size:.82rem;font-weight:600;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:start;transition:border-color .15s ease,background .15s ease}
+.cselect-btn:hover,.cselect-btn:focus-visible{border-color:var(--gold);background:#15120e;outline:none}
+.cselect-btn.sm{min-height:29px;padding:4px 8px;font-size:.75rem;border-radius:7px}
+.cselect-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.cselect-arr{color:var(--gold);font-size:.74rem;flex:none;opacity:.9}
+
+#cselectBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(2px);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+#cselectBackdrop[hidden]{display:none}
+.cselect-modal{width:min(94vw,420px);max-height:76vh;background:var(--card);border:1px solid var(--gold);border-radius:14px;box-shadow:0 16px 42px rgba(0,0,0,.88);display:flex;flex-direction:column;overflow:hidden}
+.cselect-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:#100e0b}
+.cselect-title{color:var(--gold2);font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cselect-list{overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:4px}
+.cselect-opt{width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--fg);font:inherit;font-size:.86rem;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:start;transition:background .14s ease,border-color .14s ease}
+.cselect-opt:hover{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.32)}
+.cselect-opt.active{background:rgba(212,175,55,.16);border-color:var(--gold);color:var(--gold2);font-weight:700}
+.cselect-check{color:var(--gold2);font-weight:700;flex:none}
+
 .ico{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
 .ico-lg{width:18px;height:18px}
 .info-ico{width:28px;height:28px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.86rem}
@@ -96,7 +117,7 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
 .bc-preview-wrap{background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:10px 0}
 .bc-preview-wrap svg{max-width:100%;height:110px}
 @media print{
- .top,.card,.export-dock,#status,.modal-bg{display:none!important}
+ .top,.card,.export-dock,#status,.modal-bg,#cselectBackdrop{display:none!important}
  body,#wrap,.grid-scroll{background:#fff!important;color:#111!important;max-width:none;overflow:visible;max-height:none;border:none;padding:0}
  table.sheet th,table.sheet td{border:1px solid #444!important;background:#fff!important;color:#111!important;position:static!important}
  table.sheet th{background:#eee!important;color:#111!important}
@@ -107,6 +128,7 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
 <div id="wrap">
   <div class="top">
     <h1 id="pageTitle">
+      <span class="rook-ico" aria-hidden="true">♜</span>
       <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
       <span id="pageTitleTxt">جداول وحسابات</span>
     </h1>
@@ -153,7 +175,7 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
   <div class="card">
     <div class="row">
       <input type="text" id="bookName" placeholder="اسم ملف الجداول" style="flex:1;min-width:140px">
-      <select id="tplSelect" style="width:auto">
+      <select id="tplSelect" title="القالب" style="width:auto">
         <option value="none">بدون قالب</option>
         <option value="budget">ميزانية ومصروفات</option>
         <option value="sales">مبيعات ومخزون + باركود</option>
@@ -203,7 +225,7 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
       <button type="button" class="alt sm" data-autofn="COUNT"># عدد</button>
       <button type="button" class="alt sm" data-autofn="MAX">↑ أعلى</button>
       <button type="button" class="alt sm" data-autofn="MIN">↓ أدنى</button>
-      <select id="numFmtSelect" style="width:auto;padding:4px 7px;font-size:.75rem">
+      <select id="numFmtSelect" title="تنسيق الأرقام" style="width:auto;padding:4px 7px;font-size:.75rem">
         <option value="">تنسيق: تلقائي</option>
         <option value="num">رقم (1,234.50)</option>
         <option value="int">عدد صحيح (1,235)</option>
@@ -240,11 +262,11 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
             <span id="bcCfgTitle">نظام توليد الباركود التلقائي للأعمدة (يعمل بدون إنترنت)</span>
           </div>
           <div class="row">
-            <label style="font-size:.76rem;color:var(--gold2)" id="bcSrcLbl">عمود الكود:</label>
+            <label for="bcSrcCol" style="font-size:.76rem;color:var(--gold2)" id="bcSrcLbl">عمود الكود:</label>
             <select id="bcSrcCol" style="width:auto;padding:4px 8px;font-size:.78rem"></select>
-            <label style="font-size:.76rem;color:var(--gold2)" id="bcDstLbl">عمود الباركود:</label>
+            <label for="bcDstCol" style="font-size:.76rem;color:var(--gold2)" id="bcDstLbl">عمود الباركود:</label>
             <select id="bcDstCol" style="width:auto;padding:4px 8px;font-size:.78rem"></select>
-            <label style="font-size:.76rem;color:var(--gold2)" id="bcTypeLbl">النوع:</label>
+            <label for="bcTypeSel" style="font-size:.76rem;color:var(--gold2)" id="bcTypeLbl">النوع:</label>
             <select id="bcTypeSel" style="width:auto;padding:4px 8px;font-size:.78rem">
               <option value="CODE128">Code 128 (شامل)</option>
               <option value="CODE39">Code 39 (كلاسيكي)</option>
@@ -271,7 +293,7 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
           <button type="button" class="alt sm" id="sortAscBtn">▲ فرز تصاعدي</button>
           <button type="button" class="alt sm" id="sortDescBtn">▼ فرز تنازلي</button>
           <button type="button" class="alt sm" id="clearCellBtn">مسح المحدد</button>
-          <select id="cellAlign" style="width:auto">
+          <select id="cellAlign" title="المحاذاة" style="width:auto">
             <option value="">محاذاة تلقائية</option>
             <option value="right">يمين</option>
             <option value="center">وسط</option>
@@ -326,6 +348,19 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
   </div>
 </div>
 
+<!-- Custom App-Styled Select Modal -->
+<div id="cselectBackdrop" hidden>
+  <div class="cselect-modal" role="dialog" aria-modal="true" aria-labelledby="cselectTitle">
+    <div class="cselect-head">
+      <div id="cselectTitle" class="cselect-title">اختر</div>
+      <button id="cselectClose" type="button" class="alt sm" aria-label="إغلاق">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="cselectList" class="cselect-list"></div>
+  </div>
+</div>
+
 <!-- Smart Record Search & Direct Edit Modal -->
 <div class="modal-bg" id="lookupModal" hidden>
   <div class="modal-box" style="width:min(96vw,560px)">
@@ -340,7 +375,7 @@ table.sheet tr.row-flash td{background:rgba(212,175,55,.28)!important;box-shadow
     </div>
     <div class="row" style="margin-top:0">
       <input type="text" id="lookupInput" placeholder="اكتب اسم الطالب، المنتج، الكود، أو أي معلومة..." style="flex:1;min-width:160px">
-      <select id="lookupColFilter" style="width:auto;max-width:150px">
+      <select id="lookupColFilter" title="تصفية حسب العمود" style="width:auto;max-width:150px">
         <option value="-1">كل الأعمدة</option>
       </select>
     </div>
@@ -438,6 +473,104 @@ function syncNavLinks(){
  var hm=$('toHomeLink');if(hm)hm.setAttribute('href','index.html?lang='+encLang);
 }
 
+/* ---------- Custom App-Styled Select Controls ---------- */
+var ACTIVE_CSELECT=null;
+function getSelectLabelText(sel){
+ if(!sel)return '';
+ var lbl=sel.id?document.querySelector('label[for="'+sel.id+'"]'):null;
+ if(lbl)return (lbl.textContent||'').replace(/[:：]\s*$/,'').trim();
+ return (sel.getAttribute('title')||sel.getAttribute('aria-label')||'').trim()||TR('اختر','Choose');
+}
+function refreshCustomSelectBtn(sel){
+ if(!sel||!sel._cbtn)return;
+ var opt=sel.options[sel.selectedIndex]||sel.options[0];
+ sel._cbtn.querySelector('.cselect-val').textContent=opt?opt.textContent:'';
+}
+function enhanceSelect(sel,opts){
+ if(!sel)return;
+ opts=opts||{};
+ if(!sel._cbtn){
+  sel.classList.add('native-sel-hidden');
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='cselect-btn'+(opts.compact?' sm':'');
+  var span=document.createElement('span');
+  span.className='cselect-val';
+  var arr=document.createElement('span');
+  arr.className='cselect-arr';
+  arr.setAttribute('aria-hidden','true');
+  arr.textContent='▾';
+  btn.appendChild(span);
+  btn.appendChild(arr);
+  sel.parentNode.insertBefore(btn,sel.nextSibling);
+  sel._cbtn=btn;
+  btn.addEventListener('click',function(ev){
+   ev.stopPropagation();
+   openCustomSelectModal(sel);
+  });
+ }
+ refreshCustomSelectBtn(sel);
+}
+function openCustomSelectModal(sel){
+ if(!sel||!sel.options||!sel.options.length)return;
+ ACTIVE_CSELECT=sel;
+ $('cselectTitle').textContent=getSelectLabelText(sel);
+ var list=$('cselectList');
+ list.textContent='';
+ Array.from(sel.options).forEach(function(op){
+  var item=document.createElement('button');
+  item.type='button';
+  var isSel=(sel.selectedIndex>=0&&sel.options[sel.selectedIndex]===op)||(op.value===sel.value);
+  item.className='cselect-opt'+(isSel?' active':'');
+  var tx=document.createElement('span');
+  tx.textContent=op.textContent;
+  item.appendChild(tx);
+  if(isSel){
+   var ck=document.createElement('span');
+   ck.className='cselect-check';
+   ck.textContent='✓';
+   item.appendChild(ck);
+  }
+  item.addEventListener('click',function(){
+   sel.value=op.value;
+   refreshCustomSelectBtn(sel);
+   closeCustomSelectModal();
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  list.appendChild(item);
+ });
+ $('cselectBackdrop').hidden=false;
+ var act=list.querySelector('.cselect-opt.active');
+ if(act)act.scrollIntoView({block:'nearest'});
+}
+function closeCustomSelectModal(){
+ ACTIVE_CSELECT=null;
+ $('cselectBackdrop').hidden=true;
+}
+$('cselectClose').addEventListener('click',closeCustomSelectModal);
+$('cselectBackdrop').addEventListener('click',function(ev){
+ if(ev.target===$('cselectBackdrop'))closeCustomSelectModal();
+});
+document.addEventListener('keydown',function(ev){
+ if(ev.key==='Escape'&&!$('cselectBackdrop').hidden){
+  ev.preventDefault();
+  closeCustomSelectModal();
+ }
+});
+function refreshAllCustomSelects(){
+ document.querySelectorAll('select').forEach(function(s){
+  if(s._cbtn)refreshCustomSelectBtn(s);
+ });
+}
+
+enhanceSelect($('tplSelect'),{compact:false});
+enhanceSelect($('numFmtSelect'),{compact:true});
+enhanceSelect($('bcSrcCol'),{compact:true});
+enhanceSelect($('bcDstCol'),{compact:true});
+enhanceSelect($('bcTypeSel'),{compact:true});
+enhanceSelect($('cellAlign'),{compact:true});
+enhanceSelect($('lookupColFilter'),{compact:true});
+
 function getCapPlugin(name){
  var cap=window.Capacitor;
  if(!cap)return null;
@@ -525,6 +658,7 @@ function setupAndroidShell(){
  if(appPlugin&&typeof appPlugin.addListener==='function'){
   try{
    appPlugin.addListener('backButton',function(){
+    if(!$('cselectBackdrop').hidden){closeCustomSelectModal();return}
     if(!$('promptModal').hidden){closePromptModal();return}
     if(!$('bcModal').hidden){$('bcModal').hidden=true;return}
     if(!$('lookupModal').hidden){$('lookupModal').hidden=true;return}
@@ -788,6 +922,7 @@ function renderHist(){
     STATE.name=d.name||'';STATE.active=d.active||0;STATE.template=d.template||'none';
     STATE.freezeFirst=!!d.freezeFirst;STATE.zoom=d.zoom||1;STATE.sheets=d.sheets;
     $('bookName').value=STATE.name;$('tplSelect').value=STATE.template;
+    refreshAllCustomSelects();
     saveDraft();renderAll();
     $('histPanel').hidden=true;
     $('status').textContent=TR('تمت استعادة النسخة من السجل ✓','Restored snapshot from history ✓');
@@ -1366,6 +1501,9 @@ function syncBarcodeSelectors(){
  if(Number(prevSrc)<sh.cols)srcSel.value=prevSrc;
  if(Number(prevDst)<sh.cols)dstSel.value=prevDst;
  if(sh.barcodeCfg&&sh.barcodeCfg.type)$('bcTypeSel').value=sh.barcodeCfg.type;
+ refreshCustomSelectBtn(srcSel);
+ refreshCustomSelectBtn(dstSel);
+ refreshCustomSelectBtn($('bcTypeSel'));
 }
 function openBarcodePreview(code,type){
  var built=buildBarcodeSvg(code,type||'CODE128',true);
@@ -1597,6 +1735,7 @@ function openSmartLookup(){
   o.textContent=h+' ('+colLabel(idx)+')';
   sel.appendChild(o);
  });
+ refreshCustomSelectBtn(sel);
  $('lookupModal').hidden=false;
  renderLookupResults();
  setTimeout(function(){$('lookupInput').focus();$('lookupInput').select()},40);
@@ -1650,6 +1789,8 @@ function updateFxBar(){
  $('cellFg').value=st.fg||'#eadfc3';
  $('cellAlign').value=st.align||'';
  $('numFmtSelect').value=st.fmt||'';
+ refreshCustomSelectBtn($('cellAlign'));
+ refreshCustomSelectBtn($('numFmtSelect'));
  $('boldBtn').classList.toggle('active-pill',!!st.bold);
  $('cellBarcodeBtn').classList.toggle('active-pill',!!st.barcode);
  $('freezeBtn').classList.toggle('active-pill',!!STATE.freezeFirst);
@@ -1856,6 +1997,7 @@ function renderAll(){
  renderTabs();
  renderGrid();
  renderHist();
+ refreshAllCustomSelects();
 }
 
 /* ---------- Actions ---------- */
@@ -2330,6 +2472,7 @@ function applyLang(){
   'اكتب قيمة أو معادلة مثل =SUM(B2:B6) أو =BARCODE(B2)',
   'Enter a value or formula like =SUM(B2:B6) or =BARCODE(B2)'
  );
+ $('tplSelect').title=TR('القالب','Template');
  $('tplSelect').options[0].textContent=TR('بدون قالب','No template');
  $('tplSelect').options[1].textContent=TR('ميزانية ومصروفات','Budget & Expenses');
  $('tplSelect').options[2].textContent=TR('مبيعات ومخزون + باركود','Sales & Inventory + Barcode');
@@ -2355,6 +2498,7 @@ function applyLang(){
   var fn=btn.getAttribute('data-autofn');
   if(autoLabels[fn])btn.textContent=autoLabels[fn];
  });
+ $('numFmtSelect').title=TR('تنسيق الأرقام','Number format');
  $('numFmtSelect').options[0].textContent=TR('تنسيق: تلقائي','Format: Auto');
  $('numFmtSelect').options[1].textContent=TR('رقم (1,234.50)','Number (1,234.50)');
  $('numFmtSelect').options[2].textContent=TR('عدد صحيح (1,235)','Integer (1,235)');
@@ -2390,6 +2534,7 @@ function applyLang(){
  $('sortAscBtn').textContent=TR('▲ فرز تصاعدي','▲ Sort asc');
  $('sortDescBtn').textContent=TR('▼ فرز تنازلي','▼ Sort desc');
  $('clearCellBtn').textContent=TR('مسح المحدد','Clear selected');
+ $('cellAlign').title=TR('المحاذاة','Alignment');
  $('cellAlign').options[0].textContent=TR('محاذاة تلقائية','Auto align');
  $('cellAlign').options[1].textContent=TR('يمين','Right');
  $('cellAlign').options[2].textContent=TR('وسط','Center');
@@ -2398,6 +2543,7 @@ function applyLang(){
  $('fgLbl').textContent=TR('النص:','Text:');
  $('lookupTitleTxt').textContent=TR('بحث فوري وتعديل مباشر للسجل','Instant Record Lookup & Direct Edit');
  $('lookupInput').placeholder=TR('اكتب اسم الطالب، المنتج، الكود، أو أي معلومة...','Type student name, product, code, or any value...');
+ $('lookupColFilter').title=TR('تصفية حسب العمود','Filter by column');
  $('bcModalTitleTxt').textContent=TR('معاينة الباركود','Barcode Preview');
  $('bcSavePngTxt').textContent=TR('حفظ كصورة PNG','Save as PNG');
  $('helpTitle').textContent=TR('! دليل نظام الجداول والحسابات','! Sheets & Calc Guide');
@@ -2411,6 +2557,7 @@ function applyLang(){
  renderHelpList();
  renderTabs();
  renderHist();
+ refreshAllCustomSelects();
 }
 $('langBtn').addEventListener('click',function(){
  LANG=LANG==='ar'?'en':'ar';
@@ -2440,6 +2587,7 @@ function applyParsedState(rawStr){
    STATE.sheets=parsed.sheets;
    $('bookName').value=STATE.name;
    $('tplSelect').value=STATE.template;
+   refreshAllCustomSelects();
    return true;
   }
  }catch(e){}
