@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Author | مؤلف",
+  "name": "Author",
   "short_name": "Author",
   "description": "Turn your text into a print-ready 5×8 book PDF | حوّل نصك إلى كتاب PDF جاهز للطباعة",
   "start_url": "./index.html",
