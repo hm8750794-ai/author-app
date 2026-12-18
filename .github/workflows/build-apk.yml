@@ -40,7 +40,7 @@ jobs:
       - name: Prepare web assets folder
         run: |
           mkdir -p www
-          cp index.html sheets.html manifest.json sw.js icon.png www/
+          cp index.html sheets.html manifest.json sw.js icon.png pdf.min.mjs pdf.worker.min.mjs www/
 
       - name: Install dependencies and initialize Android
         run: |
